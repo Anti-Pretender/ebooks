@@ -93,6 +93,20 @@
   #reader[data-theme="night"] .page canvas{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.95)}
   #reader[data-theme="night"] .page{background:#1d1b19}
   #reader[data-theme="night"] .page .ph{background:#2a2724; color:#77706a}
+  /* 调色板：自定义页面背景色（浅色用正片叠底染色，深色自动切换夜间反色+滤色） */
+  .page .tint{position:absolute; inset:0; z-index:1; pointer-events:none; display:none;
+    mix-blend-mode:multiply; background:var(--paper,#fff)}
+  #reader[data-theme="custom"] .page canvas{filter:brightness(1.15) contrast(1.06) saturate(0)}
+  #reader[data-theme="custom"] .page .tint{display:block}
+  #reader[data-theme="custom"][data-paper="dark"] .page canvas{filter:invert(1) hue-rotate(180deg) contrast(.95)}
+  #reader[data-theme="custom"][data-paper="dark"] .page .tint{mix-blend-mode:screen}
+  #reader[data-theme="custom"][data-paper="dark"] .page{background:#1d1b19}
+  #reader[data-theme="custom"][data-paper="dark"] .page .ph{background:#2a2724; color:#77706a}
+  .dchip.cc{cursor:pointer}
+  .dchip.cc input[type=color]{width:22px; height:20px; border:none; padding:0; margin:0; background:none;
+    border-radius:4px; cursor:pointer; flex:0 0 auto}
+  .dchip.cc input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+  .dchip.cc input[type=color]::-webkit-color-swatch{border:1px solid rgba(0,0,0,.35); border-radius:4px}
   #reader.immersive .rbar{position:absolute; left:0; right:0; top:0; z-index:30;
     transform:translateY(-115%); transition:transform .22s ease; background:rgba(28,26,23,.96);
     box-shadow:0 4px 20px rgba(0,0,0,.45)}
@@ -220,7 +234,7 @@
       </div>
       <div class="dsbody">
         <div class="dssec">
-          <div class="dsh">页面色调 <span class="dshint">（扫描版偏黄可切「白纸」统一）</span></div>
+          <div class="dsh">页面色调 <span class="dshint">（预设一键换，也可在调色板自选背景色）</span></div>
           <div class="dchips" id="thchips"></div>
         </div>
         <div class="dssec">
@@ -396,6 +410,9 @@
       el.innerHTML = '';
       el.style.setProperty('--scale-factor', cssScale);
       el.appendChild(canvas);
+      var tint = document.createElement('div');
+      tint.className = 'tint';
+      el.appendChild(tint);
       var tl = document.createElement('div');
       tl.className = 'textLayer';
       el.appendChild(tl);
@@ -624,6 +641,7 @@
 
   /* ---------- 显示设置：页面色调 + 页面大小 ---------- */
   var TH_KEY = 'ebooks_theme_v1';
+  var PAPER_KEY = 'ebooks_paper_v1';
   var THEMES = [
     { k: 'original', name: '原图', sw: 'linear-gradient(135deg,#ffffff 0%,#f0e2b8 100%)' },
     { k: 'white', name: '白纸', sw: '#ffffff' },
@@ -636,17 +654,35 @@
     { k: '0.5', name: '50%' }, { k: '0.75', name: '75%' }, { k: '1', name: '100%' },
     { k: '1.25', name: '125%' }, { k: '1.5', name: '150%' }, { k: '2', name: '200%' }
   ];
+  function validHex(s){ return /^#[0-9a-fA-F]{6}$/.test(s || ''); }
+  function savedPaper(){
+    try{ var c = localStorage.getItem(PAPER_KEY); return validHex(c) ? c : '#f5ecd8'; }catch(err){ return '#f5ecd8'; }
+  }
+  function isDarkHex(hex){
+    var r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, b = parseInt(hex.slice(5, 7), 16) / 255;
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) < 0.45;
+  }
   function savedTheme(){
     var t = 'white';
     try{
       var s = localStorage.getItem(TH_KEY);
+      if(s === 'custom') return 'custom';
       if(s && THEMES.some(function(x){ return x.k === s; })) t = s;
     }catch(err){}
     return t;
   }
   function applyTheme(k){
+    reader.removeAttribute('data-paper');
     reader.setAttribute('data-theme', k);
     try{ localStorage.setItem(TH_KEY, k); }catch(err){}
+  }
+  function applyCustomColor(hex){
+    if(!validHex(hex)) return;
+    hex = hex.toLowerCase();
+    reader.setAttribute('data-theme', 'custom');
+    if(isDarkHex(hex)) reader.setAttribute('data-paper', 'dark'); else reader.removeAttribute('data-paper');
+    reader.style.setProperty('--paper', hex);
+    try{ localStorage.setItem(TH_KEY, 'custom'); localStorage.setItem(PAPER_KEY, hex); }catch(err){}
   }
   function renderThemeChips(){
     var cur = reader.getAttribute('data-theme') || savedTheme();
@@ -662,6 +698,22 @@
       b.onclick = function(){ applyTheme(t.k); renderThemeChips(); };
       thchips.appendChild(b);
     });
+    // 调色板：自由选择页面背景色
+    var lab = document.createElement('label');
+    lab.className = 'dchip cc' + (cur === 'custom' ? ' on' : '');
+    var inp = document.createElement('input');
+    inp.type = 'color';
+    inp.value = savedPaper();
+    inp.setAttribute('aria-label', '自定义页面背景色');
+    inp.addEventListener('input', function(){
+      applyCustomColor(inp.value); // 拖动取色时实时生效，不重建面板
+      Array.prototype.forEach.call(thchips.querySelectorAll('.dchip'), function(c){ c.classList.remove('on'); });
+      lab.classList.add('on');
+    });
+    inp.addEventListener('change', function(){ applyCustomColor(inp.value); });
+    lab.appendChild(inp);
+    lab.appendChild(document.createTextNode('调色板 · 自选背景色'));
+    thchips.appendChild(lab);
   }
   function fitPageZoom(){
     if(!rd.sizes.length) return 1;
@@ -800,7 +852,7 @@
   });
 
   /* ---------- boot ---------- */
-  applyTheme(savedTheme());
+  if(savedTheme() === 'custom') applyCustomColor(savedPaper()); else applyTheme(savedTheme());
   pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('assets/pdf.worker.min.js', location.href).href;
   fetch('catalog.json').then(function(r){ return r.json(); }).then(function(data){
     catalog = data;
