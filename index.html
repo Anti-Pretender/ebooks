@@ -51,14 +51,60 @@
   /* ---------- reader ---------- */
   #reader{position:fixed; inset:0; z-index:50; background:#191715; color:#eee; display:none; flex-direction:column}
   #reader.open{display:flex}
-  .rbar{display:flex; align-items:center; gap:10px; padding:calc(8px + env(safe-area-inset-top)) 10px 8px;
+  .rbar{display:flex; flex-direction:column; gap:6px; padding:calc(7px + env(safe-area-inset-top)) 10px 7px;
     background:#211f1c; border-bottom:1px solid #34302b; flex:0 0 auto}
+  .rbar-row{display:flex; align-items:center; gap:8px}
+  .rbar-sub{justify-content:flex-start}
+  .rbar-sep{flex:1}
   .rbar button, .rbar a{background:none; border:1px solid #3d3832; color:#eee; border-radius:9px;
-    padding:7px 11px; font-size:14px; cursor:pointer; text-decoration:none; line-height:1.1}
+    padding:7px 10px; font-size:13.5px; cursor:pointer; text-decoration:none; line-height:1.1; white-space:nowrap}
   .rbar button:active{background:#33302b}
   .rtitle{flex:1; min-width:0; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#d8d2c8}
-  .rpager{font-size:13px; color:#b8b1a6; min-width:44px; text-align:center; font-variant-numeric:tabular-nums}
+  .rpager{font-size:13px; color:#b8b1a6; min-width:56px; text-align:center; font-variant-numeric:tabular-nums}
   .rbody{flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; background:#2a2724}
+  #reader.immersive .rbar{position:absolute; left:0; right:0; top:0; z-index:30;
+    transform:translateY(-115%); transition:transform .22s ease; background:rgba(28,26,23,.96);
+    box-shadow:0 4px 20px rgba(0,0,0,.45)}
+  #reader.immersive .rbar.shown{transform:translateY(0)}
+  /* 右侧快速翻页拖动块 */
+  #scrub{position:absolute; top:104px; right:2px; bottom:18px; width:46px; z-index:16;
+    opacity:0; pointer-events:none; transition:opacity .22s ease}
+  #reader.immersive #scrub{top:14px}
+  #scrub.show{opacity:1}
+  #scrubKnob{position:absolute; right:3px; top:0; width:38px; height:38px; border-radius:11px;
+    background:rgba(25,23,21,.85); border:1px solid rgba(255,255,255,.22); color:#fff;
+    font-size:12.5px; font-weight:600; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 3px 10px rgba(0,0,0,.4); touch-action:none; user-select:none; -webkit-user-select:none;
+    -webkit-touch-callout:none; cursor:grab; font-variant-numeric:tabular-nums}
+  #scrub.show #scrubKnob{pointer-events:auto}
+  #scrubKnob:active{cursor:grabbing}
+  /* 书签面板 */
+  #bmpanel{position:absolute; inset:0; z-index:40; background:rgba(0,0,0,.45);
+    display:flex; align-items:flex-end; justify-content:center}
+  #bmpanel[hidden]{display:none}
+  .bmsheet{width:100%; max-width:560px; max-height:70%; background:#25221f; color:#eee;
+    border-radius:16px 16px 0 0; display:flex; flex-direction:column;
+    padding-bottom:env(safe-area-inset-bottom); box-shadow:0 -8px 30px rgba(0,0,0,.5)}
+  .bmhead{display:flex; align-items:center; gap:10px; padding:14px 16px 8px}
+  .bmhead strong{font-size:16px; white-space:nowrap}
+  .bmhead span{flex:1; color:#a8a197; font-size:12px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+  .bmhead button{background:none; border:1px solid #3d3832; color:#eee; border-radius:9px;
+    padding:6px 10px; font-size:13px; cursor:pointer}
+  .bmadd{margin:4px 16px 10px; padding:11px 10px; border-radius:10px; border:1px dashed #5a534b;
+    background:#2d2a26; color:#ffd9a8; font-size:14px; cursor:pointer; text-align:center}
+  .bmadd:disabled{opacity:.55; color:#b7b1a7; cursor:default}
+  .bmlist{overflow-y:auto; padding:0 16px 16px; display:flex; flex-direction:column; gap:8px}
+  .bmempty{color:#9a938a; font-size:13.5px; padding:14px 4px 22px; text-align:center}
+  .bmitem{display:flex; align-items:center; gap:10px; background:#2d2a26; border:1px solid #3a352f;
+    border-radius:11px; padding:11px 12px; cursor:pointer}
+  .bmitem .pg{font-weight:700; color:#ffcf9a; font-size:15px; white-space:nowrap}
+  .bmitem .tm{flex:1; color:#a8a197; font-size:12.5px}
+  .bmitem .del{background:none; border:none; color:#8b847b; font-size:16px; cursor:pointer; padding:4px 6px}
+  #toast{position:absolute; left:50%; bottom:calc(28px + env(safe-area-inset-bottom));
+    transform:translateX(-50%) translateY(10px); background:rgba(20,18,16,.92); color:#fff;
+    padding:9px 16px; border-radius:999px; font-size:13.5px; opacity:0; pointer-events:none;
+    transition:opacity .2s, transform .2s; z-index:60; white-space:nowrap}
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
   #pages{padding:12px 12px 28px; display:flex; flex-direction:column; align-items:center; gap:12px}
   .page{position:relative; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.35); border-radius:2px; overflow:hidden; width:100%}
   .page canvas{display:block; width:100%; height:100%}
@@ -99,18 +145,37 @@
 <footer>链接直达某本书：在本页地址后加 #<code>文件路径</code>，例如 <code>#Fictions/slaughterhouse-five.pdf</code></footer>
 
 <div id="reader">
-  <div class="rbar">
-    <button id="rback" aria-label="返回书架">← 书架</button>
-    <div class="rtitle" id="rtitle"></div>
-    <button id="zout" aria-label="缩小">−</button>
-    <span class="rpager" id="rpager">– / –</span>
-    <button id="zin" aria-label="放大">＋</button>
-    <a id="rraw" href="#" target="_blank" rel="noopener">原文件</a>
+  <div class="rbar" id="rbar">
+    <div class="rbar-row">
+      <button id="rback" aria-label="返回书架">← 书架</button>
+      <div class="rtitle" id="rtitle"></div>
+      <button id="rbm" aria-label="书签">🔖 书签</button>
+      <button id="rfs" aria-label="全屏">⛶ 全屏</button>
+    </div>
+    <div class="rbar-row rbar-sub">
+      <button id="zout" aria-label="缩小">−</button>
+      <span class="rpager" id="rpager">– / –</span>
+      <button id="zin" aria-label="放大">＋</button>
+      <span class="rbar-sep"></span>
+      <a id="rraw" href="#" target="_blank" rel="noopener">⬇ 原文件</a>
+    </div>
   </div>
   <div class="rbody" id="rbody">
     <div id="rstatus"></div>
     <div id="pages"></div>
   </div>
+  <div id="scrub" aria-hidden="true"><div id="scrubKnob">1</div></div>
+  <div id="bmpanel" hidden>
+    <div class="bmsheet">
+      <div class="bmhead">
+        <strong>🔖 书签</strong><span id="bmbook"></span>
+        <button id="bmclose" aria-label="关闭书签">关闭</button>
+      </div>
+      <button class="bmadd" id="bmadd">＋ 添加当前页书签</button>
+      <div class="bmlist" id="bmlist"></div>
+    </div>
+  </div>
+  <div id="toast"></div>
 </div>
 
 <script src="assets/pdf.min.js"></script>
@@ -127,6 +192,11 @@
       pagesEl = document.getElementById('pages'), rstatus = document.getElementById('rstatus'),
       rtitle = document.getElementById('rtitle'), rpager = document.getElementById('rpager'),
       rraw = document.getElementById('rraw');
+  var rbar = document.getElementById('rbar'), rfs = document.getElementById('rfs'), rbm = document.getElementById('rbm'),
+      scrub = document.getElementById('scrub'), scrubKnob = document.getElementById('scrubKnob'),
+      bmpanel = document.getElementById('bmpanel'), bmlist = document.getElementById('bmlist'),
+      bmadd = document.getElementById('bmadd'), bmclose = document.getElementById('bmclose'),
+      bmbook = document.getElementById('bmbook'), toastEl = document.getElementById('toast');
 
   function esc(s){ return String(s).replace(/[&<>"']/g, function(ch){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]; }); }
@@ -186,14 +256,18 @@
   }
 
   /* ---------- reader ---------- */
-  var rd = { doc: null, sizes: [], zoom: 1, token: 0, path: null, raf: 0, baseW: 0 };
+  var rd = { doc: null, sizes: [], zoom: 1, token: 0, path: null, raf: 0, baseW: 0, page: 0 };
 
   function showStatus(html){ rstatus.innerHTML = html; rstatus.style.display = html ? 'block' : 'none'; }
 
   function closeReader(){
+    if(immersive) setImmersive(false);
+    clearTimeout(scrubTimer); clearTimeout(toastTimer);
+    scrub.classList.remove('show'); scrubDragging = false;
+    bmpanel.hidden = true;
     reader.classList.remove('open');
     if(rd.doc){ try{ rd.doc.destroy(); }catch(err){} }
-    rd.doc = null; rd.sizes = []; rd.path = null;
+    rd.doc = null; rd.sizes = []; rd.path = null; rd.page = 0;
     pagesEl.innerHTML = '';
     document.body.style.overflow = '';
   }
@@ -265,12 +339,189 @@
       if(mid < best){ best = mid; cur = i; }
     });
     rpager.textContent = (cur + 1) + ' / ' + els.length;
+    rd.page = cur + 1;
+    updateScrub();
   }
 
   function onScroll(){
     if(rd.raf) return;
-    rd.raf = requestAnimationFrame(function(){ rd.raf = 0; updateVisible(); });
+    rd.raf = requestAnimationFrame(function(){ rd.raf = 0; updateVisible(); wakeScrub(); });
   }
+
+  /* ---------- 右侧快速翻页拖动块 ---------- */
+  var scrubTimer = 0, scrubDragging = false;
+
+  function updateScrub(){
+    if(!rd.doc){ return; }
+    var max = rbody.scrollHeight - rbody.clientHeight;
+    var frac = max > 0 ? Math.min(1, Math.max(0, rbody.scrollTop / max)) : 0;
+    var track = Math.max(0, scrub.clientHeight - scrubKnob.offsetHeight);
+    scrubKnob.style.top = Math.round(frac * track) + 'px';
+    scrubKnob.textContent = rd.page || 1;
+  }
+  function wakeScrub(){
+    if(!rd.doc) return;
+    updateScrub();
+    scrub.classList.add('show');
+    clearTimeout(scrubTimer);
+    scrubTimer = setTimeout(function(){ if(!scrubDragging) scrub.classList.remove('show'); }, 1800);
+  }
+  function jumpFromPointer(clientY){
+    var rect = scrub.getBoundingClientRect();
+    var kh = scrubKnob.offsetHeight;
+    var y = clientY - rect.top - kh / 2;
+    var track = Math.max(1, rect.height - kh);
+    var frac = Math.min(1, Math.max(0, y / track));
+    var max = rbody.scrollHeight - rbody.clientHeight;
+    rbody.scrollTop = Math.round(frac * max);
+    updateVisible(); updateScrub();
+  }
+  scrubKnob.addEventListener('pointerdown', function(ev){
+    if(!rd.doc) return;
+    scrubDragging = true; wakeScrub();
+    try{ scrubKnob.setPointerCapture(ev.pointerId); }catch(err){}
+    ev.preventDefault();
+    jumpFromPointer(ev.clientY);
+  });
+  scrubKnob.addEventListener('pointermove', function(ev){
+    if(!scrubDragging) return;
+    ev.preventDefault();
+    jumpFromPointer(ev.clientY);
+  });
+  function endScrubDrag(ev){
+    if(!scrubDragging) return;
+    scrubDragging = false;
+    try{ scrubKnob.releasePointerCapture(ev.pointerId); }catch(err){}
+    wakeScrub();
+  }
+  scrubKnob.addEventListener('pointerup', endScrubDrag);
+  scrubKnob.addEventListener('pointercancel', endScrubDrag);
+
+  function jumpToPage(pageNum){
+    var els = pageEls();
+    if(!els.length) return;
+    var idx = Math.min(els.length - 1, Math.max(0, pageNum - 1));
+    rbody.scrollTop = Math.max(0, els[idx].offsetTop - 6);
+    updateVisible(); wakeScrub();
+  }
+
+  /* ---------- 全屏沉浸阅读 ---------- */
+  var immersive = false, barShown = false;
+  function setImmersive(on){
+    immersive = !!on;
+    reader.classList.toggle('immersive', immersive);
+    barShown = false;
+    rbar.classList.remove('shown');
+    rfs.textContent = immersive ? '✕ 退出' : '⛶ 全屏';
+    if(immersive){
+      try{
+        if(reader.requestFullscreen){
+          var p = reader.requestFullscreen();
+          if(p && p.catch) p.catch(function(){});
+        }
+      }catch(err){}
+      wakeScrub();
+    }else{
+      try{
+        if(document.fullscreenElement && document.exitFullscreen){
+          var q = document.exitFullscreen();
+          if(q && q.catch) q.catch(function(){});
+        }
+      }catch(err){}
+    }
+  }
+  rfs.addEventListener('click', function(ev){ ev.stopPropagation(); setImmersive(!immersive); });
+  document.addEventListener('fullscreenchange', function(){
+    if(!document.fullscreenElement && immersive){ setImmersive(false); }
+  });
+  // 全屏模式下，轻点屏幕切换顶栏显示/隐藏（正在选字时不触发）
+  rbody.addEventListener('click', function(ev){
+    if(!immersive) return;
+    var sel = window.getSelection && window.getSelection();
+    if(sel && String(sel).length > 0) return;
+    if(ev.target.closest('a')) return;
+    barShown = !barShown;
+    rbar.classList.toggle('shown', barShown);
+  });
+
+  /* ---------- 书签 ---------- */
+  var BM_KEY = 'ebooks_bookmarks_v1';
+  var toastTimer = 0;
+
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1600);
+  }
+  function loadBm(){
+    try{ var o = JSON.parse(localStorage.getItem(BM_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; }
+    catch(err){ return {}; }
+  }
+  function saveBm(o){ try{ localStorage.setItem(BM_KEY, JSON.stringify(o)); }catch(err){} }
+  function bookBm(path){
+    var all = loadBm();
+    var arr = all[path];
+    return Array.isArray(arr) ? arr : [];
+  }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function fmtTime(ts){
+    var d = new Date(ts);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function renderBm(){
+    if(!rd.path) return;
+    var list = bookBm(rd.path).slice().sort(function(a, b){ return a.page - b.page; });
+    var cur = rd.page || 1;
+    bmbook.textContent = rtitle.textContent || '';
+    var exists = list.some(function(b){ return b.page === cur; });
+    bmadd.disabled = exists;
+    bmadd.textContent = exists ? ('第 ' + cur + ' 页已加书签 ✓') : ('＋ 添加当前页书签（第 ' + cur + ' 页）');
+    bmlist.innerHTML = '';
+    if(!list.length){
+      bmlist.innerHTML = '<div class="bmempty">这本书还没有书签。读到想记住的地方，点上面按钮加一个。</div>';
+      return;
+    }
+    list.forEach(function(b){
+      var row = document.createElement('div');
+      row.className = 'bmitem';
+      row.innerHTML = '<span class="pg">第 ' + b.page + ' 页</span>' +
+        '<span class="tm">' + fmtTime(b.t) + ' 添加</span>' +
+        '<button class="del" aria-label="删除书签">✕</button>';
+      row.onclick = function(ev){
+        if(ev.target.closest('.del')){ deleteBm(b.page); return; }
+        bmpanel.hidden = true;
+        jumpToPage(b.page);
+      };
+      bmlist.appendChild(row);
+    });
+  }
+  function deleteBm(page){
+    var all = loadBm();
+    var arr = all[rd.path] || [];
+    all[rd.path] = arr.filter(function(b){ return b.page !== page; });
+    saveBm(all);
+    renderBm();
+  }
+  rbm.addEventListener('click', function(){
+    if(!rd.doc) return;
+    renderBm();
+    bmpanel.hidden = false;
+  });
+  bmclose.addEventListener('click', function(){ bmpanel.hidden = true; });
+  bmpanel.addEventListener('click', function(ev){ if(ev.target === bmpanel) bmpanel.hidden = true; });
+  bmadd.addEventListener('click', function(){
+    if(!rd.doc || !rd.path) return;
+    var cur = rd.page || 1;
+    var all = loadBm();
+    var arr = all[rd.path] || [];
+    if(arr.some(function(b){ return b.page === cur; })) return;
+    arr.push({ page: cur, t: Date.now() });
+    all[rd.path] = arr;
+    saveBm(all);
+    renderBm();
+    showToast('已添加第 ' + cur + ' 页书签');
+  });
 
   function openBook(path){
     var e = catalog.find(function(x){ return x.path === path; });
@@ -310,6 +561,7 @@
         });
         rbody.scrollTop = 0;
         relayout(true);
+        wakeScrub();
       });
     }).catch(function(err){
       showStatus('加载失败：' + esc(String(err && err.message || err)) +
