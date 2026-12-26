@@ -32,21 +32,52 @@
   .chip.on{background:var(--ink); color:#fff; border-color:var(--ink)}
   main{max-width:1080px; margin:0 auto; padding:14px 18px calc(30px + env(safe-area-inset-bottom))}
   #meta{color:var(--muted); font-size:13px; margin:2px 0 12px}
-  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px 13px;
-    display:flex; flex-direction:column; gap:8px; cursor:pointer; transition:transform .12s ease, box-shadow .12s ease}
-  .card:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(40,30,20,.07)}
-  .card h2{margin:0; font-family:Georgia,"Noto Serif SC","Songti SC",serif; font-size:17.5px; line-height:1.35; font-weight:700}
-  .author{color:var(--muted); font-size:13px}
-  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto}
-  .tag{font-size:11.5px; padding:2px 7px; border-radius:6px; background:#f3efe8; color:#6b645c}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:30px 20px; align-items:start}
+  /* 封面墙：默认只展示书封，鼠标悬停 / 键盘聚焦 / 移动端点按后在封面下方浮出书目信息 */
+  .book{position:relative; display:block; cursor:pointer; outline:none; border-radius:4px 7px 7px 4px}
+  .cover{position:relative; aspect-ratio:5/7; background:#efe8db; border-radius:3px 7px 7px 3px; overflow:hidden;
+    box-shadow:0 5px 14px rgba(40,28,16,.18), 0 1px 2px rgba(0,0,0,.12);
+    transition:transform .18s ease, box-shadow .18s ease}
+  .cover img{display:block; width:100%; height:100%; object-fit:contain}
+  .cover.noimg{display:flex; align-items:center; justify-content:center; padding:16px; text-align:center;
+    font-family:Georgia,"Noto Serif SC","Songti SC",serif; font-size:15px; color:var(--muted); line-height:1.4}
+  .cover::after{content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(90deg, rgba(0,0,0,.18), rgba(255,255,255,.10) 3%, rgba(255,255,255,0) 8%, rgba(0,0,0,.04) 100%);
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .book:hover .cover, .book:focus-within .cover, .book.open .cover{
+    transform:translateY(-5px); box-shadow:0 14px 26px rgba(40,28,16,.25), 0 2px 4px rgba(0,0,0,.12)}
+  .info{position:absolute; left:-8px; right:-8px; top:calc(100% + 11px); z-index:12;
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 13px 11px;
+    box-shadow:0 14px 34px rgba(40,30,20,.20), 0 2px 6px rgba(40,30,20,.08);
+    opacity:0; visibility:hidden; transform:translateY(-5px); pointer-events:none;
+    transition:opacity .16s ease, transform .16s ease, visibility .16s}
+  .book:hover .info, .book:focus-within .info, .book.open .info{
+    opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto}
+  .info::before{content:""; position:absolute; left:0; right:0; top:-12px; height:12px}
+  .info h2{margin:0; font-family:Georgia,"Noto Serif SC","Songti SC",serif; font-size:15.5px; line-height:1.38; font-weight:700}
+  .author{color:var(--muted); font-size:12.5px; margin-top:3px}
+  .tags{display:flex; flex-wrap:wrap; gap:5px; margin-top:8px}
+  .tag{font-size:11px; padding:2px 6px; border-radius:6px; background:#f3efe8; color:#6b645c}
   .tag.cat{background:var(--accent-soft); color:var(--accent)}
-  .actions{display:flex; gap:8px; margin-top:4px}
-  .btn{flex:1; text-align:center; padding:7px 10px; border-radius:9px; font-size:13px; text-decoration:none;
-    border:1px solid var(--line); color:var(--ink); background:#fff}
+  .actions{display:flex; gap:6px; margin-top:9px}
+  .btn{flex:1; text-align:center; padding:7px 8px; border-radius:8px; font-size:12.5px; text-decoration:none;
+    border:1px solid var(--line); color:var(--ink); background:#fff; white-space:nowrap}
   .btn.primary{background:var(--ink); color:#fff; border-color:var(--ink)}
   .empty{color:var(--muted); padding:40px 0; text-align:center}
   footer{max-width:1080px; margin:0 auto; padding:5px 18px 34px; color:#a49c93; font-size:12px}
+  /* 触屏设备没有悬停：封面下方常驻一条极简书名，点按封面展开信息卡 */
+  @media (hover:none){
+    .book .cap{display:block; margin-top:7px; font-size:12px; line-height:1.35; color:#5f5851;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+    .book.open .cap{visibility:hidden}
+  }
+  @media (hover:hover){ .book .cap{display:none} }
+  @media (max-width:520px){
+    .grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); gap:26px 14px}
+    main{padding-left:14px; padding-right:14px}
+    .toolbar{padding-left:14px; padding-right:14px}
+    .info{left:-4px; right:-4px}
+  }
 
   /* ---------- 正在读进度卡片 ---------- */
   #journey{background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px 13px;
@@ -309,6 +340,14 @@
     });
   }
 
+  var HOVER_OK = window.matchMedia && window.matchMedia('(hover:hover)').matches;
+
+  function closeBooks(except){
+    Array.prototype.forEach.call(els.grid.querySelectorAll('.book.open'), function(b){
+      if(b !== except) b.classList.remove('open');
+    });
+  }
+
   function renderGrid(){
     var list = filtered();
     els.grid.innerHTML = '';
@@ -316,12 +355,18 @@
     els.meta.textContent = '共 ' + catalog.length + ' 本' + (list.length !== catalog.length ? '，当前显示 ' + list.length + ' 本' : '');
     list.forEach(function(e){
       var card = document.createElement('article');
-      card.className = 'card';
-      var html = '<h2>' + esc(e.title) + '</h2>' +
-        '<div class="author">' + esc(e.author) + '</div>' +
-        '<div class="tags"><span class="tag cat">' + esc(CAT_LABEL(e.category)) + '</span>' +
-          '<span class="tag">' + esc(e.lang) + '</span><span class="tag">' + e.format.toUpperCase() + '</span>' +
-          '<span class="tag">' + e.size_mb + ' MB</span></div>';
+      card.className = 'book';
+      card.tabIndex = 0;
+      var html = '<div class="cover' + (e.cover ? '' : ' noimg') + '">' +
+          (e.cover ? '<img src="' + esc(encodeURI(e.cover)) + '" alt="《' + esc(e.title) + '》封面" loading="lazy" decoding="async">' : esc(e.title)) +
+        '</div>' +
+        '<div class="cap">' + esc(e.title) + '</div>' +
+        '<div class="info">' +
+          '<h2>' + esc(e.title) + '</h2>' +
+          '<div class="author">' + esc(e.author) + '</div>' +
+          '<div class="tags"><span class="tag cat">' + esc(CAT_LABEL(e.category)) + '</span>' +
+            '<span class="tag">' + esc(e.lang) + '</span><span class="tag">' + e.format.toUpperCase() + '</span>' +
+            '<span class="tag">' + e.size_mb + ' MB</span>' + (e.pages ? '<span class="tag">' + e.pages + ' 页</span>' : '') + '</div>';
       if(isPdf(e)){
         html += '<div class="actions"><span class="btn primary">📖 在线阅读</span></div>';
       }else{
@@ -329,14 +374,38 @@
         html += '<div class="actions"><a class="btn" href="' + blob + '" target="_blank" rel="noopener">GitHub 页面</a>' +
                 '<a class="btn primary" href="' + raw + '">下载</a></div>';
       }
+      html += '</div>';
       card.innerHTML = html;
+      var openForTouch = function(){
+        var isOpen = card.classList.contains('open');
+        closeBooks(card);
+        card.classList.toggle('open', !isOpen);
+      };
       card.onclick = function(ev){
         if(ev.target.closest('a')) return;
-        if(isPdf(e)){ location.hash = encodeURI(e.path); }
+        if(HOVER_OK){
+          if(isPdf(e)){ location.hash = encodeURI(e.path); }
+        }else{
+          // 触屏：点封面展开 / 收起信息卡；点信息卡内部不收起
+          if(ev.target.closest('.cover')){ ev.preventDefault(); openForTouch(); }
+        }
+      };
+      card.onkeydown = function(ev){
+        if(ev.key === 'Enter' && !ev.target.closest('a')){
+          ev.preventDefault();
+          if(isPdf(e)) location.hash = encodeURI(e.path);
+          else openForTouch();
+        }else if(ev.key === 'Escape'){
+          card.classList.remove('open'); card.blur();
+        }
       };
       els.grid.appendChild(card);
     });
   }
+
+  document.addEventListener('click', function(ev){
+    if(!HOVER_OK && !ev.target.closest('.book')) closeBooks();
+  });
 
   function renderJourney(d){
     if(!d || !Array.isArray(d.books)) return;
@@ -894,6 +963,11 @@
   });
 
   /* ---------- boot ---------- */
+  els.search.addEventListener('input', function(){
+    state.query = els.search.value || '';
+    closeBooks();
+    renderGrid();
+  });
   if(savedTheme() === 'custom') applyCustomColor(savedPaper()); else applyTheme(savedTheme());
   pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('assets/pdf.worker.min.js', location.href).href;
   fetch('catalog.json').then(function(r){ return r.json(); }).then(function(data){

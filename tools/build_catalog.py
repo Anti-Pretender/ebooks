@@ -92,6 +92,18 @@ def main():
         for m in sorted(missing):
             print("  ", m)
 
+    # 给条目挂上封面（由 tools/build_covers.py 生成的 covers/manifest.json）
+    covers_path = os.path.join(ROOT, "covers", "manifest.json")
+    covers = {}
+    if os.path.exists(covers_path):
+        with open(covers_path, encoding="utf-8") as f:
+            covers = json.load(f)
+    for e in entries:
+        if e["path"] in covers:
+            e["cover"] = covers[e["path"]]
+        else:
+            print("NO COVER:", e["path"])
+
     order = {c: i for i, c in enumerate(CATEGORY_ORDER)}
     entries.sort(key=lambda e: (order.get(e["category"], 99), e["title"]))
 
@@ -115,7 +127,7 @@ def main():
     lines = []
     lines.append("# 📚 Henry 的电子书库\n")
     lines.append(f"> {len(entries)} 本 · {total_mb:.1f} MB · 公开仓库，任何人免登录可看\n")
-    lines.append(f"**在线阅读（推荐，手机直接翻页）**：{SITE} —— 支持搜索、分类筛选。\n")
+    lines.append(f"**在线阅读（推荐，手机直接翻页）**：{SITE} —— 支持搜索、分类筛选与封面墙：电脑把鼠标移到封面上显示书目信息和阅读按钮，手机点按封面展开。\n")
     lines.append("**找书**：把书名、作者或关键词发给豆包（例如「帮我找一下百年孤独」），会直接返回对应链接。\n")
     lines.append("---\n")
 

@@ -9,6 +9,7 @@
     "path": "Fictions/A Space Odyssey.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/A%20Space%20Odyssey.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/A%20Space%20Odyssey.pdf",
+    "cover": "covers/2001-a-space-odyssey.jpg",
     "pages": 110
   },
   {
@@ -21,6 +22,7 @@
     "path": "Fictions/Funny Story - Emily Henry.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Funny%20Story%20-%20Emily%20Henry.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Funny%20Story%20-%20Emily%20Henry.pdf",
+    "cover": "covers/funny-story-emily-henry-fb2a94b5.jpg",
     "pages": 290
   },
   {
@@ -32,7 +34,8 @@
     "size_mb": 0.33,
     "path": "Fictions/Funny Story - Emily Henry.docx",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Funny%20Story%20-%20Emily%20Henry.docx",
-    "read_url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Funny%20Story%20-%20Emily%20Henry.docx"
+    "read_url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Funny%20Story%20-%20Emily%20Henry.docx",
+    "cover": "covers/funny-story-emily-henry-fb2a94b5.jpg"
   },
   {
     "title": "五号屠场",
@@ -44,6 +47,7 @@
     "path": "Fictions/slaughterhouse-five.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/slaughterhouse-five.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/slaughterhouse-five.pdf",
+    "cover": "covers/slaughterhouse-five.jpg",
     "pages": 97
   },
   {
@@ -56,6 +60,7 @@
     "path": "Fictions/jack-kerouac-on-the-road.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/jack-kerouac-on-the-road.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/jack-kerouac-on-the-road.pdf",
+    "cover": "covers/jack-kerouac-on-the-road-04db905b.jpg",
     "pages": 178
   },
   {
@@ -68,6 +73,7 @@
     "path": "Fictions/Oblomov (Ivan Goncharov) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Oblomov%20%28Ivan%20Goncharov%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Oblomov%20%28Ivan%20Goncharov%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
+    "cover": "covers/oblomov-ivan-goncharov-z-library-sk-1lib-sk-z-li-9689177a.jpg",
     "pages": 112
   },
   {
@@ -80,6 +86,7 @@
     "path": "Fictions/Bambi A Life in the Woods (Felix Salten) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Bambi%20A%20Life%20in%20the%20Woods%20%28Felix%20Salten%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Bambi%20A%20Life%20in%20the%20Woods%20%28Felix%20Salten%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
+    "cover": "covers/bambi-a-life-in-the-woods-felix-salten-z-library-55f112ba.jpg",
     "pages": 125
   },
   {
@@ -92,6 +99,7 @@
     "path": "Fictions/The sorrows of young Werther (Goethe, Johann Wolfgang von, 1749-1832) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/The%20sorrows%20of%20young%20Werther%20%28Goethe%2C%20Johann%20Wolfgang%20von%2C%201749-1832%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/The%20sorrows%20of%20young%20Werther%20%28Goethe%2C%20Johann%20Wolfgang%20von%2C%201749-1832%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
+    "cover": "covers/the-sorrows-of-young-werther-goethe-johann-wolfg-c29b885f.jpg",
     "pages": 148
   },
   {
@@ -104,6 +112,7 @@
     "path": "Fictions/The Stranger.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/The%20Stranger.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/The%20Stranger.pdf",
+    "cover": "covers/the-stranger.jpg",
     "pages": 48
   },
   {
@@ -116,6 +125,7 @@
     "path": "Fictions/The Grapes of Wrath (John Steinbeck) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/The%20Grapes%20of%20Wrath%20%28John%20Steinbeck%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/The%20Grapes%20of%20Wrath%20%28John%20Steinbeck%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
+    "cover": "covers/the-grapes-of-wrath.jpg",
     "pages": 528
   },
   {
@@ -128,6 +138,7 @@
     "path": "Fictions/And Then There Were None - Agatha Christie.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/And%20Then%20There%20Were%20None%20-%20Agatha%20Christie.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/And%20Then%20There%20Were%20None%20-%20Agatha%20Christie.pdf",
+    "cover": "covers/and-then-there-were-none-agatha-christie-ba95cdfa.jpg",
     "pages": 169
   },
   {
@@ -140,6 +151,7 @@
     "path": "Fictions/Lady Chatterley's Lover - David Herbert Lawrence.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Lady%20Chatterley%27s%20Lover%20-%20David%20Herbert%20Lawrence.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Lady%20Chatterley%27s%20Lover%20-%20David%20Herbert%20Lawrence.pdf",
+    "cover": "covers/lady-chatterleys-lover.jpg",
     "pages": 308
   },
   {
@@ -152,6 +164,7 @@
     "path": "Fictions/Jeannette_Walls_The_Glass_Castle.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Jeannette_Walls_The_Glass_Castle.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Jeannette_Walls_The_Glass_Castle.pdf",
+    "cover": "covers/jeannette-walls-the-glass-castle-5c099044.jpg",
     "pages": 181
   },
   {
@@ -164,6 +177,7 @@
     "path": "Fictions/sophies world full text.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/sophies%20world%20full%20text.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/sophies%20world%20full%20text.pdf",
+    "cover": "covers/sophies-world.jpg",
     "pages": 304
   },
   {
@@ -176,6 +190,7 @@
     "path": "Fictions/The Hitchhikers Guide to the Galaxy (Douglas Adams) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/The%20Hitchhikers%20Guide%20to%20the%20Galaxy%20%28Douglas%20Adams%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/The%20Hitchhikers%20Guide%20to%20the%20Galaxy%20%28Douglas%20Adams%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
+    "cover": "covers/the-hitchhikers-guide-to-the-galaxy-douglas-adam-a736301e.jpg",
     "pages": 261
   },
   {
@@ -188,6 +203,7 @@
     "path": "Non-fictions/DESA-World-Social-Report_2024_FINAL_WEB.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/DESA-World-Social-Report_2024_FINAL_WEB.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/DESA-World-Social-Report_2024_FINAL_WEB.pdf",
+    "cover": "covers/world-social-report-2024.jpg",
     "pages": 102
   },
   {
@@ -200,6 +216,7 @@
     "path": "Non-fictions/A Mathematicians Lament.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/A%20Mathematicians%20Lament.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/A%20Mathematicians%20Lament.pdf",
+    "cover": "covers/a-mathematicians-lament-c9c60a75.jpg",
     "pages": 83
   },
   {
@@ -211,7 +228,8 @@
     "size_mb": 18.5,
     "path": "Non-fictions/The Penguin History of the World (6th edition) (J. M. Roberts, Odd Arne Westad) (z-library.sk, 1lib.sk, z-lib.sk).epub",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/The%20Penguin%20History%20of%20the%20World%20%286th%20edition%29%20%28J.%20M.%20Roberts%2C%20Odd%20Arne%20Westad%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.epub",
-    "read_url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/The%20Penguin%20History%20of%20the%20World%20%286th%20edition%29%20%28J.%20M.%20Roberts%2C%20Odd%20Arne%20Westad%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.epub"
+    "read_url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/The%20Penguin%20History%20of%20the%20World%20%286th%20edition%29%20%28J.%20M.%20Roberts%2C%20Odd%20Arne%20Westad%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.epub",
+    "cover": "covers/penguin-history-of-the-world.jpg"
   },
   {
     "title": "文言虚词综合讲义（第四节）",
@@ -222,7 +240,8 @@
     "size_mb": 0.07,
     "path": "Non-fictions/第四节虚词综合_讲义.docx",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/%E7%AC%AC%E5%9B%9B%E8%8A%82%E8%99%9A%E8%AF%8D%E7%BB%BC%E5%90%88_%E8%AE%B2%E4%B9%89.docx",
-    "read_url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/%E7%AC%AC%E5%9B%9B%E8%8A%82%E8%99%9A%E8%AF%8D%E7%BB%BC%E5%90%88_%E8%AE%B2%E4%B9%89.docx"
+    "read_url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/%E7%AC%AC%E5%9B%9B%E8%8A%82%E8%99%9A%E8%AF%8D%E7%BB%BC%E5%90%88_%E8%AE%B2%E4%B9%89.docx",
+    "cover": "covers/chinese-function-words-handout.jpg"
   },
   {
     "title": "语言研究（The Study of Language）",
@@ -234,6 +253,7 @@
     "path": "Non-fictions/the-study-of-language-george-yule.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/the-study-of-language-george-yule.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/the-study-of-language-george-yule.pdf",
+    "cover": "covers/the-study-of-language-george-yule-e5e56b71.jpg",
     "pages": 340
   },
   {
@@ -246,6 +266,7 @@
     "path": "Non-fictions/Poor Economics (Abhijit V. Banerjee  Esther Duflo) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/Poor%20Economics%20%28Abhijit%20V.%20Banerjee%20%20Esther%20Duflo%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/Poor%20Economics%20%28Abhijit%20V.%20Banerjee%20%20Esther%20Duflo%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
+    "cover": "covers/poor-economics-abhijit-v-banerjee-esther-duflo-z-598b9663.jpg",
     "pages": 394
   },
   {
@@ -258,6 +279,7 @@
     "path": "Non-fictions/Philosophy/nigel-warburton-a-little-history-of-philosophy-yale-university-press-2011.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/Philosophy/nigel-warburton-a-little-history-of-philosophy-yale-university-press-2011.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/Philosophy/nigel-warburton-a-little-history-of-philosophy-yale-university-press-2011.pdf",
+    "cover": "covers/nigel-warburton-a-little-history-of-philosophy-y-b63fc7c5.jpg",
     "pages": 261
   },
   {
@@ -270,6 +292,7 @@
     "path": "Non-fictions/Philosophy/Philosophical Investigations (Wittgenstein, LudwigAnscombe etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/Philosophy/Philosophical%20Investigations%20%28Wittgenstein%2C%20LudwigAnscombe%20etc.%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/Philosophy/Philosophical%20Investigations%20%28Wittgenstein%2C%20LudwigAnscombe%20etc.%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
+    "cover": "covers/philosophical-investigations.jpg",
     "pages": 589
   },
   {
@@ -282,6 +305,7 @@
     "path": "Non-fictions/Philosophy/Word and Object (Willard Van Orman Quine) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/Philosophy/Word%20and%20Object%20%28Willard%20Van%20Orman%20Quine%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/Philosophy/Word%20and%20Object%20%28Willard%20Van%20Orman%20Quine%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
+    "cover": "covers/word-and-object-willard-van-orman-quine-z-librar-2892c164.jpg",
     "pages": 309
   },
   {
@@ -294,6 +318,7 @@
     "path": "Non-fictions/Philosophy/Tractatus Logico-Philosophicus.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/Philosophy/Tractatus%20Logico-Philosophicus.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/Philosophy/Tractatus%20Logico-Philosophicus.pdf",
+    "cover": "covers/tractatus-logico-philosophicus.jpg",
     "pages": 173
   },
   {
@@ -306,6 +331,7 @@
     "path": "Español/el_llano_en_llamas-juan_rulfo.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Espa%C3%B1ol/el_llano_en_llamas-juan_rulfo.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/el_llano_en_llamas-juan_rulfo.pdf",
+    "cover": "covers/el-llano-en-llamas.jpg",
     "pages": 90
   },
   {
@@ -318,6 +344,7 @@
     "path": "Español/One Hundred Years of Solitude - Gabriel Garcia Marquez.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Espa%C3%B1ol/One%20Hundred%20Years%20of%20Solitude%20-%20Gabriel%20Garcia%20Marquez.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/One%20Hundred%20Years%20of%20Solitude%20-%20Gabriel%20Garcia%20Marquez.pdf",
+    "cover": "covers/one-hundred-years-of-solitude-gabriel-garcia-mar-dd075ef2.jpg",
     "pages": 265
   },
   {
@@ -330,6 +357,7 @@
     "path": "Español/Cien anos de soledad(v.3) - Gabriel Garcia Marquez (1).pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Espa%C3%B1ol/Cien%20anos%20de%20soledad%28v.3%29%20-%20Gabriel%20Garcia%20Marquez%20%281%29.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/Cien%20anos%20de%20soledad%28v.3%29%20-%20Gabriel%20Garcia%20Marquez%20%281%29.pdf",
+    "cover": "covers/cien-anos-de-soledad-v-3-gabriel-garcia-marquez--feef3f72.jpg",
     "pages": 404
   },
   {
@@ -342,6 +370,7 @@
     "path": "Español/Reina-Roja-Juan-GomezJurado.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Espa%C3%B1ol/Reina-Roja-Juan-GomezJurado.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/Reina-Roja-Juan-GomezJurado.pdf",
+    "cover": "covers/reina-roja-juan-gomezjurado-e0a06789.jpg",
     "pages": 395
   },
   {
@@ -354,6 +383,7 @@
     "path": "Español/La casa en Mango Street _ the H - Sandra Cisneros.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Espa%C3%B1ol/La%20casa%20en%20Mango%20Street%20_%20the%20H%20-%20Sandra%20Cisneros.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/La%20casa%20en%20Mango%20Street%20_%20the%20H%20-%20Sandra%20Cisneros.pdf",
+    "cover": "covers/la-casa-en-mango-street-the-h-sandra-cisneros-b87a2fd3.jpg",
     "pages": 131
   },
   {
@@ -366,6 +396,7 @@
     "path": "Español/El Mundo de Sofía.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Espa%C3%B1ol/El%20Mundo%20de%20Sof%C3%ADa.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/El%20Mundo%20de%20Sof%C3%ADa.pdf",
+    "cover": "covers/el-mundo-de-sofia.jpg",
     "pages": 526
   },
   {
@@ -378,6 +409,7 @@
     "path": "Español/Las edades de Lulú.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Espa%C3%B1ol/Las%20edades%20de%20Lul%C3%BA.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/Las%20edades%20de%20Lul%C3%BA.pdf",
+    "cover": "covers/las-edades-de-lul-1fde09e5.jpg",
     "pages": 88
   },
   {
@@ -390,6 +422,7 @@
     "path": "2022年广东省深圳市中考语文真题（空白卷）.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/2022%E5%B9%B4%E5%B9%BF%E4%B8%9C%E7%9C%81%E6%B7%B1%E5%9C%B3%E5%B8%82%E4%B8%AD%E8%80%83%E8%AF%AD%E6%96%87%E7%9C%9F%E9%A2%98%EF%BC%88%E7%A9%BA%E7%99%BD%E5%8D%B7%EF%BC%89.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#2022%E5%B9%B4%E5%B9%BF%E4%B8%9C%E7%9C%81%E6%B7%B1%E5%9C%B3%E5%B8%82%E4%B8%AD%E8%80%83%E8%AF%AD%E6%96%87%E7%9C%9F%E9%A2%98%EF%BC%88%E7%A9%BA%E7%99%BD%E5%8D%B7%EF%BC%89.pdf",
+    "cover": "covers/shenzhen-zhongkao-chinese-2022.jpg",
     "pages": 8
   },
   {
@@ -402,6 +435,7 @@
     "path": "sat-practice-test-1-answers-digital.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/sat-practice-test-1-answers-digital.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#sat-practice-test-1-answers-digital.pdf",
+    "cover": "covers/sat-practice-test-1-answers.jpg",
     "pages": 48
   },
   {
@@ -414,6 +448,7 @@
     "path": "sat-practice-test-1-digital.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/sat-practice-test-1-digital.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#sat-practice-test-1-digital.pdf",
+    "cover": "covers/sat-practice-test-1.jpg",
     "pages": 56
   }
 ]
