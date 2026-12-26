@@ -155,11 +155,18 @@ def main():
             size_mb = os.path.getsize(full) / (1024 * 1024)
             if size_mb >= 100:
                 continue  # 超限大文件不入库、不列入目录
+            ext = os.path.splitext(fn)[1].lstrip(".").lower()
+            if rel not in META and ext == "docx":
+                stem = rel[:-5]
+                for sib in (stem + ".pdf", stem + ".epub"):
+                    if sib in META:
+                        st, sa, sc, sl = META[sib]
+                        META[rel] = (st + "（Word 可编辑版）", sa, sc, sl)
+                        break
             if rel not in META:
                 print("UNKNOWN FILE (no metadata):", rel)
                 continue
             title, author, category, lang = META[rel]
-            ext = os.path.splitext(fn)[1].lstrip(".").lower()
             url = f"https://github.com/{OWNER}/{REPO}/blob/{BRANCH}/{enc(rel)}"
             read_url = (SITE + "#" + urllib.parse.quote(rel, safe="/")) if ext in ("pdf", "docx") else url
             entries.append({
@@ -263,7 +270,7 @@ def main():
     lines = []
     lines.append("# 📚 Henry 的电子书库\n")
     lines.append(f"> {len(entries)} 本 · {total_mb:.1f} MB · 公开仓库，任何人免登录可看\n")
-    lines.append(f"**在线阅读（推荐，手机直接翻页）**：{SITE} —— 支持搜索、分类筛选与封面墙，PDF / Word 均可直接站内阅读；多格式书在阅读按钮右侧下拉切换。\n")
+    lines.append(f"**在线阅读（推荐，手机直接翻页）**：{SITE} —— 支持搜索、分类筛选与封面墙，PDF / Word 均可直接站内阅读（每本书均提供 Word 可编辑版）；多格式书在阅读按钮右侧下拉切换。\n")
     lines.append("**夜间模式**：书架右上角可切换日间 / 夜间；旁边的语言按钮可切换中文 / English。\n")
     lines.append("**找书**：把书名、作者或关键词发给豆包（例如「帮我找一下百年孤独」），会直接返回对应链接。\n")
     lines.append("---\n")
@@ -290,6 +297,7 @@ def main():
     lines.append("- 目录结构：`Fictions/`（虚构）、`Non-fictions/`（非虚构，含 `Philosophy/` 子目录）、`Español/`（西语）、根目录为考试资料。")
     lines.append("- 两本超过 GitHub 100MB 单文件上限的大部头（*Campbell Biology*、*Geosystems*）仅保存在本地电脑，未入库。")
     lines.append("- 书目信息含作者国籍、首次出版时间与篇幅（英文 / 西语按词数，中文按字数）；书架右上角可切换中英文界面。")
+    lines.append("- 每本书均提供 Word 可编辑版（纯文字重排，方便站内划词与复制）；原 PDF 中的插图、表格、公式等版式不保留，需要看图或原版排版时在阅读按钮右侧下拉切回 PDF。")
     lines.append("- 机器可读目录见 [`catalog.json`](catalog.json)。")
     lines.append(f"- 最近更新：{date.today().isoformat()}")
     with open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8", newline="\n") as f:
