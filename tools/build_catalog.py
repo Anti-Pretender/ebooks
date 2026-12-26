@@ -7,6 +7,7 @@ ROOT = r"C:\Users\11445\Desktop\E-books"
 OWNER = "Anti-Pretender"
 REPO = "ebooks"
 BRANCH = "main"
+SITE = "https://anti-pretender.github.io/ebooks/"
 
 # 手工整理的元数据：key = 相对路径（正斜杠）
 META = {
@@ -64,7 +65,9 @@ def main():
                 continue
             full = os.path.join(dirpath, fn)
             rel = os.path.relpath(full, ROOT).replace("\\", "/")
-            if rel == "书架.html":
+            if rel in ("书架.html",) or rel.startswith(("assets/", "tools/", ".")):
+                continue
+            if os.path.splitext(fn)[1].lower() not in (".pdf", ".epub", ".docx", ".mobi", ".azw3", ".txt"):
                 continue
             size_mb = os.path.getsize(full) / (1024 * 1024)
             if size_mb >= 100:
@@ -75,9 +78,11 @@ def main():
             title, author, category, lang = META[rel]
             ext = os.path.splitext(fn)[1].lstrip(".").lower()
             url = f"https://github.com/{OWNER}/{REPO}/blob/{BRANCH}/{enc(rel)}"
+            read_url = (SITE + "#" + urllib.parse.quote(rel, safe="/")) if ext == "pdf" else url
             entries.append({
                 "title": title, "author": author, "category": category, "lang": lang,
                 "format": ext, "size_mb": round(size_mb, 2), "path": rel, "url": url,
+                "read_url": read_url,
             })
 
     missing = set(META) - {e["path"] for e in entries}
@@ -95,9 +100,9 @@ def main():
     # README
     total_mb = sum(e["size_mb"] for e in entries)
     lines = []
-    lines.append("# 📚 Henry 的电子书库（私有）\n")
-    lines.append(f"> {len(entries)} 本 · {total_mb:.1f} MB · 私有仓库，仅本人可见\n")
-    lines.append("**手机 / 其他设备在线阅读**：点下面的「阅读」即可。若第一次打开要求登录，先登录 GitHub 账号（Anti-Pretender）。\n")
+    lines.append("# 📚 Henry 的电子书库\n")
+    lines.append(f"> {len(entries)} 本 · {total_mb:.1f} MB · 公开仓库，任何人免登录可看\n")
+    lines.append(f"**在线阅读（推荐，手机直接翻页）**：{SITE} —— 支持搜索、分类筛选。\n")
     lines.append("**找书**：把书名、作者或关键词发给豆包（例如「帮我找一下百年孤独」），会直接返回对应链接。\n")
     lines.append("---\n")
 
@@ -109,7 +114,7 @@ def main():
         lines.append("| 书名 | 作者 | 语言 | 格式 | 大小 | 阅读 |")
         lines.append("|---|---|---|---|---|---|")
         for e in items:
-            link = f"[阅读]({enc(e['path'])})"
+            link = f"[阅读]({e['read_url']})"
             lines.append(f"| {e['title']} | {e['author']} | {e['lang']} | {e['format'].upper()} | {e['size_mb']} MB | {link} |")
         lines.append("")
 

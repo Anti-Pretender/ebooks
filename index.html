@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Henry 的书架</title>
+<style>
+  :root{
+    --bg:#faf7f1; --card:#ffffff; --ink:#1c1a17; --muted:#77706a; --line:#e7e0d6;
+    --accent:#9a3b2e; --accent-soft:#f6e7e3;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  body{background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  header{padding:calc(20px + env(safe-area-inset-top)) 18px 8px; max-width:1080px; margin:0 auto}
+  h1{margin:0; font-family:Georgia,"Noto Serif SC","Songti SC",serif; font-weight:700; font-size:28px; letter-spacing:.5px}
+  .sub{margin:6px 0 0; color:var(--muted); font-size:13px}
+  .toolbar{position:sticky; top:0; z-index:5; background:rgba(250,247,241,.92); backdrop-filter:blur(8px);
+    padding:10px 18px 10px; border-bottom:1px solid var(--line)}
+  .toolbar-inner{max-width:1080px; margin:0 auto}
+  .search-wrap{position:relative}
+  #search{width:100%; padding:11px 14px 11px 38px; border:1px solid var(--line); border-radius:12px;
+    background:#fff; font-size:16px; color:var(--ink); outline:none; appearance:none}
+  #search:focus{border-color:#c9b8a8; box-shadow:0 0 0 3px rgba(154,59,46,.08)}
+  .search-wrap svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); width:17px; height:17px; color:var(--muted)}
+  .chips{display:flex; gap:8px; overflow-x:auto; padding:10px 0 2px; scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px;
+    padding:6px 13px; font-size:13.5px; cursor:pointer; white-space:nowrap}
+  .chip.on{background:var(--ink); color:#fff; border-color:var(--ink)}
+  main{max-width:1080px; margin:0 auto; padding:14px 18px calc(30px + env(safe-area-inset-bottom))}
+  #meta{color:var(--muted); font-size:13px; margin:2px 0 12px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px 13px;
+    display:flex; flex-direction:column; gap:8px; cursor:pointer; transition:transform .12s ease, box-shadow .12s ease}
+  .card:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(40,30,20,.07)}
+  .card h2{margin:0; font-family:Georgia,"Noto Serif SC","Songti SC",serif; font-size:17.5px; line-height:1.35; font-weight:700}
+  .author{color:var(--muted); font-size:13px}
+  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto}
+  .tag{font-size:11.5px; padding:2px 7px; border-radius:6px; background:#f3efe8; color:#6b645c}
+  .tag.cat{background:var(--accent-soft); color:var(--accent)}
+  .actions{display:flex; gap:8px; margin-top:4px}
+  .btn{flex:1; text-align:center; padding:7px 10px; border-radius:9px; font-size:13px; text-decoration:none;
+    border:1px solid var(--line); color:var(--ink); background:#fff}
+  .btn.primary{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .empty{color:var(--muted); padding:40px 0; text-align:center}
+  footer{max-width:1080px; margin:0 auto; padding:5px 18px 34px; color:#a49c93; font-size:12px}
+
+  /* ---------- reader ---------- */
+  #reader{position:fixed; inset:0; z-index:50; background:#191715; color:#eee; display:none; flex-direction:column}
+  #reader.open{display:flex}
+  .rbar{display:flex; align-items:center; gap:10px; padding:calc(8px + env(safe-area-inset-top)) 10px 8px;
+    background:#211f1c; border-bottom:1px solid #34302b; flex:0 0 auto}
+  .rbar button, .rbar a{background:none; border:1px solid #3d3832; color:#eee; border-radius:9px;
+    padding:7px 11px; font-size:14px; cursor:pointer; text-decoration:none; line-height:1.1}
+  .rbar button:active{background:#33302b}
+  .rtitle{flex:1; min-width:0; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#d8d2c8}
+  .rpager{font-size:13px; color:#b8b1a6; min-width:44px; text-align:center; font-variant-numeric:tabular-nums}
+  .rbody{flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; background:#2a2724}
+  #pages{padding:12px 12px 28px; display:flex; flex-direction:column; align-items:center; gap:12px}
+  .page{position:relative; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.35); border-radius:2px; overflow:hidden; width:100%}
+  .page canvas{display:block; width:100%; height:100%}
+  .page .ph{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#b9b2a8; font-size:12px; background:#f4f1ec}
+  #rstatus{padding:12px 16px; text-align:center; color:#d8d2c8; font-size:14px}
+  #rstatus a{color:#ffb4a6}
+  .page.cur{outline:2px solid rgba(255,180,166,.35)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 Henry 的书架</h1>
+  <p class="sub">PDF 可直接在线翻页阅读 · EPUB / DOCX 下载后阅读</p>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="search" type="search" placeholder="搜书名、作者、关键词…" autocomplete="off">
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+
+<main>
+  <div id="meta">加载中…</div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>没有找到匹配的书，换个关键词试试。</div>
+</main>
+<footer>链接直达某本书：在本页地址后加 #<code>文件路径</code>，例如 <code>#Fictions/slaughterhouse-five.pdf</code></footer>
+
+<div id="reader">
+  <div class="rbar">
+    <button id="rback" aria-label="返回书架">← 书架</button>
+    <div class="rtitle" id="rtitle"></div>
+    <button id="zout" aria-label="缩小">−</button>
+    <span class="rpager" id="rpager">– / –</span>
+    <button id="zin" aria-label="放大">＋</button>
+    <a id="rraw" href="#" target="_blank" rel="noopener">原文件</a>
+  </div>
+  <div class="rbody" id="rbody">
+    <div id="rstatus"></div>
+    <div id="pages"></div>
+  </div>
+</div>
+
+<script src="assets/pdf.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  var CAT_LABEL = function(c){ return c.split(' ')[0]; };
+  var catalog = [];
+  var state = { cat: '全部', query: '' };
+  var els = { grid: document.getElementById('grid'), chips: document.getElementById('chips'),
+              meta: document.getElementById('meta'), empty: document.getElementById('empty'),
+              search: document.getElementById('search') };
+  var reader = document.getElementById('reader'), rbody = document.getElementById('rbody'),
+      pagesEl = document.getElementById('pages'), rstatus = document.getElementById('rstatus'),
+      rtitle = document.getElementById('rtitle'), rpager = document.getElementById('rpager'),
+      rraw = document.getElementById('rraw');
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(ch){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]; }); }
+  function isPdf(e){ return e.format === 'pdf'; }
+  function encPath(p){ return p.split('/').map(encodeURIComponent).join('/'); }
+
+  /* ---------- shelf ---------- */
+  function renderChips(){
+    var cats = ['全部'];
+    catalog.forEach(function(e){ var c = CAT_LABEL(e.category); if(cats.indexOf(c) < 0) cats.push(c); });
+    els.chips.innerHTML = '';
+    cats.forEach(function(c){
+      var b = document.createElement('button');
+      b.className = 'chip' + (c === state.cat ? ' on' : '');
+      b.textContent = c;
+      b.onclick = function(){ state.cat = c; renderChips(); renderGrid(); };
+      els.chips.appendChild(b);
+    });
+  }
+
+  function filtered(){
+    var q = state.query.trim().toLowerCase();
+    return catalog.filter(function(e){
+      if(state.cat !== '全部' && CAT_LABEL(e.category) !== state.cat) return false;
+      if(!q) return true;
+      return (e.title + ' ' + e.author + ' ' + e.category + ' ' + e.lang + ' ' + e.path).toLowerCase().indexOf(q) >= 0;
+    });
+  }
+
+  function renderGrid(){
+    var list = filtered();
+    els.grid.innerHTML = '';
+    els.empty.hidden = list.length > 0;
+    els.meta.textContent = '共 ' + catalog.length + ' 本' + (list.length !== catalog.length ? '，当前显示 ' + list.length + ' 本' : '');
+    list.forEach(function(e){
+      var card = document.createElement('article');
+      card.className = 'card';
+      var html = '<h2>' + esc(e.title) + '</h2>' +
+        '<div class="author">' + esc(e.author) + '</div>' +
+        '<div class="tags"><span class="tag cat">' + esc(CAT_LABEL(e.category)) + '</span>' +
+          '<span class="tag">' + esc(e.lang) + '</span><span class="tag">' + e.format.toUpperCase() + '</span>' +
+          '<span class="tag">' + e.size_mb + ' MB</span></div>';
+      if(isPdf(e)){
+        html += '<div class="actions"><span class="btn primary">📖 在线阅读</span></div>';
+      }else{
+        var blob = e.url, raw = 'https://raw.githubusercontent.com/Anti-Pretender/ebooks/main/' + encPath(e.path);
+        html += '<div class="actions"><a class="btn" href="' + blob + '" target="_blank" rel="noopener">GitHub 页面</a>' +
+                '<a class="btn primary" href="' + raw + '">下载</a></div>';
+      }
+      card.innerHTML = html;
+      card.onclick = function(ev){
+        if(ev.target.closest('a')) return;
+        if(isPdf(e)){ location.hash = encodeURI(e.path); }
+      };
+      els.grid.appendChild(card);
+    });
+  }
+
+  /* ---------- reader ---------- */
+  var rd = { doc: null, sizes: [], zoom: 1, token: 0, path: null, raf: 0, baseW: 0 };
+
+  function showStatus(html){ rstatus.innerHTML = html; rstatus.style.display = html ? 'block' : 'none'; }
+
+  function closeReader(){
+    reader.classList.remove('open');
+    if(rd.doc){ try{ rd.doc.destroy(); }catch(err){} }
+    rd.doc = null; rd.sizes = []; rd.path = null;
+    pagesEl.innerHTML = '';
+    document.body.style.overflow = '';
+  }
+
+  function pageEls(){ return Array.prototype.slice.call(pagesEl.children); }
+
+  function relayout(reset){
+    var avail = Math.max(240, rbody.clientWidth - 24);
+    rd.baseW = avail;
+    var els = pageEls();
+    els.forEach(function(el, i){
+      var s = rd.sizes[i];
+      el.style.width = Math.round(avail * rd.zoom) + 'px';
+      el.style.height = Math.round(avail * rd.zoom * (s.h / s.w)) + 'px';
+    });
+    if(reset){
+      rd.token++;
+      els.forEach(function(el){ el.dataset.rendered = ''; el.innerHTML = '<div class="ph">…</div>'; });
+    }
+    updateVisible();
+  }
+
+  function renderPageEl(el, idx, token){
+    if(el.dataset.rendered === String(token)) return;
+    el.dataset.rendered = String(token);
+    rd.doc.getPage(idx + 1).then(function(page){
+      if(rd.token !== token) return;
+      var vp1 = page.getViewport({ scale: 1 });
+      var cssW = el.clientWidth || rd.baseW * rd.zoom;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var vp = page.getViewport({ scale: (cssW / vp1.width) * dpr });
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.floor(vp.width));
+      canvas.height = Math.max(1, Math.floor(vp.height));
+      el.innerHTML = '';
+      el.appendChild(canvas);
+      return page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+    }).catch(function(){ /* 单页失败忽略 */ });
+  }
+
+  function updateVisible(){
+    if(!rd.doc) return;
+    var els = pageEls();
+    if(!els.length) return;
+    var top = rbody.scrollTop, h = rbody.clientHeight;
+    var lo = top - h, hi = top + 2 * h;
+    var cur = 0, best = Infinity;
+    var token = rd.token;
+    els.forEach(function(el, i){
+      var et = el.offsetTop, eb = et + el.offsetHeight;
+      if(eb > lo && et < hi) renderPageEl(el, i, token);
+      var mid = Math.abs(et - top - h * 0.25);
+      if(mid < best){ best = mid; cur = i; }
+    });
+    rpager.textContent = (cur + 1) + ' / ' + els.length;
+  }
+
+  function onScroll(){
+    if(rd.raf) return;
+    rd.raf = requestAnimationFrame(function(){ rd.raf = 0; updateVisible(); });
+  }
+
+  function openBook(path){
+    var e = catalog.find(function(x){ return x.path === path; });
+    if(!e || !isPdf(e)){ closeReader(); return; }
+    closeReader();
+    reader.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    rd.path = path;
+    rtitle.textContent = e.title;
+    rraw.href = e.url;
+    rpager.textContent = '– / –';
+    pagesEl.innerHTML = '';
+    showStatus('正在加载《' + esc(e.title) + '》…');
+    var url = encPath(e.path);
+    var task = pdfjsLib.getDocument({ url: url });
+    task.promise.then(function(doc){
+      if(location.hash.slice(1) === '' ){ /* closed meanwhile */ }
+      if(decodeURIComponent(location.hash.slice(1) || '') !== path){ try{doc.destroy();}catch(err){} return; }
+      rd.doc = doc;
+      rd.zoom = 1;
+      showStatus('');
+      var arr = [];
+      for(var i = 0; i < doc.numPages; i++) arr.push(i);
+      return Promise.all(arr.map(function(i){
+        return doc.getPage(i + 1).then(function(p){
+          var v = p.getViewport({ scale: 1 });
+          return { w: v.width, h: v.height };
+        });
+      })).then(function(sizes){
+        if(rd.doc !== doc) return;
+        rd.sizes = sizes;
+        pagesEl.innerHTML = '';
+        sizes.forEach(function(){
+          var d = document.createElement('div'); d.className = 'page';
+          d.innerHTML = '<div class="ph">…</div>';
+          pagesEl.appendChild(d);
+        });
+        rbody.scrollTop = 0;
+        relayout(true);
+      });
+    }).catch(function(err){
+      showStatus('加载失败：' + esc(String(err && err.message || err)) +
+        '<br><a href="' + e.url + '" target="_blank" rel="noopener">在 GitHub 打开原文件</a>');
+    });
+  }
+
+  function syncFromHash(){
+    var raw = location.hash.slice(1);
+    if(!raw){ closeReader(); return; }
+    var path;
+    try{ path = decodeURIComponent(raw); }catch(err){ path = raw; }
+    openBook(path);
+  }
+
+  document.getElementById('rback').onclick = function(){
+    history.replaceState(null, '', location.pathname + location.search);
+    syncFromHash();
+  };
+  document.getElementById('zin').onclick = function(){ if(!rd.doc) return; rd.zoom = Math.min(4, rd.zoom * 1.25); relayout(true); };
+  document.getElementById('zout').onclick = function(){ if(!rd.doc) return; rd.zoom = Math.max(0.5, rd.zoom / 1.25); relayout(true); };
+  rbody.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('hashchange', syncFromHash);
+  window.addEventListener('resize', function(){ if(rd.doc) relayout(false); });
+
+  /* ---------- boot ---------- */
+  pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('assets/pdf.worker.min.js', location.href).href;
+  fetch('catalog.json').then(function(r){ return r.json(); }).then(function(data){
+    catalog = data;
+    renderChips();
+    renderGrid();
+    syncFromHash();
+  }).catch(function(err){
+    els.meta.textContent = '目录加载失败：' + err;
+  });
+})();
+</script>
+</body>
+</html>
