@@ -27,6 +27,7 @@ META = {
     "Fictions/And Then There Were None - Agatha Christie.pdf": ("无人生还", "Agatha Christie", "虚构 Fiction", "英文"),
     "Fictions/Bambi A Life in the Woods (Felix Salten) (z-library.sk, 1lib.sk, z-lib.sk).pdf": ("小鹿斑比", "Felix Salten", "虚构 Fiction", "英文"),
     "Fictions/Funny Story - Emily Henry.pdf": ("Funny Story", "Emily Henry", "虚构 Fiction", "英文"),
+    "Fictions/Funny Story - Emily Henry.docx": ("Funny Story（Word 可编辑版）", "Emily Henry", "虚构 Fiction", "英文"),
     "Fictions/jack-kerouac-on-the-road.pdf": ("在路上", "Jack Kerouac", "虚构 Fiction", "英文"),
     "Fictions/Jeannette_Walls_The_Glass_Castle.pdf": ("玻璃城堡", "Jeannette Walls", "虚构 Fiction", "英文"),
     "Fictions/Lady Chatterley's Lover - David Herbert Lawrence.pdf": ("查泰莱夫人的情人", "D. H. Lawrence", "虚构 Fiction", "英文"),

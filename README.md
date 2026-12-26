@@ -1,6 +1,6 @@
 # 📚 Henry 的电子书库
 
-> 34 本 · 89.2 MB · 公开仓库，任何人免登录可看
+> 35 本 · 89.6 MB · 公开仓库，任何人免登录可看
 
 **在线阅读（推荐，手机直接翻页）**：https://anti-pretender.github.io/ebooks/ —— 支持搜索、分类筛选。
 
@@ -8,12 +8,13 @@
 
 ---
 
-## 虚构 Fiction（14）
+## 虚构 Fiction（15）
 
 | 书名 | 作者 | 语言 | 格式 | 大小 | 阅读 |
 |---|---|---|---|---|---|
 | 2001：太空漫游 | Arthur C. Clarke | 英文 | PDF | 0.89 MB | [阅读](https://anti-pretender.github.io/ebooks/#Fictions/A%20Space%20Odyssey.pdf) |
 | Funny Story | Emily Henry | 英文 | PDF | 1.64 MB | [阅读](https://anti-pretender.github.io/ebooks/#Fictions/Funny%20Story%20-%20Emily%20Henry.pdf) |
+| Funny Story（Word 可编辑版） | Emily Henry | 英文 | DOCX | 0.33 MB | [阅读](https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Funny%20Story%20-%20Emily%20Henry.docx) |
 | 五号屠场 | Kurt Vonnegut | 英文 | PDF | 0.4 MB | [阅读](https://anti-pretender.github.io/ebooks/#Fictions/slaughterhouse-five.pdf) |
 | 在路上 | Jack Kerouac | 英文 | PDF | 1.64 MB | [阅读](https://anti-pretender.github.io/ebooks/#Fictions/jack-kerouac-on-the-road.pdf) |
 | 奥勃洛莫夫 | Ivan Goncharov | 英文 | PDF | 7.52 MB | [阅读](https://anti-pretender.github.io/ebooks/#Fictions/Oblomov%20%28Ivan%20Goncharov%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf) |
