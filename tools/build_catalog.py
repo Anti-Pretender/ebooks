@@ -94,6 +94,18 @@ def main():
     order = {c: i for i, c in enumerate(CATEGORY_ORDER)}
     entries.sort(key=lambda e: (order.get(e["category"], 99), e["title"]))
 
+    # 给 PDF 补上总页数（用于阅读进度条）；未装 pypdf 则跳过
+    try:
+        from pypdf import PdfReader
+        for e in entries:
+            if e["format"] == "pdf" and "pages" not in e:
+                try:
+                    e["pages"] = len(PdfReader(os.path.join(ROOT, e["path"])).pages)
+                except Exception as ex:
+                    print("PAGES FAIL", e["path"], ex)
+    except ImportError:
+        print("pypdf not installed; skip page counts")
+
     with open(os.path.join(ROOT, "catalog.json"), "w", encoding="utf-8") as f:
         json.dump(entries, f, ensure_ascii=False, indent=2)
 
