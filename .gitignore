@@ -1,0 +1,9 @@
+# 超过 GitHub 100MB 单文件限制的两本书，仅存本地，不入库
+Non-fictions/Campbell Biology*.pdf
+Non-fictions/Robert W. Christopherson*.pdf
+
+# 本地生成的浏览页与系统杂项
+书架.html
+Thumbs.db
+desktop.ini
+.DS_Store
