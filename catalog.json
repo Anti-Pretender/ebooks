@@ -1,7 +1,12 @@
 [
   {
     "title": "2001：太空漫游",
+    "title_en": "2001: A Space Odyssey",
     "author": "Arthur C. Clarke",
+    "nationality": "英国",
+    "nationality_en": "British",
+    "published": "1968",
+    "published_en": "1968",
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
@@ -17,15 +22,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/A%20Space%20Odyssey.pdf",
         "size_mb": 0.89,
         "title": "2001：太空漫游",
-        "pages": 110
+        "pages": 110,
+        "words": 63019,
+        "word_unit": "words"
       }
     ],
     "pages": 110,
+    "words": 63019,
+    "word_unit": "words",
     "cover": "covers/2001-a-space-odyssey.jpg"
   },
   {
     "title": "Funny Story",
+    "title_en": "Funny Story",
     "author": "Emily Henry",
+    "nationality": "美国",
+    "nationality_en": "American",
+    "published": "2024",
+    "published_en": "2024",
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
@@ -41,7 +55,9 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Funny%20Story%20-%20Emily%20Henry.pdf",
         "size_mb": 1.64,
         "title": "Funny Story",
-        "pages": 290
+        "pages": 290,
+        "words": 105599,
+        "word_unit": "words"
       },
       {
         "format": "docx",
@@ -49,15 +65,24 @@
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Funny%20Story%20-%20Emily%20Henry.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Funny%20Story%20-%20Emily%20Henry.docx",
         "size_mb": 0.33,
-        "title": "Funny Story（Word 可编辑版）"
+        "title": "Funny Story（Word 可编辑版）",
+        "words": 105390,
+        "word_unit": "words"
       }
     ],
     "pages": 290,
+    "words": 105599,
+    "word_unit": "words",
     "cover": "covers/funny-story-emily-henry-fb2a94b5.jpg"
   },
   {
     "title": "五号屠场",
+    "title_en": "Slaughterhouse-Five",
     "author": "Kurt Vonnegut",
+    "nationality": "美国",
+    "nationality_en": "American",
+    "published": "1969",
+    "published_en": "1969",
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
@@ -73,15 +98,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/slaughterhouse-five.pdf",
         "size_mb": 0.4,
         "title": "五号屠场",
-        "pages": 97
+        "pages": 97,
+        "words": 49782,
+        "word_unit": "words"
       }
     ],
     "pages": 97,
+    "words": 49782,
+    "word_unit": "words",
     "cover": "covers/slaughterhouse-five.jpg"
   },
   {
     "title": "在路上",
+    "title_en": "On the Road",
     "author": "Jack Kerouac",
+    "nationality": "美国",
+    "nationality_en": "American",
+    "published": "1957",
+    "published_en": "1957",
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
@@ -97,15 +131,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/jack-kerouac-on-the-road.pdf",
         "size_mb": 1.64,
         "title": "在路上",
-        "pages": 178
+        "pages": 178,
+        "words": 115435,
+        "word_unit": "words"
       }
     ],
     "pages": 178,
+    "words": 115435,
+    "word_unit": "words",
     "cover": "covers/jack-kerouac-on-the-road-04db905b.jpg"
   },
   {
     "title": "奥勃洛莫夫",
+    "title_en": "Oblomov",
     "author": "Ivan Goncharov",
+    "nationality": "俄罗斯",
+    "nationality_en": "Russian",
+    "published": "1859",
+    "published_en": "1859",
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
@@ -121,7 +164,9 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Oblomov%20%28Ivan%20Goncharov%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
         "size_mb": 7.52,
         "title": "奥勃洛莫夫",
-        "pages": 112
+        "pages": 112,
+        "words": 60837,
+        "word_unit": "words"
       },
       {
         "format": "docx",
@@ -129,15 +174,24 @@
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Oblomov%20%28Ivan%20Goncharov%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Oblomov%20%28Ivan%20Goncharov%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.docx",
         "size_mb": 0.17,
-        "title": "奥勃洛莫夫（Word 可编辑版）"
+        "title": "奥勃洛莫夫（Word 可编辑版）",
+        "words": 59457,
+        "word_unit": "words"
       }
     ],
     "pages": 112,
+    "words": 60837,
+    "word_unit": "words",
     "cover": "covers/oblomov-ivan-goncharov-z-library-sk-1lib-sk-z-li-9689177a.jpg"
   },
   {
     "title": "小鹿斑比",
+    "title_en": "Bambi, a Life in the Woods",
     "author": "Felix Salten",
+    "nationality": "奥地利",
+    "nationality_en": "Austrian",
+    "published": "1923",
+    "published_en": "1923",
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
@@ -153,15 +207,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Bambi%20A%20Life%20in%20the%20Woods%20%28Felix%20Salten%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
         "size_mb": 1.05,
         "title": "小鹿斑比",
-        "pages": 125
+        "pages": 125,
+        "words": 41441,
+        "word_unit": "words"
       }
     ],
     "pages": 125,
+    "words": 41441,
+    "word_unit": "words",
     "cover": "covers/bambi-a-life-in-the-woods-felix-salten-z-library-55f112ba.jpg"
   },
   {
     "title": "少年维特的烦恼",
+    "title_en": "The Sorrows of Young Werther",
     "author": "J. W. von Goethe",
+    "nationality": "德国",
+    "nationality_en": "German",
+    "published": "1774",
+    "published_en": "1774",
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
@@ -177,15 +240,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/The%20sorrows%20of%20young%20Werther%20%28Goethe%2C%20Johann%20Wolfgang%20von%2C%201749-1832%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
         "size_mb": 6.79,
         "title": "少年维特的烦恼",
-        "pages": 148
+        "pages": 148,
+        "words": 53045,
+        "word_unit": "words"
       }
     ],
     "pages": 148,
+    "words": 53045,
+    "word_unit": "words",
     "cover": "covers/the-sorrows-of-young-werther-goethe-johann-wolfg-c29b885f.jpg"
   },
   {
     "title": "局外人",
+    "title_en": "The Stranger",
     "author": "Albert Camus",
+    "nationality": "法国",
+    "nationality_en": "French",
+    "published": "1942",
+    "published_en": "1942",
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
@@ -201,15 +273,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/The%20Stranger.pdf",
         "size_mb": 0.34,
         "title": "局外人",
-        "pages": 48
+        "pages": 48,
+        "words": 33693,
+        "word_unit": "words"
       }
     ],
     "pages": 48,
+    "words": 33693,
+    "word_unit": "words",
     "cover": "covers/the-stranger.jpg"
   },
   {
     "title": "愤怒的葡萄",
+    "title_en": "The Grapes of Wrath",
     "author": "John Steinbeck",
+    "nationality": "美国",
+    "nationality_en": "American",
+    "published": "1939",
+    "published_en": "1939",
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
@@ -225,15 +306,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/The%20Grapes%20of%20Wrath%20%28John%20Steinbeck%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
         "size_mb": 2.12,
         "title": "愤怒的葡萄",
-        "pages": 528
+        "pages": 528,
+        "words": 207008,
+        "word_unit": "words"
       }
     ],
     "pages": 528,
+    "words": 207008,
+    "word_unit": "words",
     "cover": "covers/the-grapes-of-wrath.jpg"
   },
   {
     "title": "无人生还",
+    "title_en": "And Then There Were None",
     "author": "Agatha Christie",
+    "nationality": "英国",
+    "nationality_en": "British",
+    "published": "1939",
+    "published_en": "1939",
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
@@ -249,15 +339,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/And%20Then%20There%20Were%20None%20-%20Agatha%20Christie.pdf",
         "size_mb": 0.82,
         "title": "无人生还",
-        "pages": 169
+        "pages": 169,
+        "words": 54822,
+        "word_unit": "words"
       }
     ],
     "pages": 169,
+    "words": 54822,
+    "word_unit": "words",
     "cover": "covers/and-then-there-were-none-agatha-christie-ba95cdfa.jpg"
   },
   {
     "title": "查泰莱夫人的情人",
+    "title_en": "Lady Chatterley's Lover",
     "author": "D. H. Lawrence",
+    "nationality": "英国",
+    "nationality_en": "British",
+    "published": "1928",
+    "published_en": "1928",
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
@@ -273,15 +372,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Lady%20Chatterley%27s%20Lover%20-%20David%20Herbert%20Lawrence.pdf",
         "size_mb": 1.48,
         "title": "查泰莱夫人的情人",
-        "pages": 308
+        "pages": 308,
+        "words": 117471,
+        "word_unit": "words"
       }
     ],
     "pages": 308,
+    "words": 117471,
+    "word_unit": "words",
     "cover": "covers/lady-chatterleys-lover.jpg"
   },
   {
     "title": "玻璃城堡",
+    "title_en": "The Glass Castle",
     "author": "Jeannette Walls",
+    "nationality": "美国",
+    "nationality_en": "American",
+    "published": "2005",
+    "published_en": "2005",
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
@@ -297,15 +405,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Jeannette_Walls_The_Glass_Castle.pdf",
         "size_mb": 0.98,
         "title": "玻璃城堡",
-        "pages": 181
+        "pages": 181,
+        "words": 99653,
+        "word_unit": "words"
       }
     ],
     "pages": 181,
+    "words": 99653,
+    "word_unit": "words",
     "cover": "covers/jeannette-walls-the-glass-castle-5c099044.jpg"
   },
   {
     "title": "苏菲的世界（英文版）",
+    "title_en": "Sophie's World",
     "author": "Jostein Gaarder",
+    "nationality": "挪威",
+    "nationality_en": "Norwegian",
+    "published": "1991（英文版 1994）",
+    "published_en": "1991 (English ed. 1994)",
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
@@ -321,15 +438,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/sophies%20world%20full%20text.pdf",
         "size_mb": 0.79,
         "title": "苏菲的世界（英文版）",
-        "pages": 304
+        "pages": 304,
+        "words": 164779,
+        "word_unit": "words"
       }
     ],
     "pages": 304,
+    "words": 164779,
+    "word_unit": "words",
     "cover": "covers/sophies-world.jpg"
   },
   {
     "title": "银河系漫游指南",
+    "title_en": "The Hitchhiker's Guide to the Galaxy",
     "author": "Douglas Adams",
+    "nationality": "英国",
+    "nationality_en": "British",
+    "published": "1979",
+    "published_en": "1979",
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
@@ -345,15 +471,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/The%20Hitchhikers%20Guide%20to%20the%20Galaxy%20%28Douglas%20Adams%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
         "size_mb": 0.74,
         "title": "银河系漫游指南",
-        "pages": 261
+        "pages": 261,
+        "words": 46795,
+        "word_unit": "words"
       }
     ],
     "pages": 261,
+    "words": 46795,
+    "word_unit": "words",
     "cover": "covers/the-hitchhikers-guide-to-the-galaxy-douglas-adam-a736301e.jpg"
   },
   {
     "title": "World Social Report 2024",
+    "title_en": "World Social Report 2024",
     "author": "United Nations DESA",
+    "nationality": "国际组织",
+    "nationality_en": "International organization",
+    "published": "2024",
+    "published_en": "2024",
     "category": "非虚构 Non-fiction",
     "lang": "英文",
     "format": "pdf",
@@ -369,15 +504,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/DESA-World-Social-Report_2024_FINAL_WEB.pdf",
         "size_mb": 4.22,
         "title": "World Social Report 2024",
-        "pages": 102
+        "pages": 102,
+        "words": 46339,
+        "word_unit": "words"
       }
     ],
     "pages": 102,
+    "words": 46339,
+    "word_unit": "words",
     "cover": "covers/world-social-report-2024.jpg"
   },
   {
     "title": "一个数学家的叹息",
+    "title_en": "A Mathematician's Lament",
     "author": "Paul Lockhart",
+    "nationality": "美国",
+    "nationality_en": "American",
+    "published": "2009",
+    "published_en": "2009",
     "category": "非虚构 Non-fiction",
     "lang": "英文",
     "format": "pdf",
@@ -393,15 +537,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/A%20Mathematicians%20Lament.pdf",
         "size_mb": 1.11,
         "title": "一个数学家的叹息",
-        "pages": 83
+        "pages": 83,
+        "words": 22629,
+        "word_unit": "words"
       }
     ],
     "pages": 83,
+    "words": 22629,
+    "word_unit": "words",
     "cover": "covers/a-mathematicians-lament-c9c60a75.jpg"
   },
   {
     "title": "企鹅世界史（第6版）",
+    "title_en": "The Penguin History of the World (6th ed.)",
     "author": "J. M. Roberts & Odd Arne Westad",
+    "nationality": "英国 / 挪威",
+    "nationality_en": "British / Norwegian",
+    "published": "1976（第6版 2013）",
+    "published_en": "1976 (6th ed. 2013)",
     "category": "非虚构 Non-fiction",
     "lang": "英文",
     "format": "epub",
@@ -416,14 +569,23 @@
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/The%20Penguin%20History%20of%20the%20World%20%286th%20edition%29%20%28J.%20M.%20Roberts%2C%20Odd%20Arne%20Westad%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.epub",
         "read_url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/The%20Penguin%20History%20of%20the%20World%20%286th%20edition%29%20%28J.%20M.%20Roberts%2C%20Odd%20Arne%20Westad%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.epub",
         "size_mb": 18.5,
-        "title": "企鹅世界史（第6版）"
+        "title": "企鹅世界史（第6版）",
+        "words": 516049,
+        "word_unit": "words"
       }
     ],
+    "words": 516049,
+    "word_unit": "words",
     "cover": "covers/penguin-history-of-the-world.jpg"
   },
   {
     "title": "文言虚词综合讲义（第四节）",
+    "title_en": "Classical Chinese Function Words: Lecture 4",
     "author": "—",
+    "nationality": "—",
+    "nationality_en": "—",
+    "published": "—",
+    "published_en": "—",
     "category": "非虚构 Non-fiction",
     "lang": "中文",
     "format": "docx",
@@ -438,14 +600,23 @@
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/%E7%AC%AC%E5%9B%9B%E8%8A%82%E8%99%9A%E8%AF%8D%E7%BB%BC%E5%90%88_%E8%AE%B2%E4%B9%89.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/%E7%AC%AC%E5%9B%9B%E8%8A%82%E8%99%9A%E8%AF%8D%E7%BB%BC%E5%90%88_%E8%AE%B2%E4%B9%89.docx",
         "size_mb": 0.07,
-        "title": "文言虚词综合讲义（第四节）"
+        "title": "文言虚词综合讲义（第四节）",
+        "words": 5439,
+        "word_unit": "chars"
       }
     ],
+    "words": 5439,
+    "word_unit": "chars",
     "cover": "covers/chinese-function-words-handout.jpg"
   },
   {
     "title": "语言研究（The Study of Language）",
+    "title_en": "The Study of Language",
     "author": "George Yule",
+    "nationality": "英国",
+    "nationality_en": "British",
+    "published": "1985（第4版 2010）",
+    "published_en": "1985 (4th ed. 2010)",
     "category": "非虚构 Non-fiction",
     "lang": "英文",
     "format": "pdf",
@@ -461,15 +632,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/the-study-of-language-george-yule.pdf",
         "size_mb": 12.0,
         "title": "语言研究（The Study of Language）",
-        "pages": 340
+        "pages": 340,
+        "words": 110239,
+        "word_unit": "words"
       }
     ],
     "pages": 340,
+    "words": 110239,
+    "word_unit": "words",
     "cover": "covers/the-study-of-language-george-yule-e5e56b71.jpg"
   },
   {
     "title": "贫穷的本质",
+    "title_en": "Poor Economics",
     "author": "Abhijit V. Banerjee & Esther Duflo",
+    "nationality": "印度 / 法国、美国",
+    "nationality_en": "Indian / French-American",
+    "published": "2011（2025 增订版）",
+    "published_en": "2011 (2025 ed.)",
     "category": "非虚构 Non-fiction",
     "lang": "英文",
     "format": "pdf",
@@ -485,15 +665,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/Poor%20Economics%20%28Abhijit%20V.%20Banerjee%20%20Esther%20Duflo%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
         "size_mb": 4.82,
         "title": "贫穷的本质",
-        "pages": 394
+        "pages": 394,
+        "words": 141244,
+        "word_unit": "words"
       }
     ],
     "pages": 394,
+    "words": 141244,
+    "word_unit": "words",
     "cover": "covers/poor-economics-abhijit-v-banerjee-esther-duflo-z-598b9663.jpg"
   },
   {
     "title": "哲学小史",
+    "title_en": "A Little History of Philosophy",
     "author": "Nigel Warburton",
+    "nationality": "英国",
+    "nationality_en": "British",
+    "published": "2011",
+    "published_en": "2011",
     "category": "哲学 Philosophy",
     "lang": "英文",
     "format": "pdf",
@@ -509,15 +698,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/Philosophy/nigel-warburton-a-little-history-of-philosophy-yale-university-press-2011.pdf",
         "size_mb": 1.57,
         "title": "哲学小史",
-        "pages": 261
+        "pages": 261,
+        "words": 71768,
+        "word_unit": "words"
       }
     ],
     "pages": 261,
+    "words": 71768,
+    "word_unit": "words",
     "cover": "covers/nigel-warburton-a-little-history-of-philosophy-y-b63fc7c5.jpg"
   },
   {
     "title": "哲学研究",
+    "title_en": "Philosophical Investigations",
     "author": "Ludwig Wittgenstein",
+    "nationality": "奥地利 / 英国",
+    "nationality_en": "Austrian-British",
+    "published": "1953",
+    "published_en": "1953",
     "category": "哲学 Philosophy",
     "lang": "英文",
     "format": "pdf",
@@ -533,15 +731,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/Philosophy/Philosophical%20Investigations%20%28Wittgenstein%2C%20LudwigAnscombe%20etc.%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
         "size_mb": 3.45,
         "title": "哲学研究",
-        "pages": 589
+        "pages": 589,
+        "words": 212185,
+        "word_unit": "words"
       }
     ],
     "pages": 589,
+    "words": 212185,
+    "word_unit": "words",
     "cover": "covers/philosophical-investigations.jpg"
   },
   {
     "title": "语词和对象",
+    "title_en": "Word and Object",
     "author": "Willard Van Orman Quine",
+    "nationality": "美国",
+    "nationality_en": "American",
+    "published": "1960",
+    "published_en": "1960",
     "category": "哲学 Philosophy",
     "lang": "英文",
     "format": "pdf",
@@ -557,15 +764,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/Philosophy/Word%20and%20Object%20%28Willard%20Van%20Orman%20Quine%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
         "size_mb": 1.75,
         "title": "语词和对象",
-        "pages": 309
+        "pages": 309,
+        "words": 124021,
+        "word_unit": "words"
       }
     ],
     "pages": 309,
+    "words": 124021,
+    "word_unit": "words",
     "cover": "covers/word-and-object-willard-van-orman-quine-z-librar-2892c164.jpg"
   },
   {
     "title": "逻辑哲学论",
+    "title_en": "Tractatus Logico-Philosophicus",
     "author": "Ludwig Wittgenstein",
+    "nationality": "奥地利 / 英国",
+    "nationality_en": "Austrian-British",
+    "published": "1921",
+    "published_en": "1921",
     "category": "哲学 Philosophy",
     "lang": "英文",
     "format": "pdf",
@@ -581,15 +797,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/Philosophy/Tractatus%20Logico-Philosophicus.pdf",
         "size_mb": 1.23,
         "title": "逻辑哲学论",
-        "pages": 173
+        "pages": 173,
+        "words": 49678,
+        "word_unit": "words"
       }
     ],
     "pages": 173,
+    "words": 49678,
+    "word_unit": "words",
     "cover": "covers/tractatus-logico-philosophicus.jpg"
   },
   {
     "title": "燃烧的原野",
+    "title_en": "El llano en llamas",
     "author": "Juan Rulfo",
+    "nationality": "墨西哥",
+    "nationality_en": "Mexican",
+    "published": "1953",
+    "published_en": "1953",
     "category": "西语书籍",
     "lang": "西语",
     "format": "pdf",
@@ -605,15 +830,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/el_llano_en_llamas-juan_rulfo.pdf",
         "size_mb": 0.49,
         "title": "燃烧的原野",
-        "pages": 90
+        "pages": 90,
+        "words": 34782,
+        "word_unit": "words"
       }
     ],
     "pages": 90,
+    "words": 34782,
+    "word_unit": "words",
     "cover": "covers/el-llano-en-llamas.jpg"
   },
   {
     "title": "百年孤独（英文版）",
+    "title_en": "One Hundred Years of Solitude",
     "author": "Gabriel García Márquez",
+    "nationality": "哥伦比亚",
+    "nationality_en": "Colombian",
+    "published": "1967",
+    "published_en": "1967",
     "category": "西语书籍",
     "lang": "英文",
     "format": "pdf",
@@ -629,15 +863,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/One%20Hundred%20Years%20of%20Solitude%20-%20Gabriel%20Garcia%20Marquez.pdf",
         "size_mb": 1.2,
         "title": "百年孤独（英文版）",
-        "pages": 265
+        "pages": 265,
+        "words": 144703,
+        "word_unit": "words"
       }
     ],
     "pages": 265,
+    "words": 144703,
+    "word_unit": "words",
     "cover": "covers/one-hundred-years-of-solitude-gabriel-garcia-mar-dd075ef2.jpg"
   },
   {
     "title": "百年孤独（西语原版）",
+    "title_en": "Cien años de soledad",
     "author": "Gabriel García Márquez",
+    "nationality": "哥伦比亚",
+    "nationality_en": "Colombian",
+    "published": "1967",
+    "published_en": "1967",
     "category": "西语书籍",
     "lang": "西语",
     "format": "pdf",
@@ -653,15 +896,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/Cien%20anos%20de%20soledad%28v.3%29%20-%20Gabriel%20Garcia%20Marquez%20%281%29.pdf",
         "size_mb": 1.7,
         "title": "百年孤独（西语原版）",
-        "pages": 404
+        "pages": 404,
+        "words": 140863,
+        "word_unit": "words"
       }
     ],
     "pages": 404,
+    "words": 140863,
+    "word_unit": "words",
     "cover": "covers/cien-anos-de-soledad-v-3-gabriel-garcia-marquez--feef3f72.jpg"
   },
   {
     "title": "红皇后",
+    "title_en": "Reina Roja",
     "author": "Juan Gómez-Jurado",
+    "nationality": "西班牙",
+    "nationality_en": "Spanish",
+    "published": "2018",
+    "published_en": "2018",
     "category": "西语书籍",
     "lang": "西语",
     "format": "pdf",
@@ -677,15 +929,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/Reina-Roja-Juan-GomezJurado.pdf",
         "size_mb": 1.69,
         "title": "红皇后",
-        "pages": 395
+        "pages": 395,
+        "words": 109974,
+        "word_unit": "words"
       }
     ],
     "pages": 395,
+    "words": 109974,
+    "word_unit": "words",
     "cover": "covers/reina-roja-juan-gomezjurado-e0a06789.jpg"
   },
   {
     "title": "芒果街上的小屋（西语版）",
+    "title_en": "The House on Mango Street",
     "author": "Sandra Cisneros",
+    "nationality": "美国",
+    "nationality_en": "American",
+    "published": "1984",
+    "published_en": "1984",
     "category": "西语书籍",
     "lang": "西语",
     "format": "pdf",
@@ -701,15 +962,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/La%20casa%20en%20Mango%20Street%20_%20the%20H%20-%20Sandra%20Cisneros.pdf",
         "size_mb": 1.35,
         "title": "芒果街上的小屋（西语版）",
-        "pages": 131
+        "pages": 131,
+        "words": 25381,
+        "word_unit": "words"
       }
     ],
     "pages": 131,
+    "words": 25381,
+    "word_unit": "words",
     "cover": "covers/la-casa-en-mango-street-the-h-sandra-cisneros-b87a2fd3.jpg"
   },
   {
     "title": "苏菲的世界（西语版）",
+    "title_en": "El mundo de Sofía",
     "author": "Jostein Gaarder",
+    "nationality": "挪威",
+    "nationality_en": "Norwegian",
+    "published": "1991",
+    "published_en": "1991",
     "category": "西语书籍",
     "lang": "西语",
     "format": "pdf",
@@ -725,15 +995,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/El%20Mundo%20de%20Sof%C3%ADa.pdf",
         "size_mb": 0.93,
         "title": "苏菲的世界（西语版）",
-        "pages": 526
+        "pages": 526,
+        "words": 169984,
+        "word_unit": "words"
       }
     ],
     "pages": 526,
+    "words": 169984,
+    "word_unit": "words",
     "cover": "covers/el-mundo-de-sofia.jpg"
   },
   {
     "title": "露露的年龄",
+    "title_en": "Las edades de Lulú",
     "author": "Almudena Grandes",
+    "nationality": "西班牙",
+    "nationality_en": "Spanish",
+    "published": "1989",
+    "published_en": "1989",
     "category": "西语书籍",
     "lang": "西语",
     "format": "pdf",
@@ -749,15 +1028,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/Las%20edades%20de%20Lul%C3%BA.pdf",
         "size_mb": 0.73,
         "title": "露露的年龄",
-        "pages": 88
+        "pages": 88,
+        "words": 68946,
+        "word_unit": "words"
       }
     ],
     "pages": 88,
+    "words": 68946,
+    "word_unit": "words",
     "cover": "covers/las-edades-de-lul-1fde09e5.jpg"
   },
   {
     "title": "2022年深圳市中考语文真题（空白卷）",
+    "title_en": "2022 Shenzhen Zhongkao Chinese Exam (Blank)",
     "author": "—",
+    "nationality": "中国",
+    "nationality_en": "Chinese",
+    "published": "2022",
+    "published_en": "2022",
     "category": "考试资料",
     "lang": "中文",
     "format": "pdf",
@@ -773,15 +1061,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#2022%E5%B9%B4%E5%B9%BF%E4%B8%9C%E7%9C%81%E6%B7%B1%E5%9C%B3%E5%B8%82%E4%B8%AD%E8%80%83%E8%AF%AD%E6%96%87%E7%9C%9F%E9%A2%98%EF%BC%88%E7%A9%BA%E7%99%BD%E5%8D%B7%EF%BC%89.pdf",
         "size_mb": 0.29,
         "title": "2022年深圳市中考语文真题（空白卷）",
-        "pages": 8
+        "pages": 8,
+        "words": 4113,
+        "word_unit": "chars"
       }
     ],
     "pages": 8,
+    "words": 4113,
+    "word_unit": "chars",
     "cover": "covers/shenzhen-zhongkao-chinese-2022.jpg"
   },
   {
     "title": "SAT Practice Test 1 答案与解析（Digital）",
+    "title_en": "SAT Practice Test 1 Answer Explanations (Digital)",
     "author": "College Board",
+    "nationality": "美国",
+    "nationality_en": "American",
+    "published": "2022",
+    "published_en": "2022",
     "category": "考试资料",
     "lang": "英文",
     "format": "pdf",
@@ -797,15 +1094,24 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#sat-practice-test-1-answers-digital.pdf",
         "size_mb": 0.64,
         "title": "SAT Practice Test 1 答案与解析（Digital）",
-        "pages": 48
+        "pages": 48,
+        "words": 21332,
+        "word_unit": "words"
       }
     ],
     "pages": 48,
+    "words": 21332,
+    "word_unit": "words",
     "cover": "covers/sat-practice-test-1-answers.jpg"
   },
   {
     "title": "SAT Practice Test 1（Digital）",
+    "title_en": "SAT Practice Test 1 (Digital)",
     "author": "College Board",
+    "nationality": "美国",
+    "nationality_en": "American",
+    "published": "2022",
+    "published_en": "2022",
     "category": "考试资料",
     "lang": "英文",
     "format": "pdf",
@@ -821,10 +1127,14 @@
         "read_url": "https://anti-pretender.github.io/ebooks/#sat-practice-test-1-digital.pdf",
         "size_mb": 4.29,
         "title": "SAT Practice Test 1（Digital）",
-        "pages": 56
+        "pages": 56,
+        "words": 11681,
+        "word_unit": "words"
       }
     ],
     "pages": 56,
+    "words": 11681,
+    "word_unit": "words",
     "cover": "covers/sat-practice-test-1.jpg"
   }
 ]

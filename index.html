@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Henry 的书架</title>
 <script>
-  try{ if(localStorage.getItem('ebooks_site_theme_v1') === 'dark') document.documentElement.setAttribute('data-site-theme','dark'); }catch(e){}
+  try{
+    if(localStorage.getItem('ebooks_site_theme_v1') === 'dark') document.documentElement.setAttribute('data-site-theme','dark');
+    if(localStorage.getItem('ebooks_site_lang_v1') === 'en'){ document.documentElement.lang = 'en'; document.documentElement.setAttribute('data-site-lang','en'); }
+  }catch(e){}
 </script>
 <style>
   :root{
@@ -27,11 +30,13 @@
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
     -webkit-font-smoothing:antialiased}
   header{padding:calc(20px + env(safe-area-inset-top)) 18px 8px; max-width:1080px; margin:0 auto}
-  .head-row{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+  .head-row{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  .head-title{flex:1 1 190px; min-width:0}
+  .head-actions{display:flex; align-items:center; gap:6px; flex:0 0 auto; margin-left:auto; margin-top:3px}
   h1{margin:0; font-family:Georgia,"Noto Serif SC","Songti SC",serif; font-weight:700; font-size:28px; letter-spacing:.5px}
   .sub{margin:6px 0 0; color:var(--muted); font-size:13px}
-  .site-theme{flex:0 0 auto; margin-top:3px; border:1px solid var(--line); background:var(--card); color:var(--ink);
-    border-radius:999px; padding:7px 12px; font-size:13px; font-family:inherit; cursor:pointer; white-space:nowrap}
+  .site-theme{flex:0 0 auto; margin-top:0; border:1px solid var(--line); background:var(--card); color:var(--ink);
+    border-radius:999px; padding:7px 11px; font-size:12.5px; font-family:inherit; cursor:pointer; white-space:nowrap}
   .site-theme:hover{border-color:var(--muted)}
   .toolbar{position:sticky; top:0; z-index:5; background:var(--toolbar-bg); backdrop-filter:blur(8px);
     padding:10px 18px 10px; border-bottom:1px solid var(--line)}
@@ -70,13 +75,18 @@
   .book:hover .info, .book:focus-within .info, .book.open .info{
     opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto}
   .info::before{content:""; position:absolute; left:0; right:0; top:-12px; height:12px}
-  .info h2{margin:0; font-family:Georgia,"Noto Serif SC","Songti SC",serif; font-size:15.5px; line-height:1.38; font-weight:700}
-  .author{color:var(--muted); font-size:12.5px; margin-top:3px}
+  .info h2{margin:0; font-family:Georgia,"Noto Serif SC","Songti SC",serif; font-size:15.5px; line-height:1.38; font-weight:700; overflow-wrap:anywhere}
+  .author{color:var(--muted); font-size:12.5px; margin-top:3px; overflow-wrap:anywhere}
+  .facts{display:grid; grid-template-columns:auto minmax(0,1fr); gap:3px 7px; margin-top:8px; padding-top:7px;
+    border-top:1px dashed var(--line); font-size:11px; line-height:1.4}
+  .fact{display:contents}
+  .fk{color:var(--muted); white-space:nowrap}
+  .fv{font-weight:600; text-align:right; overflow-wrap:anywhere}
   .tags{display:flex; flex-wrap:wrap; gap:5px; margin-top:8px}
   .tag{font-size:11px; padding:2px 6px; border-radius:6px; background:var(--tag-bg); color:var(--tag-ink)}
   .tag.cat{background:var(--accent-soft); color:var(--accent)}
   .actions{display:flex; gap:6px; margin-top:9px; position:relative}
-  .btn{flex:1; text-align:center; padding:7px 8px; border-radius:8px; font-size:12.5px; text-decoration:none;
+  .btn{flex:1; min-width:0; text-align:center; padding:7px 6px; border-radius:8px; font-size:12.5px; text-decoration:none;
     border:1px solid var(--line); color:var(--ink); background:var(--card); white-space:nowrap;
     font-family:inherit; cursor:pointer; line-height:1.25}
   .btn.primary{background:var(--ink); color:var(--bg); border-color:var(--ink)}
@@ -108,6 +118,11 @@
     main{padding-left:14px; padding-right:14px}
     .toolbar{padding-left:14px; padding-right:14px}
     .info{left:-4px; right:-4px}
+    h1{font-size:21px}
+    .head-row{gap:6px 10px}
+    .head-actions{gap:5px; margin-top:2px}
+    .head-actions .site-theme{padding:6px 9px; font-size:12px}
+    .sub{font-size:12px}
   }
 
   /* ---------- 正在读进度卡片 ---------- */
@@ -254,11 +269,14 @@
 
 <header>
   <div class="head-row">
-    <div>
-      <h1>📚 Henry 的书架</h1>
-      <p class="sub">PDF / Word 可直接在线阅读 · EPUB 下载后阅读</p>
+    <div class="head-title">
+      <h1 id="siteHeading" data-i18n="siteTitle">📚 Henry 的书架</h1>
+      <p class="sub" data-i18n="subtitle">PDF / Word 可直接在线阅读 · EPUB 下载后阅读</p>
     </div>
-    <button id="siteTheme" class="site-theme" type="button" aria-label="切换夜间模式">🌙 夜间</button>
+    <div class="head-actions">
+      <button id="langToggle" class="site-theme" type="button" aria-label="Switch to English">🌐 English</button>
+      <button id="siteTheme" class="site-theme" type="button" aria-label="切换夜间模式">🌙 夜间</button>
+    </div>
   </div>
 </header>
 
@@ -266,7 +284,7 @@
   <div class="toolbar-inner">
     <div class="search-wrap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input id="search" type="search" placeholder="搜书名、作者、关键词…" autocomplete="off">
+      <input id="search" type="search" data-i18n-placeholder="searchPh" placeholder="搜书名、作者、关键词…" autocomplete="off">
     </div>
     <div class="chips" id="chips"></div>
   </div>
@@ -274,31 +292,31 @@
 
 <main>
   <section id="journey" hidden>
-    <div class="j-top"><span class="j-label">正在读</span><h3 class="j-title" id="jtitle"></h3><span class="j-pct" id="jpct">0%</span></div>
+    <div class="j-top"><span class="j-label" data-i18n="readingNow">正在读</span><h3 class="j-title" id="jtitle"></h3><span class="j-pct" id="jpct">0%</span></div>
     <div class="j-bar"><i id="jfill"></i></div>
-    <div class="j-info"><span id="jpages"></span><span id="jstat"></span><a id="jread" href="#" target="_blank" rel="noopener">继续读 →</a></div>
+    <div class="j-info"><span id="jpages"></span><span id="jstat"></span><a id="jread" href="#" target="_blank" rel="noopener" data-i18n="continueRead">继续读 →</a></div>
   </section>
-  <div id="meta">加载中…</div>
+  <div id="meta" data-i18n="loading">加载中…</div>
   <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" hidden>没有找到匹配的书，换个关键词试试。</div>
+  <div class="empty" id="empty" hidden data-i18n="empty">没有找到匹配的书，换个关键词试试。</div>
 </main>
-<footer>链接直达某本书：在本页地址后加 #<code>文件路径</code>，例如 <code>#Fictions/slaughterhouse-five.pdf</code></footer>
+<footer data-i18n-html="footer">链接直达某本书：在本页地址后加 #<code>文件路径</code>，例如 <code>#Fictions/slaughterhouse-five.pdf</code></footer>
 
 <div id="reader">
   <div class="rbar" id="rbar">
     <div class="rbar-row">
-      <button id="rback" aria-label="返回书架">← 书架</button>
+      <button id="rback" aria-label="返回书架" data-i18n="back">← 书架</button>
       <div class="rtitle" id="rtitle"></div>
-      <button id="rbm" aria-label="书签">🔖 书签</button>
+      <button id="rbm" aria-label="书签" data-i18n="bookmarks">🔖 书签</button>
       <button id="rfs" aria-label="全屏">⛶ 全屏</button>
     </div>
     <div class="rbar-row rbar-sub">
-      <button id="zout" aria-label="缩小">−</button>
+      <button id="zout" aria-label="缩小" data-i18n-aria="zoomOutAria">−</button>
       <span class="rpager" id="rpager">– / –</span>
-      <button id="zin" aria-label="放大">＋</button>
+      <button id="zin" aria-label="放大" data-i18n-aria="zoomInAria">＋</button>
       <span class="rbar-sep"></span>
-      <button id="rdsp" aria-label="显示设置">⚙ 显示</button>
-      <a id="rraw" href="#" target="_blank" rel="noopener">⬇ 原文件</a>
+      <button id="rdsp" aria-label="显示设置" data-i18n="display">⚙ 显示</button>
+      <a id="rraw" href="#" target="_blank" rel="noopener" data-i18n="rawFile">⬇ 原文件</a>
     </div>
   </div>
   <div class="rbody" id="rbody">
@@ -309,8 +327,8 @@
   <div id="bmpanel" hidden>
     <div class="bmsheet">
       <div class="bmhead">
-        <strong>🔖 书签</strong><span id="bmbook"></span>
-        <button id="bmclose" aria-label="关闭书签">关闭</button>
+        <strong data-i18n="bookmarks">🔖 书签</strong><span id="bmbook"></span>
+        <button id="bmclose" aria-label="关闭书签" data-i18n="close">关闭</button>
       </div>
       <button class="bmadd" id="bmadd">＋ 添加当前页书签</button>
       <div class="bmlist" id="bmlist"></div>
@@ -319,19 +337,19 @@
   <div id="dspanel" hidden>
     <div class="bmsheet">
       <div class="bmhead">
-        <strong>⚙ 显示</strong><span id="dsinfo"></span>
-        <button id="dsclose" aria-label="关闭显示设置">关闭</button>
+        <strong data-i18n="display">⚙ 显示</strong><span id="dsinfo"></span>
+        <button id="dsclose" aria-label="关闭显示设置" data-i18n="close">关闭</button>
       </div>
       <div class="dsbody">
         <div class="dssec">
-          <div class="dsh">页面色调 <span class="dshint">（预设一键换，也可在调色板自选背景色）</span></div>
+          <div class="dsh"><span data-i18n="themeHeading">页面色调</span> <span class="dshint" data-i18n="themeHint">（预设一键换，也可在调色板自选背景色）</span></div>
           <div class="dchips" id="thchips"></div>
         </div>
         <div class="dssec">
-          <div class="dsh">页面大小 <span class="dshint">（拖滑条自由选比例，或点下面预设；顶栏 − / ＋ 也能微调）</span></div>
+          <div class="dsh"><span data-i18n="zoomHeading">页面大小</span> <span class="dshint" data-i18n="zoomHint">（拖滑条自由选比例，或点下面预设；顶栏 − / ＋ 也能微调）</span></div>
           <div class="dchips" id="zmchips"></div>
           <div class="zmslider">
-            <input type="range" id="zms" min="20" max="400" step="5" value="100" aria-label="缩放比例">
+            <input type="range" id="zms" min="20" max="400" step="5" value="100" aria-label="缩放比例" data-i18n-aria="zoomAria">
             <span class="zmsval" id="zmsval">100%</span>
           </div>
         </div>
@@ -347,9 +365,115 @@
 <script>
 (function(){
   'use strict';
-  var CAT_LABEL = function(c){ return c.split(' ')[0]; };
+  var LANG_KEY = 'ebooks_site_lang_v1';
+  var LANG = 'zh';
+  var I18N = {
+    zh: {
+      siteTitle: '📚 Henry 的书架', pageTitle: 'Henry 的书架',
+      subtitle: 'PDF / Word 可直接在线阅读 · EPUB 下载后阅读',
+      langBtn: '🌐 English', langAria: 'Switch to English',
+      themeBtnNight: '🌙 夜间', themeBtnDay: '☀️ 日间',
+      themeToNightAria: '切换到夜间模式', themeToDayAria: '切换到日间模式',
+      searchPh: '搜书名、作者、关键词…', loading: '加载中…',
+      booksTotal: '共 {n} 本', booksShown: '共 {total} 本，当前显示 {shown} 本',
+      catAll: '全部',
+      langEn: '英文', langZh: '中文', langEs: '西语',
+      readingNow: '正在读', continueRead: '继续读 →',
+      pageOf: '第 {cur} / {total} 页', daysRead: '已读 {n} 天', pagesPerDay: '日均 {n} 页',
+      etaDays: '预计还要 {n} 天', notStarted: '还没开始打卡',
+      empty: '没有找到匹配的书，换个关键词试试。',
+      footer: '链接直达某本书：在本页地址后加 #<code>文件路径</code>，例如 <code>#Fictions/slaughterhouse-five.pdf</code>',
+      back: '← 书架', bookmarks: '🔖 书签', fullscreen: '⛶ 全屏', exitFullscreen: '✕ 退出',
+      display: '⚙ 显示', rawFile: '⬇ 原文件', zoomOutAria: '缩小', zoomInAria: '放大', close: '关闭',
+      bookmarkEmpty: '这本书还没有书签。读到想记住的地方，点上面按钮加一个。',
+      addBookmark: '＋ 添加当前页书签', addBookmarkPage: '＋ 添加当前页书签（第 {n} 页）',
+      bookmarkAdded: '第 {n} 页已加书签 ✓', bookmarkAddedAt: '{time} 添加', bookmarkPage: '第 {n} 页',
+      bookmarkToast: '已添加第 {n} 页书签', deleteBookmarkAria: '删除书签',
+      themeHeading: '页面色调', themeHint: '（预设一键换，也可在调色板自选背景色）',
+      zoomHeading: '页面大小', zoomHint: '（拖滑条自由选比例，或点下面预设；顶栏 − / ＋ 也能微调）',
+      zoomAria: '缩放比例', palette: '调色板 · 自选背景色', paletteAria: '自定义页面背景色',
+      themeOriginal: '原图', themeWhite: '白纸', themeWarm: '暖纸', themeGreen: '护眼绿', themeOptNight: '夜间',
+      zoomFitW: '适应宽度', zoomFitP: '整页',
+      currentDocx: '当前 {pct}% · Word 文档', currentPdf: '当前 {pct}% · 第 {page} 页',
+      loadingWord: '正在加载《{title}》（Word）…', loadingPdf: '正在加载《{title}》…',
+      wordNoPages: 'Word 已载入，但没有可显示的页面。',
+      wordLoadFail: 'Word 加载失败：{err}', downloadWord: '下载 Word 文件',
+      loadFail: '加载失败：{err}', openOnGithub: '在 GitHub 打开原文件', catalogFail: '目录加载失败：{err}', wordLibMissing: 'Word 渲染组件未加载',
+      notStated: '未注明', nationality: '国籍', published: '出版', length: '篇幅',
+      formatDefault: '默认', readOnline: '📖 在线阅读', githubPage: 'GitHub 页面', download: '下载',
+      formatToggleAria: '选择文件格式', coverAlt: '《{title}》封面', pageCountTag: '{n} 页'
+    },
+    en: {
+      siteTitle: "📚 Henry's Bookshelf", pageTitle: "Henry's Bookshelf",
+      subtitle: 'Read PDF / Word right in your browser · Download EPUB to read',
+      langBtn: '🌐 中文', langAria: '切换到中文',
+      themeBtnNight: '🌙 Night', themeBtnDay: '☀️ Day',
+      themeToNightAria: 'Switch to night mode', themeToDayAria: 'Switch to day mode',
+      searchPh: 'Search title, author, keyword…', loading: 'Loading…',
+      booksTotal: '{n} books', booksShown: '{total} books · showing {shown}',
+      catAll: 'All',
+      langEn: 'English', langZh: 'Chinese', langEs: 'Spanish',
+      readingNow: 'Reading now', continueRead: 'Continue →',
+      pageOf: 'Page {cur} / {total}', daysRead: 'Days read: {n}', pagesPerDay: 'Avg {n} pages/day',
+      etaDays: '~{n} days left', notStarted: 'No reading log yet',
+      empty: 'No matching books. Try another keyword.',
+      footer: 'Link straight to a book: add #<code>file path</code> to this page’s URL, e.g. <code>#Fictions/slaughterhouse-five.pdf</code>',
+      back: '← Shelf', bookmarks: '🔖 Bookmarks', fullscreen: '⛶ Fullscreen', exitFullscreen: '✕ Exit',
+      display: '⚙ Display', rawFile: '⬇ Original', zoomOutAria: 'Zoom out', zoomInAria: 'Zoom in', close: 'Close',
+      bookmarkEmpty: 'No bookmarks yet. When you find a spot worth keeping, tap the button above.',
+      addBookmark: '＋ Add bookmark for this page', addBookmarkPage: '＋ Add bookmark for page {n}',
+      bookmarkAdded: 'Bookmark added for page {n} ✓', bookmarkAddedAt: 'Added {time}', bookmarkPage: 'Page {n}',
+      bookmarkToast: 'Bookmark added (page {n})', deleteBookmarkAria: 'Delete bookmark',
+      themeHeading: 'Page tone', themeHint: '(Presets, or pick any background color below)',
+      zoomHeading: 'Page size', zoomHint: '(Drag the slider or tap a preset; − / ＋ in the top bar also work)',
+      zoomAria: 'Zoom level', palette: 'Palette · Custom color', paletteAria: 'Custom page background color',
+      themeOriginal: 'Original', themeWhite: 'White', themeWarm: 'Warm paper', themeGreen: 'Eye-care green', themeOptNight: 'Night',
+      zoomFitW: 'Fit width', zoomFitP: 'Fit page',
+      currentDocx: 'Current {pct}% · Word document', currentPdf: 'Current {pct}% · Page {page}',
+      loadingWord: 'Loading “{title}” (Word)…', loadingPdf: 'Loading “{title}”…',
+      wordNoPages: 'Word loaded, but no pages to display.',
+      wordLoadFail: 'Couldn’t load Word: {err}', downloadWord: 'Download Word file',
+      loadFail: 'Couldn’t load: {err}', openOnGithub: 'Open original file on GitHub', catalogFail: 'Failed to load catalog: {err}', wordLibMissing: 'Word renderer failed to load',
+      notStated: 'Not stated', nationality: 'Nationality', published: 'Published', length: 'Length',
+      formatDefault: 'Default', readOnline: '📖 Read online', githubPage: 'GitHub', download: 'Download',
+      formatToggleAria: 'Choose file format', coverAlt: 'Cover of {title}', pageCountTag: '{n} pages'
+    }
+  };
+  function t(k, vars){
+    var s = (I18N[LANG] && I18N[LANG][k]) || (I18N.zh[k]) || k;
+    if(vars) s = s.replace(/\{(\w+)\}/g, function(_, n){ return vars[n] != null ? vars[n] : ''; });
+    return s;
+  }
+  function L(v){ return (v && typeof v === 'object') ? (v[LANG] || v.zh || '') : v; }
+  function bookTitle(e){ return (LANG === 'en' && e && e.title_en) ? e.title_en : (e ? e.title : ''); }
+  function fmtNum(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function langLabel(l){ return l === '英文' ? t('langEn') : l === '西语' ? t('langEs') : l === '中文' ? t('langZh') : l; }
+  function wordsLabel(e){
+    if(!e || !e.words) return '';
+    if(e.word_unit === 'chars' || e.lang === '中文'){
+      return LANG === 'en' ? ('≈ ' + fmtNum(e.words) + ' characters') : ('约 ' + fmtNum(e.words) + ' 字');
+    }
+    if(e.words >= 10000){
+      return LANG === 'en'
+        ? ('≈ ' + fmtNum(Math.round(e.words / 1000) * 1000) + ' words')
+        : ('约 ' + (e.words / 10000).toFixed(1) + ' 万词');
+    }
+    return LANG === 'en' ? ('≈ ' + fmtNum(e.words) + ' words') : ('约 ' + fmtNum(e.words) + ' 词');
+  }
+  var CAT_MAP = {
+    '虚构 Fiction': { key: 'fiction', zh: '虚构', en: 'Fiction' },
+    '非虚构 Non-fiction': { key: 'nonfiction', zh: '非虚构', en: 'Non-fiction' },
+    '哲学 Philosophy': { key: 'philosophy', zh: '哲学', en: 'Philosophy' },
+    '西语书籍': { key: 'spanish', zh: '西语书籍', en: 'Spanish' },
+    '考试资料': { key: 'exam', zh: '考试资料', en: 'Test Prep' }
+  };
+  function catInfo(c){
+    return CAT_MAP[c] || { key: c, zh: String(c).split(' ')[0], en: String(c).split(' ').slice(1).join(' ') || c };
+  }
+  function catLabel(c){ return L(catInfo(c)); }
   var catalog = [];
-  var state = { cat: '全部', query: '' };
+  var journeyData = null;
+  var state = { cat: 'all', query: '' };
   var els = { grid: document.getElementById('grid'), chips: document.getElementById('chips'),
               meta: document.getElementById('meta'), empty: document.getElementById('empty'),
               search: document.getElementById('search') };
@@ -398,14 +522,17 @@
 
   /* ---------- shelf ---------- */
   function renderChips(){
-    var cats = ['全部'];
-    catalog.forEach(function(e){ var c = CAT_LABEL(e.category); if(cats.indexOf(c) < 0) cats.push(c); });
+    var seen = {}, cats = [{ key: 'all', zh: '全部', en: 'All' }];
+    catalog.forEach(function(e){
+      var info = catInfo(e.category);
+      if(!seen[info.key]){ seen[info.key] = 1; cats.push(info); }
+    });
     els.chips.innerHTML = '';
     cats.forEach(function(c){
       var b = document.createElement('button');
-      b.className = 'chip' + (c === state.cat ? ' on' : '');
-      b.textContent = c;
-      b.onclick = function(){ state.cat = c; renderChips(); renderGrid(); };
+      b.className = 'chip' + (c.key === state.cat ? ' on' : '');
+      b.textContent = L(c);
+      b.onclick = function(){ state.cat = c.key; renderChips(); renderGrid(); };
       els.chips.appendChild(b);
     });
   }
@@ -413,10 +540,12 @@
   function filtered(){
     var q = state.query.trim().toLowerCase();
     return catalog.filter(function(e){
-      if(state.cat !== '全部' && CAT_LABEL(e.category) !== state.cat) return false;
+      if(state.cat !== 'all' && catInfo(e.category).key !== state.cat) return false;
       if(!q) return true;
-      return (e.title + ' ' + e.author + ' ' + e.category + ' ' + e.lang + ' ' + e.path + ' ' +
-        formatsOf(e).map(function(f){ return (f.format || '') + ' ' + (f.title || ''); }).join(' ')).toLowerCase().indexOf(q) >= 0;
+      return [e.title, e.title_en, e.author, e.nationality, e.nationality_en, e.published, e.published_en,
+        e.category, catLabel(e.category), e.lang, langLabel(e.lang), e.path,
+        formatsOf(e).map(function(f){ return (f.format || '') + ' ' + (f.title || ''); }).join(' ')]
+        .join(' ').toLowerCase().indexOf(q) >= 0;
     });
   }
 
@@ -432,43 +561,57 @@
     var list = filtered();
     els.grid.innerHTML = '';
     els.empty.hidden = list.length > 0;
-    els.meta.textContent = '共 ' + catalog.length + ' 本' + (list.length !== catalog.length ? '，当前显示 ' + list.length + ' 本' : '');
+    els.meta.textContent = list.length !== catalog.length
+      ? t('booksShown', { total: catalog.length, shown: list.length })
+      : t('booksTotal', { n: catalog.length });
     list.forEach(function(e){
       var card = document.createElement('article');
       card.className = 'book';
       card.tabIndex = 0;
       var fs = formatsOf(e);
       var readable = fs.filter(isReadableFormat);
+      var title = bookTitle(e);
+      var author = (e.author && e.author !== '—') ? e.author : t('notStated');
+      var nat = LANG === 'en' ? (e.nationality_en || e.nationality) : e.nationality;
+      if(!nat || nat === '—') nat = t('notStated');
+      var pub = LANG === 'en' ? (e.published_en || e.published) : e.published;
+      if(!pub || pub === '—') pub = t('notStated');
+      var wl = wordsLabel(e);
       var html = '<div class="cover' + (e.cover ? '' : ' noimg') + '">' +
-          (e.cover ? '<img src="' + esc(encodeURI(e.cover)) + '" alt="《' + esc(e.title) + '》封面" loading="lazy" decoding="async">' : esc(e.title)) +
+          (e.cover ? '<img src="' + esc(encodeURI(e.cover)) + '" alt="' + esc(t('coverAlt', { title: title })) + '" loading="lazy" decoding="async">' : esc(title)) +
         '</div>' +
-        '<div class="cap">' + esc(e.title) + '</div>' +
+        '<div class="cap">' + esc(title) + '</div>' +
         '<div class="info">' +
-          '<h2>' + esc(e.title) + '</h2>' +
-          '<div class="author">' + esc(e.author) + '</div>' +
-          '<div class="tags"><span class="tag cat">' + esc(CAT_LABEL(e.category)) + '</span>' +
-            '<span class="tag">' + esc(e.lang) + '</span><span class="tag">' + esc(fmtLabel(e)) + '</span>' +
-            '<span class="tag">' + e.size_mb + ' MB</span>' + (e.pages ? '<span class="tag">' + e.pages + ' 页</span>' : '') + '</div>';
+          '<h2>' + esc(title) + '</h2>' +
+          '<div class="author">' + esc(author) + '</div>' +
+          '<div class="facts">' +
+            '<div class="fact"><span class="fk">' + esc(t('nationality')) + '</span><span class="fv">' + esc(nat) + '</span></div>' +
+            '<div class="fact"><span class="fk">' + esc(t('published')) + '</span><span class="fv">' + esc(pub) + '</span></div>' +
+            (wl ? '<div class="fact"><span class="fk">' + esc(t('length')) + '</span><span class="fv">' + esc(wl) + '</span></div>' : '') +
+          '</div>' +
+          '<div class="tags"><span class="tag cat">' + esc(catLabel(e.category)) + '</span>' +
+            '<span class="tag">' + esc(langLabel(e.lang)) + '</span><span class="tag">' + esc(fmtLabel(e)) + '</span>' +
+            '<span class="tag">' + e.size_mb + ' MB</span>' + (e.pages ? '<span class="tag">' + esc(t('pageCountTag', { n: e.pages })) + '</span>' : '') + '</div>';
       if(readable.length){
         var def = readable[0];
         if(readable.length > 1){
           html += '<div class="actions"><div class="readsplit">' +
-            '<button type="button" class="btn primary read-main" data-open="' + esc(def.path) + '">📖 在线阅读</button>' +
-            '<button type="button" class="fmt-toggle" aria-label="选择文件格式" aria-expanded="false">▾</button>' +
+            '<button type="button" class="btn primary read-main" data-open="' + esc(def.path) + '">' + esc(t('readOnline')) + '</button>' +
+            '<button type="button" class="fmt-toggle" aria-label="' + esc(t('formatToggleAria')) + '" aria-expanded="false">▾</button>' +
             '<div class="fmt-menu" role="menu">' +
               readable.map(function(f, idx){
                 return '<button type="button" role="menuitem" data-open="' + esc(f.path) + '">' +
-                  esc(String(f.format).toUpperCase()) + '<span class="fmt-tag">' + (idx === 0 ? '默认' : '') + '</span></button>';
+                  esc(String(f.format).toUpperCase()) + '<span class="fmt-tag">' + (idx === 0 ? esc(t('formatDefault')) : '') + '</span></button>';
               }).join('') +
             '</div></div></div>';
         }else{
-          html += '<div class="actions"><button type="button" class="btn primary read-main" data-open="' + esc(def.path) + '">📖 在线阅读</button></div>';
+          html += '<div class="actions"><button type="button" class="btn primary read-main" data-open="' + esc(def.path) + '">' + esc(t('readOnline')) + '</button></div>';
         }
       }else{
         var primary = fs[0];
         var blob = primary.url, raw = 'https://raw.githubusercontent.com/Anti-Pretender/ebooks/main/' + encPath(primary.path);
-        html += '<div class="actions"><a class="btn" href="' + blob + '" target="_blank" rel="noopener">GitHub 页面</a>' +
-                '<a class="btn primary" href="' + raw + '">下载</a></div>';
+        html += '<div class="actions"><a class="btn" href="' + blob + '" target="_blank" rel="noopener">' + esc(t('githubPage')) + '</a>' +
+                '<a class="btn primary" href="' + raw + '">' + esc(t('download')) + '</a></div>';
       }
       html += '</div>';
       card.innerHTML = html;
@@ -524,6 +667,7 @@
 
   function renderJourney(d){
     if(!d || !Array.isArray(d.books)) return;
+    journeyData = d;
     var b = null;
     d.books.forEach(function(x){ if(x.status === 'reading') b = x; });
     if(!b) return;
@@ -536,15 +680,16 @@
     var avg = nd ? sum / nd : 0;
     var rem = Math.max(0, total - cur);
     var eta = (avg > 0 && rem > 0) ? Math.ceil(rem / avg) : (rem === 0 ? 0 : null);
-    document.getElementById('jtitle').textContent = b.title;
+    var hit = b.path ? findFormat(b.path) : null;
+    document.getElementById('jtitle').textContent = hit ? bookTitle(hit.book) : b.title;
     document.getElementById('jpct').textContent = pct + '%';
     document.getElementById('jfill').style.width = Math.max(2, pct) + '%';
-    document.getElementById('jpages').textContent = '第 ' + cur + ' / ' + total + ' 页';
+    document.getElementById('jpages').textContent = t('pageOf', { cur: cur, total: total });
     var parts = [];
-    if(nd) parts.push('已读 ' + nd + ' 天');
-    if(avg) parts.push('日均 ' + (Math.round(avg * 10) / 10) + ' 页');
-    if(avg > 0 && eta !== null) parts.push('预计还要 ' + eta + ' 天');
-    if(!nd) parts.push('还没开始打卡');
+    if(nd) parts.push(t('daysRead', { n: nd }));
+    if(avg) parts.push(t('pagesPerDay', { n: Math.round(avg * 10) / 10 }));
+    if(avg > 0 && eta !== null) parts.push(t('etaDays', { n: eta }));
+    if(!nd) parts.push(t('notStarted'));
     document.getElementById('jstat').textContent = parts.join(' · ');
     document.getElementById('jread').href = b.read_url || '#';
     document.getElementById('journey').hidden = false;
@@ -745,7 +890,7 @@
     reader.classList.toggle('immersive', immersive);
     barShown = false;
     rbar.classList.remove('shown');
-    rfs.textContent = immersive ? '✕ 退出' : '⛶ 全屏';
+    rfs.textContent = immersive ? t('exitFullscreen') : t('fullscreen');
     if(immersive){
       try{
         if(reader.requestFullscreen){
@@ -809,18 +954,18 @@
     bmbook.textContent = rtitle.textContent || '';
     var exists = list.some(function(b){ return b.page === cur; });
     bmadd.disabled = exists;
-    bmadd.textContent = exists ? ('第 ' + cur + ' 页已加书签 ✓') : ('＋ 添加当前页书签（第 ' + cur + ' 页）');
+    bmadd.textContent = exists ? t('bookmarkAdded', { n: cur }) : t('addBookmarkPage', { n: cur });
     bmlist.innerHTML = '';
     if(!list.length){
-      bmlist.innerHTML = '<div class="bmempty">这本书还没有书签。读到想记住的地方，点上面按钮加一个。</div>';
+      bmlist.innerHTML = '<div class="bmempty">' + esc(t('bookmarkEmpty')) + '</div>';
       return;
     }
     list.forEach(function(b){
       var row = document.createElement('div');
       row.className = 'bmitem';
-      row.innerHTML = '<span class="pg">第 ' + b.page + ' 页</span>' +
-        '<span class="tm">' + fmtTime(b.t) + ' 添加</span>' +
-        '<button class="del" aria-label="删除书签">✕</button>';
+      row.innerHTML = '<span class="pg">' + esc(t('bookmarkPage', { n: b.page })) + '</span>' +
+        '<span class="tm">' + esc(t('bookmarkAddedAt', { time: fmtTime(b.t) })) + '</span>' +
+        '<button class="del" aria-label="' + esc(t('deleteBookmarkAria')) + '">✕</button>';
       row.onclick = function(ev){
         if(ev.target.closest('.del')){ deleteBm(b.page); return; }
         bmpanel.hidden = true;
@@ -853,21 +998,21 @@
     all[rd.path] = arr;
     saveBm(all);
     renderBm();
-    showToast('已添加第 ' + cur + ' 页书签');
+    showToast(t('bookmarkToast', { n: cur }));
   });
 
   /* ---------- 显示设置：页面色调 + 页面大小 ---------- */
   var TH_KEY = 'ebooks_theme_v1';
   var PAPER_KEY = 'ebooks_paper_v1';
   var THEMES = [
-    { k: 'original', name: '原图', sw: 'linear-gradient(135deg,#ffffff 0%,#f0e2b8 100%)' },
-    { k: 'white', name: '白纸', sw: '#ffffff' },
-    { k: 'warm', name: '暖纸', sw: '#f3e2c0' },
-    { k: 'green', name: '护眼绿', sw: '#d6e8cb' },
-    { k: 'night', name: '夜间', sw: '#1e1c1a' }
+    { k: 'original', name: { zh: '原图', en: 'Original' }, sw: 'linear-gradient(135deg,#ffffff 0%,#f0e2b8 100%)' },
+    { k: 'white', name: { zh: '白纸', en: 'White' }, sw: '#ffffff' },
+    { k: 'warm', name: { zh: '暖纸', en: 'Warm paper' }, sw: '#f3e2c0' },
+    { k: 'green', name: { zh: '护眼绿', en: 'Eye-care green' }, sw: '#d6e8cb' },
+    { k: 'night', name: { zh: '夜间', en: 'Night' }, sw: '#1e1c1a' }
   ];
   var ZOOMS = [
-    { k: 'fitw', name: '适应宽度' }, { k: 'fitp', name: '整页' },
+    { k: 'fitw', name: { zh: '适应宽度', en: 'Fit width' } }, { k: 'fitp', name: { zh: '整页', en: 'Fit page' } },
     { k: '0.5', name: '50%' }, { k: '0.75', name: '75%' }, { k: '1', name: '100%' },
     { k: '1.25', name: '125%' }, { k: '1.5', name: '150%' }, { k: '2', name: '200%' }
   ];
@@ -911,7 +1056,7 @@
       sw.className = 'sw';
       sw.style.background = t.sw;
       b.appendChild(sw);
-      b.appendChild(document.createTextNode(t.name));
+      b.appendChild(document.createTextNode(L(t.name)));
       b.onclick = function(){ applyTheme(t.k); renderThemeChips(); };
       thchips.appendChild(b);
     });
@@ -921,7 +1066,7 @@
     var inp = document.createElement('input');
     inp.type = 'color';
     inp.value = savedPaper();
-    inp.setAttribute('aria-label', '自定义页面背景色');
+    inp.setAttribute('aria-label', t('paletteAria'));
     inp.addEventListener('input', function(){
       applyCustomColor(inp.value); // 拖动取色时实时生效，不重建面板
       Array.prototype.forEach.call(thchips.querySelectorAll('.dchip'), function(c){ c.classList.remove('on'); });
@@ -929,7 +1074,7 @@
     });
     inp.addEventListener('change', function(){ applyCustomColor(inp.value); });
     lab.appendChild(inp);
-    lab.appendChild(document.createTextNode('调色板 · 自选背景色'));
+    lab.appendChild(document.createTextNode(t('palette')));
     thchips.appendChild(lab);
   }
   function fitWidthZoom(){
@@ -968,7 +1113,7 @@
     ZOOMS.forEach(function(z){
       var b = document.createElement('button');
       b.className = 'dchip' + (zoomIsOn(z) ? ' on' : '');
-      b.textContent = z.name;
+      b.textContent = L(z.name);
       b.onclick = function(){
         if(z.k === 'fitw') setZoom(fitWidthZoom(), 'fitw');
         else if(z.k === 'fitp') setZoom(fitPageZoom(), 'fitp');
@@ -981,8 +1126,8 @@
   function updateZoomUi(){
     var pct = Math.round(rd.zoom * 100);
     dsinfo.textContent = rd.kind ? (rd.kind === 'docx'
-      ? ('当前 ' + pct + '% · Word 文档')
-      : ('当前 ' + pct + '% · 第 ' + (rd.page || 1) + ' 页')) : '';
+      ? t('currentDocx', { pct: pct })
+      : t('currentPdf', { pct: pct, page: rd.page || 1 })) : '';
     if(!zmsDragging) zms.value = Math.min(400, Math.max(20, pct));
     zmsval.textContent = pct + '%';
     if(!dspanel.hidden) renderZoomChips();
@@ -1052,14 +1197,17 @@
     closeReader();
     reader.classList.add('open');
     document.body.style.overflow = 'hidden';
+    rfs.textContent = t('fullscreen');
+    rfs.setAttribute('aria-label', t('fullscreen'));
     rd.kind = 'docx';
     rd.path = path;
-    rtitle.textContent = e.title + ' · Word';
+    var docxTitle = bookTitle(e);
+    rtitle.textContent = docxTitle + ' · Word';
     rraw.href = fmt.url;
     rpager.textContent = '– / –';
     pagesEl.className = 'docx-mode';
     pagesEl.innerHTML = '';
-    showStatus('正在加载《' + esc(e.title) + '》（Word）…');
+    showStatus(t('loadingWord', { title: esc(docxTitle) }));
     var token = ++rd.token;
     var rawUrl = 'https://raw.githubusercontent.com/Anti-Pretender/ebooks/main/' + encPath(fmt.path);
     fetch(encPath(fmt.path)).then(function(r){
@@ -1067,7 +1215,7 @@
       return r.arrayBuffer();
     }).then(function(buf){
       if(token !== rd.token || rd.path !== path) return null;
-      if(!window.docx || !window.docx.renderAsync) throw new Error('Word 渲染组件未加载');
+      if(!window.docx || !window.docx.renderAsync) throw new Error(t('wordLibMissing'));
       return window.docx.renderAsync(buf, pagesEl, null, {
         className: 'docx', inWrapper: true, ignoreWidth: false, ignoreHeight: false,
         breakPages: true, ignoreFonts: false, renderHeaders: true, renderFooters: true,
@@ -1076,7 +1224,7 @@
     }).then(function(res){
       if(res === null || token !== rd.token || rd.path !== path) return;
       showStatus('');
-      if(!pageEls().length) showStatus('Word 已载入，但没有可显示的页面。');
+      if(!pageEls().length) showStatus(esc(t('wordNoPages')));
       rbody.scrollTop = 0;
       var avail = Math.max(240, rbody.clientWidth - 24);
       rd.zoom = Math.max(0.2, Math.min(1, avail / 816));
@@ -1087,8 +1235,8 @@
       wakeScrub();
     }).catch(function(err){
       if(token !== rd.token || rd.path !== path) return;
-      showStatus('Word 加载失败：' + esc(String(err && err.message || err)) +
-        '<br><a href="' + rawUrl + '" target="_blank" rel="noopener">下载 Word 文件</a>');
+      showStatus(esc(t('wordLoadFail', { err: String(err && err.message || err) })) +
+        '<br><a href="' + rawUrl + '" target="_blank" rel="noopener">' + esc(t('downloadWord')) + '</a>');
     });
   }
 
@@ -1101,13 +1249,16 @@
     closeReader();
     reader.classList.add('open');
     document.body.style.overflow = 'hidden';
+    rfs.textContent = t('fullscreen');
+    rfs.setAttribute('aria-label', t('fullscreen'));
     rd.kind = 'pdf';
     rd.path = path;
-    rtitle.textContent = e.title;
+    var pdfTitle = bookTitle(e);
+    rtitle.textContent = pdfTitle;
     rraw.href = fmt.url;
     rpager.textContent = '– / –';
     pagesEl.innerHTML = '';
-    showStatus('正在加载《' + esc(e.title) + '》…');
+    showStatus(t('loadingPdf', { title: esc(pdfTitle) }));
     var url = encPath(fmt.path);
     var task = pdfjsLib.getDocument({ url: url });
     task.promise.then(function(doc){
@@ -1141,8 +1292,8 @@
         wakeScrub();
       });
     }).catch(function(err){
-      showStatus('加载失败：' + esc(String(err && err.message || err)) +
-        '<br><a href="' + fmt.url + '" target="_blank" rel="noopener">在 GitHub 打开原文件</a>');
+      showStatus(esc(t('loadFail', { err: String(err && err.message || err) })) +
+        '<br><a href="' + fmt.url + '" target="_blank" rel="noopener">' + esc(t('openOnGithub')) + '</a>');
     });
   }
 
@@ -1172,21 +1323,52 @@
     updateZoomUi();
   });
 
-  /* ---------- 书架日间 / 夜间模式 ---------- */
+  /* ---------- 书架日间 / 夜间模式 + 中英文切换 ---------- */
   var SITE_THEME_KEY = 'ebooks_site_theme_v1';
   var siteThemeBtn = document.getElementById('siteTheme');
-  function applySiteTheme(t){
-    t = (t === 'dark') ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-site-theme', t);
-    siteThemeBtn.textContent = t === 'dark' ? '☀️ 日间' : '🌙 夜间';
-    siteThemeBtn.setAttribute('aria-label', t === 'dark' ? '切换到日间模式' : '切换到夜间模式');
-    siteThemeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
-    try{ localStorage.setItem(SITE_THEME_KEY, t); }catch(err){}
+  var langBtn = document.getElementById('langToggle');
+  function applySiteTheme(mode){
+    mode = (mode === 'dark') ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-site-theme', mode);
+    siteThemeBtn.textContent = mode === 'dark' ? t('themeBtnDay') : t('themeBtnNight');
+    siteThemeBtn.setAttribute('aria-label', mode === 'dark' ? t('themeToDayAria') : t('themeToNightAria'));
+    siteThemeBtn.setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false');
+    try{ localStorage.setItem(SITE_THEME_KEY, mode); }catch(err){}
   }
-  applySiteTheme(document.documentElement.getAttribute('data-site-theme') === 'dark' ? 'dark' : 'light');
+  function savedLang(){
+    try{ return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'zh'; }catch(err){ return 'zh'; }
+  }
+  function applyLang(l, persist){
+    LANG = (l === 'en') ? 'en' : 'zh';
+    document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-CN';
+    document.documentElement.setAttribute('data-site-lang', LANG);
+    document.title = t('pageTitle');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function(el){ el.textContent = t(el.getAttribute('data-i18n')); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-html]'), function(el){ el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-placeholder]'), function(el){ el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder'))); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-aria]'), function(el){ el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+    langBtn.textContent = t('langBtn');
+    langBtn.setAttribute('aria-label', t('langAria'));
+    langBtn.setAttribute('title', t('langAria'));
+    applySiteTheme(document.documentElement.getAttribute('data-site-theme') === 'dark' ? 'dark' : 'light');
+    if(catalog.length){ renderChips(); renderGrid(); }
+    else { els.meta.textContent = t('loading'); }
+    if(journeyData) renderJourney(journeyData);
+    if(rd.kind){
+      var hit = rd.path ? findFormat(rd.path) : null;
+      if(hit) rtitle.textContent = bookTitle(hit.book) + (rd.kind === 'docx' ? ' · Word' : '');
+      rfs.textContent = immersive ? t('exitFullscreen') : t('fullscreen');
+      renderBm();
+      if(!dspanel.hidden){ renderThemeChips(); renderZoomChips(); }
+      updateZoomUi();
+    }
+    if(persist){ try{ localStorage.setItem(LANG_KEY, LANG); }catch(err){} }
+  }
+  applyLang(savedLang(), false);
   siteThemeBtn.addEventListener('click', function(){
     applySiteTheme(document.documentElement.getAttribute('data-site-theme') === 'dark' ? 'light' : 'dark');
   });
+  langBtn.addEventListener('click', function(){ applyLang(LANG === 'zh' ? 'en' : 'zh', true); });
 
   /* ---------- boot ---------- */
   els.search.addEventListener('input', function(){
@@ -1203,7 +1385,7 @@
     syncFromHash();
     return fetch('reading-log.json').then(function(r){ return r.json(); }).then(renderJourney);
   }).catch(function(err){
-    els.meta.textContent = '目录加载失败：' + err;
+    els.meta.textContent = t('catalogFail', { err: err });
   });
 })();
 </script>
