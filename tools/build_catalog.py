@@ -94,6 +94,40 @@ BOOK_INFO = {
     "SAT Practice Test 1（Digital）": dict(title_en="SAT Practice Test 1 (Digital)", nationality="美国", nationality_en="American", published="2022", published_en="2022"),
 }
 
+# Goodreads 评分与评分数（2026-12 通过 Goodreads 自动补全接口查询，取对应作品的主流版本）；
+# 自编讲义、考试真题、联合国报告等没有 Goodreads 条目的书不列。
+GOODREADS = {
+    "2001：太空漫游": (4.18, 346680),
+    "Funny Story": (4.17, 1484909),
+    "五号屠场": (4.10, 1544617),
+    "在路上": (3.61, 464591),
+    "奥勃洛莫夫": (4.15, 45303),
+    "小鹿斑比": (4.12, 38879),
+    "少年维特的烦恼": (3.70, 167271),
+    "局外人": (4.03, 1576749),
+    "愤怒的葡萄": (4.04, 1042040),
+    "无人生还": (4.26, 1752128),
+    "查泰莱夫人的情人": (3.50, 144181),
+    "玻璃城堡": (4.33, 1427192),
+    "苏菲的世界（英文版）": (3.97, 295639),
+    "银河系漫游指南": (4.22, 2098305),
+    "一个数学家的叹息": (4.21, 3652),
+    "企鹅世界史（第6版）": (4.08, 2621),
+    "语言研究（The Study of Language）": (4.01, 2372),
+    "贫穷的本质": (4.27, 25433),
+    "哲学小史": (4.12, 17154),
+    "哲学研究": (4.26, 16361),
+    "语词和对象": (4.00, 1766),
+    "逻辑哲学论": (4.10, 23512),
+    "燃烧的原野": (4.20, 28757),
+    "百年孤独（英文版）": (4.12, 1170046),
+    "百年孤独（西语原版）": (4.12, 1170046),
+    "红皇后": (4.08, 81507),
+    "芒果街上的小屋（西语版）": (3.67, 257974),
+    "苏菲的世界（西语版）": (3.97, 295639),
+    "露露的年龄": (3.17, 9779),
+}
+
 CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
 LATIN_WORD_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ]+(?:['’\-][A-Za-zÀ-ÖØ-öø-ÿ]+)*")
 
@@ -244,6 +278,8 @@ def main():
             e["pages"] = primary["pages"]
         if "words" in primary:
             e["words"], e["word_unit"] = primary["words"], primary["word_unit"]
+        if title in GOODREADS:
+            e["rating"], e["ratings_count"] = GOODREADS[title]
         entries.append(e)
 
     # 给条目挂上封面（由 tools/build_covers.py 生成的 covers/manifest.json）
@@ -272,6 +308,7 @@ def main():
     lines.append(f"> {len(entries)} 本 · {total_mb:.1f} MB · 公开仓库，任何人免登录可看\n")
     lines.append(f"**在线阅读（推荐，手机直接翻页）**：{SITE} —— 支持搜索、分类筛选与封面墙，PDF / Word 均可直接站内阅读（每本书均提供 Word 可编辑版）；多格式书在阅读按钮右侧下拉切换。\n")
     lines.append("**夜间模式**：书架右上角可切换日间 / 夜间；旁边的语言按钮可切换中文 / English。\n")
+    lines.append("**排序**：搜索框下方右侧可按篇幅（字数）、首次出版年份、书名 A–Z、Goodreads 评分排序，支持升降序切换并记住选择。\n")
     lines.append("**找书**：把书名、作者或关键词发给豆包（例如「帮我找一下百年孤独」），会直接返回对应链接。\n")
     lines.append("---\n")
 
@@ -280,8 +317,8 @@ def main():
         if not items:
             continue
         lines.append(f"## {cat}（{len(items)}）\n")
-        lines.append("| 书名 | 作者 | 国籍 | 语言 | 格式 | 字数 | 首次出版 | 大小 | 阅读 |")
-        lines.append("|---|---|---|---|---|---|---|---|---|")
+        lines.append("| 书名 | 作者 | 国籍 | 语言 | 格式 | 字数 | 首次出版 | Goodreads | 大小 | 阅读 |")
+        lines.append("|---|---|---|---|---|---|---|---|---|---|")
         for e in items:
             link = f"[阅读]({e['read_url']})"
             fmts = " / ".join(f["format"].upper() for f in e.get("formats", [])) or e["format"].upper()
@@ -289,7 +326,8 @@ def main():
                 wtxt = f"{e['words']:,} 字" if e.get("word_unit") == "chars" else f"约 {e['words']/10000:.1f} 万词"
             else:
                 wtxt = "—"
-            lines.append(f"| {e['title']} | {e['author']} | {e['nationality']} | {e['lang']} | {fmts} | {wtxt} | {e['published']} | {e['size_mb']} MB | {link} |")
+            rating = f"★ {e['rating']:.2f}" if e.get("rating") else "—"
+            lines.append(f"| {e['title']} | {e['author']} | {e['nationality']} | {e['lang']} | {fmts} | {wtxt} | {e['published']} | {rating} | {e['size_mb']} MB | {link} |")
         lines.append("")
 
     lines.append("---\n")

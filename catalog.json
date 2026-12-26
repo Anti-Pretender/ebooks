@@ -40,6 +40,8 @@
     "pages": 110,
     "words": 63019,
     "word_unit": "words",
+    "rating": 4.18,
+    "ratings_count": 346680,
     "cover": "covers/2001-a-space-odyssey.jpg"
   },
   {
@@ -83,6 +85,8 @@
     "pages": 290,
     "words": 105599,
     "word_unit": "words",
+    "rating": 4.17,
+    "ratings_count": 1484909,
     "cover": "covers/funny-story-emily-henry-fb2a94b5.jpg"
   },
   {
@@ -126,6 +130,8 @@
     "pages": 97,
     "words": 49782,
     "word_unit": "words",
+    "rating": 4.1,
+    "ratings_count": 1544617,
     "cover": "covers/slaughterhouse-five.jpg"
   },
   {
@@ -169,6 +175,8 @@
     "pages": 178,
     "words": 115435,
     "word_unit": "words",
+    "rating": 3.61,
+    "ratings_count": 464591,
     "cover": "covers/jack-kerouac-on-the-road-04db905b.jpg"
   },
   {
@@ -212,6 +220,8 @@
     "pages": 112,
     "words": 60837,
     "word_unit": "words",
+    "rating": 4.15,
+    "ratings_count": 45303,
     "cover": "covers/oblomov-ivan-goncharov-z-library-sk-1lib-sk-z-li-9689177a.jpg"
   },
   {
@@ -255,6 +265,8 @@
     "pages": 125,
     "words": 41441,
     "word_unit": "words",
+    "rating": 4.12,
+    "ratings_count": 38879,
     "cover": "covers/bambi-a-life-in-the-woods-felix-salten-z-library-55f112ba.jpg"
   },
   {
@@ -298,6 +310,8 @@
     "pages": 148,
     "words": 53045,
     "word_unit": "words",
+    "rating": 3.7,
+    "ratings_count": 167271,
     "cover": "covers/the-sorrows-of-young-werther-goethe-johann-wolfg-c29b885f.jpg"
   },
   {
@@ -341,6 +355,8 @@
     "pages": 48,
     "words": 33693,
     "word_unit": "words",
+    "rating": 4.03,
+    "ratings_count": 1576749,
     "cover": "covers/the-stranger.jpg"
   },
   {
@@ -384,6 +400,8 @@
     "pages": 528,
     "words": 207008,
     "word_unit": "words",
+    "rating": 4.04,
+    "ratings_count": 1042040,
     "cover": "covers/the-grapes-of-wrath.jpg"
   },
   {
@@ -427,6 +445,8 @@
     "pages": 169,
     "words": 54822,
     "word_unit": "words",
+    "rating": 4.26,
+    "ratings_count": 1752128,
     "cover": "covers/and-then-there-were-none-agatha-christie-ba95cdfa.jpg"
   },
   {
@@ -470,6 +490,8 @@
     "pages": 308,
     "words": 117471,
     "word_unit": "words",
+    "rating": 3.5,
+    "ratings_count": 144181,
     "cover": "covers/lady-chatterleys-lover.jpg"
   },
   {
@@ -513,6 +535,8 @@
     "pages": 181,
     "words": 99653,
     "word_unit": "words",
+    "rating": 4.33,
+    "ratings_count": 1427192,
     "cover": "covers/jeannette-walls-the-glass-castle-5c099044.jpg"
   },
   {
@@ -556,6 +580,8 @@
     "pages": 304,
     "words": 164779,
     "word_unit": "words",
+    "rating": 3.97,
+    "ratings_count": 295639,
     "cover": "covers/sophies-world.jpg"
   },
   {
@@ -599,6 +625,8 @@
     "pages": 261,
     "words": 46795,
     "word_unit": "words",
+    "rating": 4.22,
+    "ratings_count": 2098305,
     "cover": "covers/the-hitchhikers-guide-to-the-galaxy-douglas-adam-a736301e.jpg"
   },
   {
@@ -685,6 +713,8 @@
     "pages": 83,
     "words": 22629,
     "word_unit": "words",
+    "rating": 4.21,
+    "ratings_count": 3652,
     "cover": "covers/a-mathematicians-lament-c9c60a75.jpg"
   },
   {
@@ -726,6 +756,8 @@
     ],
     "words": 516049,
     "word_unit": "words",
+    "rating": 4.08,
+    "ratings_count": 2621,
     "cover": "covers/penguin-history-of-the-world.jpg"
   },
   {
@@ -800,6 +832,8 @@
     "pages": 340,
     "words": 110239,
     "word_unit": "words",
+    "rating": 4.01,
+    "ratings_count": 2372,
     "cover": "covers/the-study-of-language-george-yule-e5e56b71.jpg"
   },
   {
@@ -843,6 +877,8 @@
     "pages": 394,
     "words": 141244,
     "word_unit": "words",
+    "rating": 4.27,
+    "ratings_count": 25433,
     "cover": "covers/poor-economics-abhijit-v-banerjee-esther-duflo-z-598b9663.jpg"
   },
   {
@@ -886,6 +922,8 @@
     "pages": 261,
     "words": 71768,
     "word_unit": "words",
+    "rating": 4.12,
+    "ratings_count": 17154,
     "cover": "covers/nigel-warburton-a-little-history-of-philosophy-y-b63fc7c5.jpg"
   },
   {
@@ -929,6 +967,8 @@
     "pages": 589,
     "words": 212185,
     "word_unit": "words",
+    "rating": 4.26,
+    "ratings_count": 16361,
     "cover": "covers/philosophical-investigations.jpg"
   },
   {
@@ -972,6 +1012,8 @@
     "pages": 309,
     "words": 124021,
     "word_unit": "words",
+    "rating": 4.0,
+    "ratings_count": 1766,
     "cover": "covers/word-and-object-willard-van-orman-quine-z-librar-2892c164.jpg"
   },
   {
@@ -1015,6 +1057,8 @@
     "pages": 173,
     "words": 49678,
     "word_unit": "words",
+    "rating": 4.1,
+    "ratings_count": 23512,
     "cover": "covers/tractatus-logico-philosophicus.jpg"
   },
   {
@@ -1058,6 +1102,8 @@
     "pages": 90,
     "words": 34782,
     "word_unit": "words",
+    "rating": 4.2,
+    "ratings_count": 28757,
     "cover": "covers/el-llano-en-llamas.jpg"
   },
   {
@@ -1101,6 +1147,8 @@
     "pages": 265,
     "words": 144703,
     "word_unit": "words",
+    "rating": 4.12,
+    "ratings_count": 1170046,
     "cover": "covers/one-hundred-years-of-solitude-gabriel-garcia-mar-dd075ef2.jpg"
   },
   {
@@ -1144,6 +1192,8 @@
     "pages": 404,
     "words": 140863,
     "word_unit": "words",
+    "rating": 4.12,
+    "ratings_count": 1170046,
     "cover": "covers/cien-anos-de-soledad-v-3-gabriel-garcia-marquez--feef3f72.jpg"
   },
   {
@@ -1187,6 +1237,8 @@
     "pages": 395,
     "words": 109974,
     "word_unit": "words",
+    "rating": 4.08,
+    "ratings_count": 81507,
     "cover": "covers/reina-roja-juan-gomezjurado-e0a06789.jpg"
   },
   {
@@ -1230,6 +1282,8 @@
     "pages": 131,
     "words": 25381,
     "word_unit": "words",
+    "rating": 3.67,
+    "ratings_count": 257974,
     "cover": "covers/la-casa-en-mango-street-the-h-sandra-cisneros-b87a2fd3.jpg"
   },
   {
@@ -1273,6 +1327,8 @@
     "pages": 526,
     "words": 169984,
     "word_unit": "words",
+    "rating": 3.97,
+    "ratings_count": 295639,
     "cover": "covers/el-mundo-de-sofia.jpg"
   },
   {
@@ -1316,6 +1372,8 @@
     "pages": 88,
     "words": 68946,
     "word_unit": "words",
+    "rating": 3.17,
+    "ratings_count": 9779,
     "cover": "covers/las-edades-de-lul-1fde09e5.jpg"
   },
   {
