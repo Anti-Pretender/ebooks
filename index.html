@@ -107,6 +107,12 @@
     border-radius:4px; cursor:pointer; flex:0 0 auto}
   .dchip.cc input[type=color]::-webkit-color-swatch-wrapper{padding:0}
   .dchip.cc input[type=color]::-webkit-color-swatch{border:1px solid rgba(0,0,0,.35); border-radius:4px}
+  /* 页面大小滑动条 */
+  .zmslider{display:flex; align-items:center; gap:10px; margin:10px 2px 14px}
+  .zmslider input[type=range]{flex:1; min-width:0; height:24px; accent-color:#ffcf9a; cursor:pointer;
+    background:transparent; touch-action:pan-y}
+  .zmslider .zmsval{min-width:46px; text-align:right; font-size:13.5px; font-weight:600; color:#ffcf9a;
+    font-variant-numeric:tabular-nums}
   #reader.immersive .rbar{position:absolute; left:0; right:0; top:0; z-index:30;
     transform:translateY(-115%); transition:transform .22s ease; background:rgba(28,26,23,.96);
     box-shadow:0 4px 20px rgba(0,0,0,.45)}
@@ -238,8 +244,12 @@
           <div class="dchips" id="thchips"></div>
         </div>
         <div class="dssec">
-          <div class="dsh">页面大小 <span class="dshint">（宽度相对屏幕，也可用顶栏 − / ＋ 微调）</span></div>
+          <div class="dsh">页面大小 <span class="dshint">（拖滑条自由选比例，或点下面预设；顶栏 − / ＋ 也能微调）</span></div>
           <div class="dchips" id="zmchips"></div>
+          <div class="zmslider">
+            <input type="range" id="zms" min="20" max="400" step="5" value="100" aria-label="缩放比例">
+            <span class="zmsval" id="zmsval">100%</span>
+          </div>
         </div>
       </div>
     </div>
@@ -268,7 +278,8 @@
       bmbook = document.getElementById('bmbook'), toastEl = document.getElementById('toast');
   var dspanel = document.getElementById('dspanel'), thchips = document.getElementById('thchips'),
       zmchips = document.getElementById('zmchips'), dsinfo = document.getElementById('dsinfo'),
-      dsclose = document.getElementById('dsclose'), rdsp = document.getElementById('rdsp');
+      dsclose = document.getElementById('dsclose'), rdsp = document.getElementById('rdsp'),
+      zms = document.getElementById('zms'), zmsval = document.getElementById('zmsval');
 
   function esc(s){ return String(s).replace(/[&<>"']/g, function(ch){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]; }); }
@@ -745,9 +756,40 @@
     });
   }
   function updateZoomUi(){
-    dsinfo.textContent = rd.doc ? ('当前 ' + Math.round(rd.zoom * 100) + '% · 第 ' + (rd.page || 1) + ' 页') : '';
+    var pct = Math.round(rd.zoom * 100);
+    dsinfo.textContent = rd.doc ? ('当前 ' + pct + '% · 第 ' + (rd.page || 1) + ' 页') : '';
+    if(!zmsDragging) zms.value = Math.min(400, Math.max(20, pct));
+    zmsval.textContent = pct + '%';
     if(!dspanel.hidden) renderZoomChips();
   }
+  // 拖动滑条：先实时改尺寸（不重绘，跟手不卡），松手后用 setZoom 高清重绘
+  var zmsDragging = false;
+  function previewZoom(z){
+    if(!rd.doc) return;
+    rd.zoom = Math.min(4, Math.max(0.2, z));
+    rd.zoomMode = 'custom';
+    var els = pageEls();
+    var curEl = els[Math.max(0, (rd.page || 1) - 1)];
+    var rel = 0;
+    if(curEl && curEl.offsetHeight > 0){
+      rel = Math.min(1, Math.max(0, (rbody.scrollTop - pageTop(curEl)) / curEl.offsetHeight));
+    }
+    relayout(false);
+    if(curEl){ rbody.scrollTop = Math.max(0, pageTop(curEl) + rel * curEl.offsetHeight); }
+    updateVisible();
+    updateZoomUi();
+  }
+  zms.addEventListener('input', function(){
+    if(!rd.doc) return;
+    zmsDragging = true;
+    zmsval.textContent = zms.value + '%';
+    previewZoom(parseInt(zms.value, 10) / 100);
+  });
+  zms.addEventListener('change', function(){
+    zmsDragging = false;
+    if(!rd.doc) return;
+    setZoom(parseInt(zms.value, 10) / 100, 'custom');
+  });
   // 缩放时保持当前阅读位置不跳走
   function setZoom(z, mode){
     if(!rd.doc) return;
