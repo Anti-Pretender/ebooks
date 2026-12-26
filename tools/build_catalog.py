@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """扫描 E-books 目录，生成 README.md（分类目录表）和 catalog.json（供检索）。"""
-import json, os, sys, urllib.parse
+import json, os, re, sys, urllib.parse
 from datetime import date
 
 ROOT = r"C:\Users\11445\Desktop\E-books"
@@ -32,6 +32,7 @@ META = {
     "Fictions/Jeannette_Walls_The_Glass_Castle.pdf": ("玻璃城堡", "Jeannette Walls", "虚构 Fiction", "英文"),
     "Fictions/Lady Chatterley's Lover - David Herbert Lawrence.pdf": ("查泰莱夫人的情人", "D. H. Lawrence", "虚构 Fiction", "英文"),
     "Fictions/Oblomov (Ivan Goncharov) (z-library.sk, 1lib.sk, z-lib.sk).pdf": ("奥勃洛莫夫", "Ivan Goncharov", "虚构 Fiction", "英文"),
+    "Fictions/Oblomov (Ivan Goncharov) (z-library.sk, 1lib.sk, z-lib.sk).docx": ("奥勃洛莫夫（Word 可编辑版）", "Ivan Goncharov", "虚构 Fiction", "英文"),
     "Fictions/slaughterhouse-five.pdf": ("五号屠场", "Kurt Vonnegut", "虚构 Fiction", "英文"),
     "Fictions/sophies world full text.pdf": ("苏菲的世界（英文版）", "Jostein Gaarder", "虚构 Fiction", "英文"),
     "Fictions/The Grapes of Wrath (John Steinbeck) (z-library.sk, 1lib.sk, z-lib.sk).pdf": ("愤怒的葡萄", "John Steinbeck", "虚构 Fiction", "英文"),
@@ -79,7 +80,7 @@ def main():
             title, author, category, lang = META[rel]
             ext = os.path.splitext(fn)[1].lstrip(".").lower()
             url = f"https://github.com/{OWNER}/{REPO}/blob/{BRANCH}/{enc(rel)}"
-            read_url = (SITE + "#" + urllib.parse.quote(rel, safe="/")) if ext == "pdf" else url
+            read_url = (SITE + "#" + urllib.parse.quote(rel, safe="/")) if ext in ("pdf", "docx") else url
             entries.append({
                 "title": title, "author": author, "category": category, "lang": lang,
                 "format": ext, "size_mb": round(size_mb, 2), "path": rel, "url": url,
@@ -91,21 +92,6 @@ def main():
         print("MISSING FILES LISTED IN META:")
         for m in sorted(missing):
             print("  ", m)
-
-    # 给条目挂上封面（由 tools/build_covers.py 生成的 covers/manifest.json）
-    covers_path = os.path.join(ROOT, "covers", "manifest.json")
-    covers = {}
-    if os.path.exists(covers_path):
-        with open(covers_path, encoding="utf-8") as f:
-            covers = json.load(f)
-    for e in entries:
-        if e["path"] in covers:
-            e["cover"] = covers[e["path"]]
-        else:
-            print("NO COVER:", e["path"])
-
-    order = {c: i for i, c in enumerate(CATEGORY_ORDER)}
-    entries.sort(key=lambda e: (order.get(e["category"], 99), e["title"]))
 
     # 给 PDF 补上总页数（用于阅读进度条）；未装 pypdf 则跳过
     try:
@@ -119,6 +105,54 @@ def main():
     except ImportError:
         print("pypdf not installed; skip page counts")
 
+    # 同名的 PDF / Word 等格式合并成一张书目卡片，formats 里放各格式信息
+    def base_title(t):
+        return re.sub(r"（Word 可编辑版）$", "", t)
+
+    groups = {}
+    for e in entries:
+        key = (base_title(e["title"]), e["author"], e["category"])
+        groups.setdefault(key, []).append(e)
+
+    fmt_order = {"pdf": 0, "docx": 1, "epub": 2, "mobi": 3, "azw3": 4, "txt": 5}
+    entries = []
+    for (title, author, category), items in groups.items():
+        items.sort(key=lambda x: (fmt_order.get(x["format"], 9), x["path"]))
+        primaries = [x for x in items if x["format"] == "pdf"] or \
+                    [x for x in items if x["title"] == title] or items
+        primary = primaries[0]
+        formats = []
+        for x in items:
+            f = {k: x[k] for k in ("format", "path", "url", "read_url", "size_mb", "title")}
+            if "pages" in x:
+                f["pages"] = x["pages"]
+            formats.append(f)
+        e = {
+            "title": title, "author": author, "category": category, "lang": primary["lang"],
+            "format": primary["format"], "size_mb": round(sum(x["size_mb"] for x in items), 2),
+            "path": primary["path"], "url": primary["url"], "read_url": primary["read_url"],
+            "formats": formats,
+        }
+        if "pages" in primary:
+            e["pages"] = primary["pages"]
+        entries.append(e)
+
+    # 给条目挂上封面（由 tools/build_covers.py 生成的 covers/manifest.json）
+    covers_path = os.path.join(ROOT, "covers", "manifest.json")
+    covers = {}
+    if os.path.exists(covers_path):
+        with open(covers_path, encoding="utf-8") as f:
+            covers = json.load(f)
+    for e in entries:
+        cov = next((covers[f["path"]] for f in e["formats"] if f["path"] in covers), None)
+        if cov:
+            e["cover"] = cov
+        else:
+            print("NO COVER:", e["path"])
+
+    order = {c: i for i, c in enumerate(CATEGORY_ORDER)}
+    entries.sort(key=lambda e: (order.get(e["category"], 99), e["title"]))
+
     with open(os.path.join(ROOT, "catalog.json"), "w", encoding="utf-8") as f:
         json.dump(entries, f, ensure_ascii=False, indent=2)
 
@@ -127,7 +161,8 @@ def main():
     lines = []
     lines.append("# 📚 Henry 的电子书库\n")
     lines.append(f"> {len(entries)} 本 · {total_mb:.1f} MB · 公开仓库，任何人免登录可看\n")
-    lines.append(f"**在线阅读（推荐，手机直接翻页）**：{SITE} —— 支持搜索、分类筛选与封面墙：电脑把鼠标移到封面上显示书目信息和阅读按钮，手机点按封面展开。\n")
+    lines.append(f"**在线阅读（推荐，手机直接翻页）**：{SITE} —— 支持搜索、分类筛选与封面墙，PDF / Word 均可直接站内阅读；多格式书在阅读按钮右侧下拉切换。\n")
+    lines.append("**夜间模式**：书架右上角可切换日间 / 夜间。\n")
     lines.append("**找书**：把书名、作者或关键词发给豆包（例如「帮我找一下百年孤独」），会直接返回对应链接。\n")
     lines.append("---\n")
 
@@ -140,7 +175,8 @@ def main():
         lines.append("|---|---|---|---|---|---|")
         for e in items:
             link = f"[阅读]({e['read_url']})"
-            lines.append(f"| {e['title']} | {e['author']} | {e['lang']} | {e['format'].upper()} | {e['size_mb']} MB | {link} |")
+            fmts = " / ".join(f["format"].upper() for f in e.get("formats", [])) or e["format"].upper()
+            lines.append(f"| {e['title']} | {e['author']} | {e['lang']} | {fmts} | {e['size_mb']} MB | {link} |")
         lines.append("")
 
     lines.append("---\n")

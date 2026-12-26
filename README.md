@@ -1,23 +1,24 @@
 # 📚 Henry 的电子书库
 
-> 35 本 · 89.6 MB · 公开仓库，任何人免登录可看
+> 34 本 · 89.7 MB · 公开仓库，任何人免登录可看
 
-**在线阅读（推荐，手机直接翻页）**：https://anti-pretender.github.io/ebooks/ —— 支持搜索、分类筛选与封面墙：电脑把鼠标移到封面上显示书目信息和阅读按钮，手机点按封面展开。
+**在线阅读（推荐，手机直接翻页）**：https://anti-pretender.github.io/ebooks/ —— 支持搜索、分类筛选与封面墙，PDF / Word 均可直接站内阅读；多格式书在阅读按钮右侧下拉切换。
+
+**夜间模式**：书架右上角可切换日间 / 夜间。
 
 **找书**：把书名、作者或关键词发给豆包（例如「帮我找一下百年孤独」），会直接返回对应链接。
 
 ---
 
-## 虚构 Fiction（15）
+## 虚构 Fiction（14）
 
 | 书名 | 作者 | 语言 | 格式 | 大小 | 阅读 |
 |---|---|---|---|---|---|
 | 2001：太空漫游 | Arthur C. Clarke | 英文 | PDF | 0.89 MB | [阅读](https://anti-pretender.github.io/ebooks/#Fictions/A%20Space%20Odyssey.pdf) |
-| Funny Story | Emily Henry | 英文 | PDF | 1.64 MB | [阅读](https://anti-pretender.github.io/ebooks/#Fictions/Funny%20Story%20-%20Emily%20Henry.pdf) |
-| Funny Story（Word 可编辑版） | Emily Henry | 英文 | DOCX | 0.33 MB | [阅读](https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Funny%20Story%20-%20Emily%20Henry.docx) |
+| Funny Story | Emily Henry | 英文 | PDF / DOCX | 1.97 MB | [阅读](https://anti-pretender.github.io/ebooks/#Fictions/Funny%20Story%20-%20Emily%20Henry.pdf) |
 | 五号屠场 | Kurt Vonnegut | 英文 | PDF | 0.4 MB | [阅读](https://anti-pretender.github.io/ebooks/#Fictions/slaughterhouse-five.pdf) |
 | 在路上 | Jack Kerouac | 英文 | PDF | 1.64 MB | [阅读](https://anti-pretender.github.io/ebooks/#Fictions/jack-kerouac-on-the-road.pdf) |
-| 奥勃洛莫夫 | Ivan Goncharov | 英文 | PDF | 7.52 MB | [阅读](https://anti-pretender.github.io/ebooks/#Fictions/Oblomov%20%28Ivan%20Goncharov%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf) |
+| 奥勃洛莫夫 | Ivan Goncharov | 英文 | PDF / DOCX | 7.69 MB | [阅读](https://anti-pretender.github.io/ebooks/#Fictions/Oblomov%20%28Ivan%20Goncharov%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf) |
 | 小鹿斑比 | Felix Salten | 英文 | PDF | 1.05 MB | [阅读](https://anti-pretender.github.io/ebooks/#Fictions/Bambi%20A%20Life%20in%20the%20Woods%20%28Felix%20Salten%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf) |
 | 少年维特的烦恼 | J. W. von Goethe | 英文 | PDF | 6.79 MB | [阅读](https://anti-pretender.github.io/ebooks/#Fictions/The%20sorrows%20of%20young%20Werther%20%28Goethe%2C%20Johann%20Wolfgang%20von%2C%201749-1832%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf) |
 | 局外人 | Albert Camus | 英文 | PDF | 0.34 MB | [阅读](https://anti-pretender.github.io/ebooks/#Fictions/The%20Stranger.pdf) |
@@ -35,7 +36,7 @@
 | World Social Report 2024 | United Nations DESA | 英文 | PDF | 4.22 MB | [阅读](https://anti-pretender.github.io/ebooks/#Non-fictions/DESA-World-Social-Report_2024_FINAL_WEB.pdf) |
 | 一个数学家的叹息 | Paul Lockhart | 英文 | PDF | 1.11 MB | [阅读](https://anti-pretender.github.io/ebooks/#Non-fictions/A%20Mathematicians%20Lament.pdf) |
 | 企鹅世界史（第6版） | J. M. Roberts & Odd Arne Westad | 英文 | EPUB | 18.5 MB | [阅读](https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/The%20Penguin%20History%20of%20the%20World%20%286th%20edition%29%20%28J.%20M.%20Roberts%2C%20Odd%20Arne%20Westad%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.epub) |
-| 文言虚词综合讲义（第四节） | — | 中文 | DOCX | 0.07 MB | [阅读](https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/%E7%AC%AC%E5%9B%9B%E8%8A%82%E8%99%9A%E8%AF%8D%E7%BB%BC%E5%90%88_%E8%AE%B2%E4%B9%89.docx) |
+| 文言虚词综合讲义（第四节） | — | 中文 | DOCX | 0.07 MB | [阅读](https://anti-pretender.github.io/ebooks/#Non-fictions/%E7%AC%AC%E5%9B%9B%E8%8A%82%E8%99%9A%E8%AF%8D%E7%BB%BC%E5%90%88_%E8%AE%B2%E4%B9%89.docx) |
 | 语言研究（The Study of Language） | George Yule | 英文 | PDF | 12.0 MB | [阅读](https://anti-pretender.github.io/ebooks/#Non-fictions/the-study-of-language-george-yule.pdf) |
 | 贫穷的本质 | Abhijit V. Banerjee & Esther Duflo | 英文 | PDF | 4.82 MB | [阅读](https://anti-pretender.github.io/ebooks/#Non-fictions/Poor%20Economics%20%28Abhijit%20V.%20Banerjee%20%20Esther%20Duflo%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf) |
 
