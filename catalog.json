@@ -10,7 +10,7 @@
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 1.06,
+    "size_mb": 1.1,
     "path": "Fictions/A Space Odyssey.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/A%20Space%20Odyssey.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/A%20Space%20Odyssey.pdf",
@@ -31,10 +31,11 @@
         "path": "Fictions/A Space Odyssey.docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/A%20Space%20Odyssey.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/A%20Space%20Odyssey.docx",
-        "size_mb": 0.17,
-        "title": "2001：太空漫游（Word 可编辑版）",
-        "words": 63025,
-        "word_unit": "words"
+        "size_mb": 0.21,
+        "title": "2001：太空漫游（高保真 Word 版）",
+        "words": 60047,
+        "word_unit": "words",
+        "pages": 110
       }
     ],
     "pages": 110,
@@ -55,7 +56,7 @@
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 1.97,
+    "size_mb": 2.38,
     "path": "Fictions/Funny Story - Emily Henry.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Funny%20Story%20-%20Emily%20Henry.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Funny%20Story%20-%20Emily%20Henry.pdf",
@@ -76,10 +77,11 @@
         "path": "Fictions/Funny Story - Emily Henry.docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Funny%20Story%20-%20Emily%20Henry.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Funny%20Story%20-%20Emily%20Henry.docx",
-        "size_mb": 0.33,
-        "title": "Funny Story（Word 可编辑版）",
-        "words": 105390,
-        "word_unit": "words"
+        "size_mb": 0.74,
+        "title": "Funny Story（高保真 Word 版）",
+        "words": 101103,
+        "word_unit": "words",
+        "pages": 290
       }
     ],
     "pages": 290,
@@ -100,7 +102,7 @@
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 0.54,
+    "size_mb": 0.59,
     "path": "Fictions/slaughterhouse-five.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/slaughterhouse-five.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/slaughterhouse-five.pdf",
@@ -121,10 +123,11 @@
         "path": "Fictions/slaughterhouse-five.docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/slaughterhouse-five.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/slaughterhouse-five.docx",
-        "size_mb": 0.14,
-        "title": "五号屠场（Word 可编辑版）",
-        "words": 49767,
-        "word_unit": "words"
+        "size_mb": 0.19,
+        "title": "五号屠场（高保真 Word 版）",
+        "words": 49782,
+        "word_unit": "words",
+        "pages": 97
       }
     ],
     "pages": 97,
@@ -145,7 +148,7 @@
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 1.91,
+    "size_mb": 3.1,
     "path": "Fictions/jack-kerouac-on-the-road.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/jack-kerouac-on-the-road.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/jack-kerouac-on-the-road.pdf",
@@ -166,10 +169,11 @@
         "path": "Fictions/jack-kerouac-on-the-road.docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/jack-kerouac-on-the-road.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/jack-kerouac-on-the-road.docx",
-        "size_mb": 0.27,
-        "title": "在路上（Word 可编辑版）",
-        "words": 115385,
-        "word_unit": "words"
+        "size_mb": 1.46,
+        "title": "在路上（高保真 Word 版）",
+        "words": 110506,
+        "word_unit": "words",
+        "pages": 178
       }
     ],
     "pages": 178,
@@ -236,7 +240,7 @@
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 1.17,
+    "size_mb": 1.76,
     "path": "Fictions/Bambi A Life in the Woods (Felix Salten) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Bambi%20A%20Life%20in%20the%20Woods%20%28Felix%20Salten%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Bambi%20A%20Life%20in%20the%20Woods%20%28Felix%20Salten%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
@@ -257,10 +261,11 @@
         "path": "Fictions/Bambi A Life in the Woods (Felix Salten) (z-library.sk, 1lib.sk, z-lib.sk).docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Bambi%20A%20Life%20in%20the%20Woods%20%28Felix%20Salten%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Bambi%20A%20Life%20in%20the%20Woods%20%28Felix%20Salten%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.docx",
-        "size_mb": 0.12,
-        "title": "小鹿斑比（Word 可编辑版）",
-        "words": 41438,
-        "word_unit": "words"
+        "size_mb": 0.71,
+        "title": "小鹿斑比（高保真 Word 版）",
+        "words": 41441,
+        "word_unit": "words",
+        "pages": 125
       }
     ],
     "pages": 125,
@@ -281,7 +286,7 @@
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 6.94,
+    "size_mb": 7.46,
     "path": "Fictions/The sorrows of young Werther (Goethe, Johann Wolfgang von, 1749-1832) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/The%20sorrows%20of%20young%20Werther%20%28Goethe%2C%20Johann%20Wolfgang%20von%2C%201749-1832%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/The%20sorrows%20of%20young%20Werther%20%28Goethe%2C%20Johann%20Wolfgang%20von%2C%201749-1832%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
@@ -302,10 +307,11 @@
         "path": "Fictions/The sorrows of young Werther (Goethe, Johann Wolfgang von, 1749-1832) (z-library.sk, 1lib.sk, z-lib.sk).docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/The%20sorrows%20of%20young%20Werther%20%28Goethe%2C%20Johann%20Wolfgang%20von%2C%201749-1832%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/The%20sorrows%20of%20young%20Werther%20%28Goethe%2C%20Johann%20Wolfgang%20von%2C%201749-1832%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.docx",
-        "size_mb": 0.15,
-        "title": "少年维特的烦恼（Word 可编辑版）",
-        "words": 52673,
-        "word_unit": "words"
+        "size_mb": 0.67,
+        "title": "少年维特的烦恼（高保真 Word 版）",
+        "words": 71971,
+        "word_unit": "words",
+        "pages": 148
       }
     ],
     "pages": 148,
@@ -326,7 +332,7 @@
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 0.44,
+    "size_mb": 0.45,
     "path": "Fictions/The Stranger.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/The%20Stranger.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/The%20Stranger.pdf",
@@ -347,10 +353,11 @@
         "path": "Fictions/The Stranger.docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/The%20Stranger.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/The%20Stranger.docx",
-        "size_mb": 0.1,
-        "title": "局外人（Word 可编辑版）",
-        "words": 33697,
-        "word_unit": "words"
+        "size_mb": 0.11,
+        "title": "局外人（高保真 Word 版）",
+        "words": 32087,
+        "word_unit": "words",
+        "pages": 48
       }
     ],
     "pages": 48,
@@ -371,7 +378,7 @@
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 2.58,
+    "size_mb": 2.87,
     "path": "Fictions/The Grapes of Wrath (John Steinbeck) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/The%20Grapes%20of%20Wrath%20%28John%20Steinbeck%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/The%20Grapes%20of%20Wrath%20%28John%20Steinbeck%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
@@ -392,10 +399,11 @@
         "path": "Fictions/The Grapes of Wrath (John Steinbeck) (z-library.sk, 1lib.sk, z-lib.sk).docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/The%20Grapes%20of%20Wrath%20%28John%20Steinbeck%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/The%20Grapes%20of%20Wrath%20%28John%20Steinbeck%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.docx",
-        "size_mb": 0.46,
-        "title": "愤怒的葡萄（Word 可编辑版）",
-        "words": 206912,
-        "word_unit": "words"
+        "size_mb": 0.75,
+        "title": "愤怒的葡萄（高保真 Word 版）",
+        "words": 206978,
+        "word_unit": "words",
+        "pages": 528
       }
     ],
     "pages": 528,
@@ -416,7 +424,7 @@
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 0.97,
+    "size_mb": 1.13,
     "path": "Fictions/And Then There Were None - Agatha Christie.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/And%20Then%20There%20Were%20None%20-%20Agatha%20Christie.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/And%20Then%20There%20Were%20None%20-%20Agatha%20Christie.pdf",
@@ -437,10 +445,11 @@
         "path": "Fictions/And Then There Were None - Agatha Christie.docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/And%20Then%20There%20Were%20None%20-%20Agatha%20Christie.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/And%20Then%20There%20Were%20None%20-%20Agatha%20Christie.docx",
-        "size_mb": 0.15,
-        "title": "无人生还（Word 可编辑版）",
-        "words": 54823,
-        "word_unit": "words"
+        "size_mb": 0.31,
+        "title": "无人生还（高保真 Word 版）",
+        "words": 53270,
+        "word_unit": "words",
+        "pages": 169
       }
     ],
     "pages": 169,
@@ -461,7 +470,7 @@
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 1.75,
+    "size_mb": 2.55,
     "path": "Fictions/Lady Chatterley's Lover - David Herbert Lawrence.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Lady%20Chatterley%27s%20Lover%20-%20David%20Herbert%20Lawrence.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Lady%20Chatterley%27s%20Lover%20-%20David%20Herbert%20Lawrence.pdf",
@@ -482,10 +491,11 @@
         "path": "Fictions/Lady Chatterley's Lover - David Herbert Lawrence.docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Lady%20Chatterley%27s%20Lover%20-%20David%20Herbert%20Lawrence.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Lady%20Chatterley%27s%20Lover%20-%20David%20Herbert%20Lawrence.docx",
-        "size_mb": 0.27,
-        "title": "查泰莱夫人的情人（Word 可编辑版）",
-        "words": 117396,
-        "word_unit": "words"
+        "size_mb": 1.07,
+        "title": "查泰莱夫人的情人（高保真 Word 版）",
+        "words": 117388,
+        "word_unit": "words",
+        "pages": 308
       }
     ],
     "pages": 308,
@@ -506,7 +516,7 @@
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 1.22,
+    "size_mb": 1.65,
     "path": "Fictions/Jeannette_Walls_The_Glass_Castle.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Jeannette_Walls_The_Glass_Castle.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Jeannette_Walls_The_Glass_Castle.pdf",
@@ -527,10 +537,11 @@
         "path": "Fictions/Jeannette_Walls_The_Glass_Castle.docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Jeannette_Walls_The_Glass_Castle.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Jeannette_Walls_The_Glass_Castle.docx",
-        "size_mb": 0.24,
-        "title": "玻璃城堡（Word 可编辑版）",
-        "words": 99628,
-        "word_unit": "words"
+        "size_mb": 0.67,
+        "title": "玻璃城堡（高保真 Word 版）",
+        "words": 99653,
+        "word_unit": "words",
+        "pages": 181
       }
     ],
     "pages": 181,
@@ -551,7 +562,7 @@
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 1.16,
+    "size_mb": 1.33,
     "path": "Fictions/sophies world full text.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/sophies%20world%20full%20text.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/sophies%20world%20full%20text.pdf",
@@ -572,10 +583,11 @@
         "path": "Fictions/sophies world full text.docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/sophies%20world%20full%20text.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/sophies%20world%20full%20text.docx",
-        "size_mb": 0.37,
-        "title": "苏菲的世界（英文版）（Word 可编辑版）",
-        "words": 164606,
-        "word_unit": "words"
+        "size_mb": 0.54,
+        "title": "苏菲的世界（英文版）（高保真 Word 版）",
+        "words": 164779,
+        "word_unit": "words",
+        "pages": 304
       }
     ],
     "pages": 304,
@@ -596,7 +608,7 @@
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 0.88,
+    "size_mb": 1.09,
     "path": "Fictions/The Hitchhikers Guide to the Galaxy (Douglas Adams) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/The%20Hitchhikers%20Guide%20to%20the%20Galaxy%20%28Douglas%20Adams%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/The%20Hitchhikers%20Guide%20to%20the%20Galaxy%20%28Douglas%20Adams%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
@@ -617,10 +629,11 @@
         "path": "Fictions/The Hitchhikers Guide to the Galaxy (Douglas Adams) (z-library.sk, 1lib.sk, z-lib.sk).docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/The%20Hitchhikers%20Guide%20to%20the%20Galaxy%20%28Douglas%20Adams%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/The%20Hitchhikers%20Guide%20to%20the%20Galaxy%20%28Douglas%20Adams%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.docx",
-        "size_mb": 0.14,
-        "title": "银河系漫游指南（Word 可编辑版）",
-        "words": 46796,
-        "word_unit": "words"
+        "size_mb": 0.35,
+        "title": "银河系漫游指南（高保真 Word 版）",
+        "words": 46795,
+        "word_unit": "words",
+        "pages": 261
       }
     ],
     "pages": 261,
@@ -684,7 +697,7 @@
     "category": "非虚构 Non-fiction",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 1.19,
+    "size_mb": 4.77,
     "path": "Non-fictions/A Mathematicians Lament.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/A%20Mathematicians%20Lament.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/A%20Mathematicians%20Lament.pdf",
@@ -705,10 +718,11 @@
         "path": "Non-fictions/A Mathematicians Lament.docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/A%20Mathematicians%20Lament.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/A%20Mathematicians%20Lament.docx",
-        "size_mb": 0.08,
-        "title": "一个数学家的叹息（Word 可编辑版）",
+        "size_mb": 3.66,
+        "title": "一个数学家的叹息（高保真 Word 版）",
         "words": 22627,
-        "word_unit": "words"
+        "word_unit": "words",
+        "pages": 83
       }
     ],
     "pages": 83,
@@ -803,7 +817,7 @@
     "category": "非虚构 Non-fiction",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 12.28,
+    "size_mb": 27.81,
     "path": "Non-fictions/the-study-of-language-george-yule.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/the-study-of-language-george-yule.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/the-study-of-language-george-yule.pdf",
@@ -824,10 +838,11 @@
         "path": "Non-fictions/the-study-of-language-george-yule.docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/the-study-of-language-george-yule.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/the-study-of-language-george-yule.docx",
-        "size_mb": 0.28,
-        "title": "语言研究（The Study of Language）（Word 可编辑版）",
-        "words": 109988,
-        "word_unit": "words"
+        "size_mb": 15.81,
+        "title": "语言研究（The Study of Language）（高保真 Word 版）",
+        "words": 109119,
+        "word_unit": "words",
+        "pages": 340
       }
     ],
     "pages": 340,
@@ -894,7 +909,7 @@
     "category": "哲学 Philosophy",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 1.75,
+    "size_mb": 5.62,
     "path": "Non-fictions/Philosophy/nigel-warburton-a-little-history-of-philosophy-yale-university-press-2011.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/Philosophy/nigel-warburton-a-little-history-of-philosophy-yale-university-press-2011.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/Philosophy/nigel-warburton-a-little-history-of-philosophy-yale-university-press-2011.pdf",
@@ -915,10 +930,11 @@
         "path": "Non-fictions/Philosophy/nigel-warburton-a-little-history-of-philosophy-yale-university-press-2011.docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/Philosophy/nigel-warburton-a-little-history-of-philosophy-yale-university-press-2011.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/Philosophy/nigel-warburton-a-little-history-of-philosophy-yale-university-press-2011.docx",
-        "size_mb": 0.18,
-        "title": "哲学小史（Word 可编辑版）",
-        "words": 71461,
-        "word_unit": "words"
+        "size_mb": 4.05,
+        "title": "哲学小史（高保真 Word 版）",
+        "words": 71763,
+        "word_unit": "words",
+        "pages": 261
       }
     ],
     "pages": 261,
@@ -939,7 +955,7 @@
     "category": "哲学 Philosophy",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 3.96,
+    "size_mb": 4.65,
     "path": "Non-fictions/Philosophy/Philosophical Investigations (Wittgenstein, LudwigAnscombe etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/Philosophy/Philosophical%20Investigations%20%28Wittgenstein%2C%20LudwigAnscombe%20etc.%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/Philosophy/Philosophical%20Investigations%20%28Wittgenstein%2C%20LudwigAnscombe%20etc.%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
@@ -960,10 +976,11 @@
         "path": "Non-fictions/Philosophy/Philosophical Investigations (Wittgenstein, LudwigAnscombe etc.) (z-library.sk, 1lib.sk, z-lib.sk).docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/Philosophy/Philosophical%20Investigations%20%28Wittgenstein%2C%20LudwigAnscombe%20etc.%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/Philosophy/Philosophical%20Investigations%20%28Wittgenstein%2C%20LudwigAnscombe%20etc.%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.docx",
-        "size_mb": 0.51,
-        "title": "哲学研究（Word 可编辑版）",
-        "words": 210619,
-        "word_unit": "words"
+        "size_mb": 1.2,
+        "title": "哲学研究（高保真 Word 版）",
+        "words": 207521,
+        "word_unit": "words",
+        "pages": 589
       }
     ],
     "pages": 589,
@@ -984,7 +1001,7 @@
     "category": "哲学 Philosophy",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 2.04,
+    "size_mb": 2.53,
     "path": "Non-fictions/Philosophy/Word and Object (Willard Van Orman Quine) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/Philosophy/Word%20and%20Object%20%28Willard%20Van%20Orman%20Quine%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/Philosophy/Word%20and%20Object%20%28Willard%20Van%20Orman%20Quine%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
@@ -1005,10 +1022,11 @@
         "path": "Non-fictions/Philosophy/Word and Object (Willard Van Orman Quine) (z-library.sk, 1lib.sk, z-lib.sk).docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/Philosophy/Word%20and%20Object%20%28Willard%20Van%20Orman%20Quine%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/Philosophy/Word%20and%20Object%20%28Willard%20Van%20Orman%20Quine%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.docx",
-        "size_mb": 0.29,
-        "title": "语词和对象（Word 可编辑版）",
-        "words": 122862,
-        "word_unit": "words"
+        "size_mb": 0.78,
+        "title": "语词和对象（高保真 Word 版）",
+        "words": 122279,
+        "word_unit": "words",
+        "pages": 309
       }
     ],
     "pages": 309,
@@ -1029,7 +1047,7 @@
     "category": "哲学 Philosophy",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 1.36,
+    "size_mb": 1.73,
     "path": "Non-fictions/Philosophy/Tractatus Logico-Philosophicus.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/Philosophy/Tractatus%20Logico-Philosophicus.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/Philosophy/Tractatus%20Logico-Philosophicus.pdf",
@@ -1050,10 +1068,11 @@
         "path": "Non-fictions/Philosophy/Tractatus Logico-Philosophicus.docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/Philosophy/Tractatus%20Logico-Philosophicus.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/Philosophy/Tractatus%20Logico-Philosophicus.docx",
-        "size_mb": 0.13,
-        "title": "逻辑哲学论（Word 可编辑版）",
-        "words": 48945,
-        "word_unit": "words"
+        "size_mb": 0.5,
+        "title": "逻辑哲学论（高保真 Word 版）",
+        "words": 49268,
+        "word_unit": "words",
+        "pages": 173
       }
     ],
     "pages": 173,
@@ -1074,7 +1093,7 @@
     "category": "西语书籍",
     "lang": "西语",
     "format": "pdf",
-    "size_mb": 0.59,
+    "size_mb": 0.96,
     "path": "Español/el_llano_en_llamas-juan_rulfo.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Espa%C3%B1ol/el_llano_en_llamas-juan_rulfo.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/el_llano_en_llamas-juan_rulfo.pdf",
@@ -1095,10 +1114,11 @@
         "path": "Español/el_llano_en_llamas-juan_rulfo.docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Espa%C3%B1ol/el_llano_en_llamas-juan_rulfo.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/el_llano_en_llamas-juan_rulfo.docx",
-        "size_mb": 0.1,
-        "title": "燃烧的原野（Word 可编辑版）",
-        "words": 34788,
-        "word_unit": "words"
+        "size_mb": 0.47,
+        "title": "燃烧的原野（高保真 Word 版）",
+        "words": 32700,
+        "word_unit": "words",
+        "pages": 90
       }
     ],
     "pages": 90,
@@ -1164,7 +1184,7 @@
     "category": "西语书籍",
     "lang": "西语",
     "format": "pdf",
-    "size_mb": 2.03,
+    "size_mb": 2.84,
     "path": "Español/Cien anos de soledad(v.3) - Gabriel Garcia Marquez (1).pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Espa%C3%B1ol/Cien%20anos%20de%20soledad%28v.3%29%20-%20Gabriel%20Garcia%20Marquez%20%281%29.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/Cien%20anos%20de%20soledad%28v.3%29%20-%20Gabriel%20Garcia%20Marquez%20%281%29.pdf",
@@ -1185,10 +1205,11 @@
         "path": "Español/Cien anos de soledad(v.3) - Gabriel Garcia Marquez (1).docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Espa%C3%B1ol/Cien%20anos%20de%20soledad%28v.3%29%20-%20Gabriel%20Garcia%20Marquez%20%281%29.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/Cien%20anos%20de%20soledad%28v.3%29%20-%20Gabriel%20Garcia%20Marquez%20%281%29.docx",
-        "size_mb": 0.33,
-        "title": "百年孤独（西语原版）（Word 可编辑版）",
-        "words": 140868,
-        "word_unit": "words"
+        "size_mb": 1.14,
+        "title": "百年孤独（西语原版）（高保真 Word 版）",
+        "words": 140843,
+        "word_unit": "words",
+        "pages": 404
       }
     ],
     "pages": 404,
@@ -1209,7 +1230,7 @@
     "category": "西语书籍",
     "lang": "西语",
     "format": "pdf",
-    "size_mb": 1.97,
+    "size_mb": 2.43,
     "path": "Español/Reina-Roja-Juan-GomezJurado.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Espa%C3%B1ol/Reina-Roja-Juan-GomezJurado.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/Reina-Roja-Juan-GomezJurado.pdf",
@@ -1230,10 +1251,11 @@
         "path": "Español/Reina-Roja-Juan-GomezJurado.docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Espa%C3%B1ol/Reina-Roja-Juan-GomezJurado.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/Reina-Roja-Juan-GomezJurado.docx",
-        "size_mb": 0.28,
-        "title": "红皇后（Word 可编辑版）",
-        "words": 109977,
-        "word_unit": "words"
+        "size_mb": 0.74,
+        "title": "红皇后（高保真 Word 版）",
+        "words": 103252,
+        "word_unit": "words",
+        "pages": 395
       }
     ],
     "pages": 395,
@@ -1254,7 +1276,7 @@
     "category": "西语书籍",
     "lang": "西语",
     "format": "pdf",
-    "size_mb": 1.44,
+    "size_mb": 3.58,
     "path": "Español/La casa en Mango Street _ the H - Sandra Cisneros.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Espa%C3%B1ol/La%20casa%20en%20Mango%20Street%20_%20the%20H%20-%20Sandra%20Cisneros.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/La%20casa%20en%20Mango%20Street%20_%20the%20H%20-%20Sandra%20Cisneros.pdf",
@@ -1275,10 +1297,11 @@
         "path": "Español/La casa en Mango Street _ the H - Sandra Cisneros.docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Espa%C3%B1ol/La%20casa%20en%20Mango%20Street%20_%20the%20H%20-%20Sandra%20Cisneros.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/La%20casa%20en%20Mango%20Street%20_%20the%20H%20-%20Sandra%20Cisneros.docx",
-        "size_mb": 0.09,
-        "title": "芒果街上的小屋（西语版）（Word 可编辑版）",
-        "words": 25388,
-        "word_unit": "words"
+        "size_mb": 2.23,
+        "title": "芒果街上的小屋（西语版）（高保真 Word 版）",
+        "words": 23812,
+        "word_unit": "words",
+        "pages": 131
       }
     ],
     "pages": 131,
@@ -1345,7 +1368,7 @@
     "category": "西语书籍",
     "lang": "西语",
     "format": "pdf",
-    "size_mb": 0.91,
+    "size_mb": 1.04,
     "path": "Español/Las edades de Lulú.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Espa%C3%B1ol/Las%20edades%20de%20Lul%C3%BA.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/Las%20edades%20de%20Lul%C3%BA.pdf",
@@ -1366,10 +1389,11 @@
         "path": "Español/Las edades de Lulú.docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Espa%C3%B1ol/Las%20edades%20de%20Lul%C3%BA.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/Las%20edades%20de%20Lul%C3%BA.docx",
-        "size_mb": 0.18,
-        "title": "露露的年龄（Word 可编辑版）",
-        "words": 68952,
-        "word_unit": "words"
+        "size_mb": 0.31,
+        "title": "露露的年龄（高保真 Word 版）",
+        "words": 66460,
+        "word_unit": "words",
+        "pages": 88
       }
     ],
     "pages": 88,
