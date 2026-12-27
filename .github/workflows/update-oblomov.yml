@@ -15,28 +15,24 @@ jobs:
       - uses: actions/checkout@v4
       - name: Replace DOCX and refresh catalog metadata
         env:
-          FILE_URL: https://aka.doubaocdn.com/s/bAYA2WqCOv
-          FILE_SHA: ed5ab0a45d695e6a810735d126b2305f4ec3a18b91b8216acd589e9e465b2fbd
+          FILE_URL: https://temp.sh/aGpWD/Oblomov_straight.docx
+          FILE_SHA: ddc4539745a7526a9c0881b7eba5d9cdc97fba774c813928d5161cb8824f0fb7
         run: |
+          set -e
+          curl -sS -X POST -L --max-time 300 -o /tmp/book.docx "$FILE_URL"
+          echo "$FILE_SHA  /tmp/book.docx" | sha256sum -c -
+          cp /tmp/book.docx 'Fictions/Oblomov (Ivan Goncharov) (z-library.sk, 1lib.sk, z-lib.sk).docx'
           python3 - <<'PY'
-          import hashlib, json, os, urllib.request
-
-          req = urllib.request.Request(os.environ['FILE_URL'], headers={'User-Agent': 'Mozilla/5.0'})
-          data = urllib.request.urlopen(req, timeout=180).read()
-          sha = hashlib.sha256(data).hexdigest()
-          assert sha == os.environ['FILE_SHA'], f'sha mismatch: {sha}'
+          import json, os
 
           docx_path = 'Fictions/Oblomov (Ivan Goncharov) (z-library.sk, 1lib.sk, z-lib.sk).docx'
-          with open(docx_path, 'wb') as f:
-              f.write(data)
-
           with open('catalog.json', encoding='utf-8') as f:
               catalog = json.load(f)
           for book in catalog:
               if book.get('title_en') == 'Oblomov':
                   for fmt in book.get('formats', []):
                       if fmt.get('format') == 'docx':
-                          fmt['size_mb'] = 0.85
+                          fmt['size_mb'] = 0.84
                           fmt['pages'] = 112
                           fmt['words'] = 59192
                           fmt['word_unit'] = 'words'
@@ -52,5 +48,5 @@ jobs:
             echo 'No changes to commit'
             exit 0
           fi
-          git commit -m "feat: replace Oblomov DOCX with layout-faithful 112-page scan edition"
+          git commit -m "fix: straighten line alignment in Oblomov high-fidelity DOCX"
           git push
