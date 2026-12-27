@@ -1139,7 +1139,7 @@
     "category": "西语书籍",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 1.52,
+    "size_mb": 1.68,
     "path": "Español/One Hundred Years of Solitude - Gabriel Garcia Marquez.pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Espa%C3%B1ol/One%20Hundred%20Years%20of%20Solitude%20-%20Gabriel%20Garcia%20Marquez.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/One%20Hundred%20Years%20of%20Solitude%20-%20Gabriel%20Garcia%20Marquez.pdf",
@@ -1160,10 +1160,11 @@
         "path": "Español/One Hundred Years of Solitude - Gabriel Garcia Marquez.docx",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Espa%C3%B1ol/One%20Hundred%20Years%20of%20Solitude%20-%20Gabriel%20Garcia%20Marquez.docx",
         "read_url": "https://anti-pretender.github.io/ebooks/#Espa%C3%B1ol/One%20Hundred%20Years%20of%20Solitude%20-%20Gabriel%20Garcia%20Marquez.docx",
-        "size_mb": 0.32,
-        "title": "百年孤独（英文版）（Word 可编辑版）",
-        "words": 144631,
-        "word_unit": "words"
+        "size_mb": 0.48,
+        "title": "百年孤独（英文版）（高保真 Word 版）",
+        "words": 144703,
+        "word_unit": "words",
+        "pages": 265
       }
     ],
     "pages": 265,
