@@ -15,33 +15,45 @@ jobs:
       - uses: actions/checkout@v4
       - name: Replace 24 DOCX files and refresh catalog metadata
         env:
-          MANIFEST_URL: https://aka.doubaocdn.com/s/8cD3acM74U
+          MANIFEST_URL: https://temp.sh/ndJno/batch_update_manifest.json
         run: |
-          curl -fsSL --retry 4 -A 'Mozilla/5.0' "$MANIFEST_URL" -o /tmp/batch_items.json
           python3 - <<'PY'
           import hashlib, json, os, time, urllib.request
 
-          items = json.load(open('/tmp/batch_items.json', encoding='utf-8'))
+          def fetch(url, timeout=300, attempts=6):
+              last_err = None
+              for attempt in range(attempts):
+                  try:
+                      req = urllib.request.Request(url, data=b'', headers={'User-Agent': 'Mozilla/5.0'})
+                      with urllib.request.urlopen(req, timeout=timeout) as r:
+                          if r.status != 200:
+                              raise RuntimeError(f"http {r.status}")
+                          return r.read()
+                  except Exception as e:
+                      last_err = e
+                      print(f"retry {attempt+1}/{attempts} {url}: {e}", flush=True)
+                      time.sleep(8 + attempt * 5)
+              raise RuntimeError(f"download failed for {url}: {last_err}")
+
+          manifest_url = os.environ['MANIFEST_URL']
+          items = json.loads(fetch(manifest_url, timeout=90, attempts=6).decode('utf-8'))
           assert len(items) == 24, len(items)
           with open('catalog.json', encoding='utf-8') as f:
               catalog = json.load(f)
           updated = []
           for it in items:
-              data = None
-              last_err = None
-              for attempt in range(4):
-                  try:
-                      req = urllib.request.Request(it['url'], headers={'User-Agent': 'Mozilla/5.0'})
-                      data = urllib.request.urlopen(req, timeout=240).read()
-                      break
-                  except Exception as e:
-                      last_err = e
-                      time.sleep(2 + attempt * 3)
-              if data is None:
-                  raise RuntimeError(f"download failed for {it['key']}: {last_err}")
+              if it.get('parts'):
+                  chunks = []
+                  for part_url in it['parts']:
+                      chunks.append(fetch(part_url, timeout=300, attempts=6))
+                      time.sleep(1)
+                  data = b''.join(chunks)
+                  print(f"assembled {it['key']} from {len(chunks)} parts: {len(data)} bytes", flush=True)
+              else:
+                  data = fetch(it['url'], timeout=300, attempts=6)
               sha = hashlib.sha256(data).hexdigest()
               assert sha == it['sha256'], f"sha mismatch for {it['key']}: {sha}"
-              assert len(data) == it['bytes'], f"size mismatch for {it['key']}"
+              assert len(data) == it['bytes'], f"size mismatch for {it['key']}: {len(data)}"
               with open(it['path'], 'wb') as f:
                   f.write(data)
               pdf_path = it['path'][:-5] + '.pdf'
@@ -60,6 +72,7 @@ jobs:
                       break
               assert matched, f"catalog entry not found for {it['key']} {pdf_path}"
               updated.append(it['key'])
+              print(f"OK {it['key']} {len(data)} bytes", flush=True)
 
           with open('catalog.json', 'w', encoding='utf-8') as f:
               f.write(json.dumps(catalog, ensure_ascii=False, indent=2))
@@ -72,7 +85,7 @@ jobs:
           readme = readme.replace('- 最近更新：2026-12-26', '- 最近更新：2026-12-27')
           with open('README.md', 'w', encoding='utf-8') as f:
               f.write(readme)
-          print('updated', len(updated), updated)
+          print('updated', len(updated), updated, flush=True)
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
