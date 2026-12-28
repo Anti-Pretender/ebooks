@@ -1004,14 +1004,27 @@
   document.addEventListener('fullscreenchange', function(){
     if(!document.fullscreenElement && immersive){ setImmersive(false); }
   });
-  // 全屏模式下，轻点屏幕切换顶栏显示/隐藏（正在选字时不触发）
+  function setBarShown(on){
+    barShown = !!on;
+    rbar.classList.toggle('shown', barShown);
+  }
+  // 全屏模式下：触屏轻点屏幕切换顶栏；鼠标设备则移到顶部热区显示、移开收起
+  reader.addEventListener('pointermove', function(ev){
+    if(!immersive || !HOVER_OK || ev.pointerType !== 'mouse') return;
+    var edge = rbar.offsetHeight || 76;
+    if(ev.clientY <= edge + 6) setBarShown(true);
+    else if(ev.clientY > edge + 24) setBarShown(false);
+  });
+  reader.addEventListener('pointerleave', function(ev){
+    if(!immersive || !HOVER_OK || ev.pointerType !== 'mouse') return;
+    setBarShown(false);
+  });
   rbody.addEventListener('click', function(ev){
-    if(!immersive) return;
+    if(!immersive || HOVER_OK) return;
     var sel = window.getSelection && window.getSelection();
     if(sel && String(sel).length > 0) return;
     if(ev.target.closest('a')) return;
-    barShown = !barShown;
-    rbar.classList.toggle('shown', barShown);
+    setBarShown(!barShown);
   });
 
   /* ---------- 书签 ---------- */
