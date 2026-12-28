@@ -1,0 +1,28 @@
+name: Fix reader toolbar hover
+
+on:
+  push:
+    paths:
+      - .github/triggers/fix-reader-toolbar.txt
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify index.html
+        run: |
+          curl -L --fail --retry 3 -o index.html.new "https://aka.doubaocdn.com/s/VJTdWlbJKe"
+          echo "e02adff33a4386115ad6a5b9feca7069319d7d3322c36824d19ff38b0aa56d1d  index.html.new" | sha256sum -c -
+          mv index.html.new index.html
+      - name: Commit and push
+        run: |
+          if git diff --quiet -- index.html; then echo "no changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "fix: reveal reader toolbar on desktop hover in fullscreen"
+          git push
