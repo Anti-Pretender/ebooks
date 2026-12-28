@@ -12,9 +12,6 @@ SITE = "https://anti-pretender.github.io/ebooks/"
 
 # 手工整理的元数据：key = 相对路径（正斜杠）
 META = {
-    "2022年广东省深圳市中考语文真题（空白卷）.pdf": ("2022年深圳市中考语文真题（空白卷）", "—", "考试资料", "中文"),
-    "sat-practice-test-1-digital.pdf": ("SAT Practice Test 1（Digital）", "College Board", "考试资料", "英文"),
-    "sat-practice-test-1-answers-digital.pdf": ("SAT Practice Test 1 答案与解析（Digital）", "College Board", "考试资料", "英文"),
 
     "Español/Cien anos de soledad(v.3) - Gabriel Garcia Marquez (1).pdf": ("百年孤独（西语原版）", "Gabriel García Márquez", "西语书籍", "西语"),
     "Español/El Mundo de Sofía.pdf": ("苏菲的世界（西语版）", "Jostein Gaarder", "西语书籍", "西语"),
@@ -41,9 +38,7 @@ META = {
     "Fictions/The sorrows of young Werther (Goethe, Johann Wolfgang von, 1749-1832) (z-library.sk, 1lib.sk, z-lib.sk).pdf": ("少年维特的烦恼", "J. W. von Goethe", "虚构 Fiction", "英文"),
     "Fictions/The Stranger.pdf": ("局外人", "Albert Camus", "虚构 Fiction", "英文"),
 
-    "Non-fictions/第四节虚词综合_讲义.docx": ("文言虚词综合讲义（第四节）", "—", "非虚构 Non-fiction", "中文"),
     "Non-fictions/A Mathematicians Lament.pdf": ("一个数学家的叹息", "Paul Lockhart", "非虚构 Non-fiction", "英文"),
-    "Non-fictions/DESA-World-Social-Report_2024_FINAL_WEB.pdf": ("World Social Report 2024", "United Nations DESA", "非虚构 Non-fiction", "英文"),
     "Non-fictions/Poor Economics (Abhijit V. Banerjee  Esther Duflo) (z-library.sk, 1lib.sk, z-lib.sk).pdf": ("贫穷的本质", "Abhijit V. Banerjee & Esther Duflo", "非虚构 Non-fiction", "英文"),
     "Non-fictions/The Penguin History of the World (6th edition) (J. M. Roberts, Odd Arne Westad) (z-library.sk, 1lib.sk, z-lib.sk).epub": ("企鹅世界史（第6版）", "J. M. Roberts & Odd Arne Westad", "非虚构 Non-fiction", "英文"),
     "Non-fictions/the-study-of-language-george-yule.pdf": ("语言研究（The Study of Language）", "George Yule", "非虚构 Non-fiction", "英文"),
@@ -54,7 +49,7 @@ META = {
     "Non-fictions/Philosophy/Word and Object (Willard Van Orman Quine) (z-library.sk, 1lib.sk, z-lib.sk).pdf": ("语词和对象", "Willard Van Orman Quine", "哲学 Philosophy", "英文"),
 }
 
-CATEGORY_ORDER = ["虚构 Fiction", "非虚构 Non-fiction", "哲学 Philosophy", "西语书籍", "考试资料"]
+CATEGORY_ORDER = ["虚构 Fiction", "非虚构 Non-fiction", "哲学 Philosophy", "西语书籍"]
 
 # 作者国籍、首次出版时间、英文书名（键为合并格式后的中文主书名）
 BOOK_INFO = {
@@ -72,10 +67,8 @@ BOOK_INFO = {
     "玻璃城堡": dict(title_en="The Glass Castle", nationality="美国", nationality_en="American", published="2005", published_en="2005"),
     "苏菲的世界（英文版）": dict(title_en="Sophie's World", nationality="挪威", nationality_en="Norwegian", published="1991（英文版 1994）", published_en="1991 (English ed. 1994)"),
     "银河系漫游指南": dict(title_en="The Hitchhiker's Guide to the Galaxy", nationality="英国", nationality_en="British", published="1979", published_en="1979"),
-    "World Social Report 2024": dict(title_en="World Social Report 2024", nationality="国际组织", nationality_en="International organization", published="2024", published_en="2024"),
     "一个数学家的叹息": dict(title_en="A Mathematician's Lament", nationality="美国", nationality_en="American", published="2009", published_en="2009"),
     "企鹅世界史（第6版）": dict(title_en="The Penguin History of the World (6th ed.)", nationality="英国 / 挪威", nationality_en="British / Norwegian", published="1976（第6版 2013）", published_en="1976 (6th ed. 2013)"),
-    "文言虚词综合讲义（第四节）": dict(title_en="Classical Chinese Function Words: Lecture 4", nationality="—", nationality_en="—", published="—", published_en="—"),
     "语言研究（The Study of Language）": dict(title_en="The Study of Language", nationality="英国", nationality_en="British", published="1985（第4版 2010）", published_en="1985 (4th ed. 2010)"),
     "贫穷的本质": dict(title_en="Poor Economics", nationality="印度 / 法国、美国", nationality_en="Indian / French-American", published="2011（2025 增订版）", published_en="2011 (2025 ed.)"),
     "哲学小史": dict(title_en="A Little History of Philosophy", nationality="英国", nationality_en="British", published="2011", published_en="2011"),
@@ -89,9 +82,6 @@ BOOK_INFO = {
     "芒果街上的小屋（西语版）": dict(title_en="The House on Mango Street", nationality="美国", nationality_en="American", published="1984", published_en="1984"),
     "苏菲的世界（西语版）": dict(title_en="El mundo de Sofía", nationality="挪威", nationality_en="Norwegian", published="1991", published_en="1991"),
     "露露的年龄": dict(title_en="Las edades de Lulú", nationality="西班牙", nationality_en="Spanish", published="1989", published_en="1989"),
-    "2022年深圳市中考语文真题（空白卷）": dict(title_en="2022 Shenzhen Zhongkao Chinese Exam (Blank)", nationality="中国", nationality_en="Chinese", published="2022", published_en="2022"),
-    "SAT Practice Test 1 答案与解析（Digital）": dict(title_en="SAT Practice Test 1 Answer Explanations (Digital)", nationality="美国", nationality_en="American", published="2022", published_en="2022"),
-    "SAT Practice Test 1（Digital）": dict(title_en="SAT Practice Test 1 (Digital)", nationality="美国", nationality_en="American", published="2022", published_en="2022"),
 }
 
 # Goodreads 评分与评分数（2026-12 通过 Goodreads 自动补全接口查询，取对应作品的主流版本）；
@@ -332,10 +322,10 @@ def main():
 
     lines.append("---\n")
     lines.append("## 说明\n")
-    lines.append("- 目录结构：`Fictions/`（虚构）、`Non-fictions/`（非虚构，含 `Philosophy/` 子目录）、`Español/`（西语）、根目录为考试资料。")
+    lines.append("- 目录结构：`Fictions/`（虚构）、`Non-fictions/`（非虚构，含 `Philosophy/` 子目录）、`Español/`（西语）。")
     lines.append("- 两本超过 GitHub 100MB 单文件上限的大部头（*Campbell Biology*、*Geosystems*）仅保存在本地电脑，未入库。")
     lines.append("- 书目信息含作者国籍、首次出版时间与篇幅（英文 / 西语按词数，中文按字数）；书架右上角可切换中英文界面。")
-    lines.append("- 每本书均提供 Word 可编辑版（纯文字重排，方便站内划词与复制）；原 PDF 中的插图、表格、公式等版式不保留，需要看图或原版排版时在阅读按钮右侧下拉切回 PDF。")
+    lines.append("- 每本书均提供 Word 可编辑版，尽量保留原书版式与配图，方便站内划词与复制；公式、彩色图版等特殊排版仍建议在阅读按钮右侧下拉切回原 PDF 对照。")
     lines.append("- 机器可读目录见 [`catalog.json`](catalog.json)。")
     lines.append(f"- 最近更新：{date.today().isoformat()}")
     with open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8", newline="\n") as f:
