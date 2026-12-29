@@ -788,51 +788,8 @@
   }
 
   /* ---------- reader ---------- */
-  var rd = { kind: null, doc: null, sizes: [], zoom: 1, zoomMode: 'fitw', token: 0, path: null, raf: 0, baseW: 0, page: 0, offset: 0, totalPages: 0 };
+  var rd = { kind: null, doc: null, sizes: [], zoom: 1, zoomMode: 'fitw', token: 0, path: null, raf: 0, baseW: 0, page: 0 };
   var lastRW = 0;
-  var pendingStart = null, lastUrlPage = 0;
-  try{
-    var sp = new URLSearchParams(location.search);
-    var printedParam = parseInt(sp.get('printed') || '', 10);
-    var legacyPageParam = parseInt(sp.get('page') || '', 10);
-    if(printedParam > 0) pendingStart = { page: printedParam, printed: true };
-    else if(legacyPageParam > 0) pendingStart = { page: legacyPageParam, printed: false };
-  }catch(err){}
-  function consumeStartPage(){
-    var p = pendingStart;
-    pendingStart = null;
-    return p || { page: 0, printed: true };
-  }
-  function pageInfoForBook(book){
-    if(!book || !journeyData || !Array.isArray(journeyData.books)) return { offset: 0, total: 0 };
-    for(var i = 0; i < journeyData.books.length; i++){
-      var b = journeyData.books[i];
-      if(!b || b.status !== 'reading' || !b.path) continue;
-      var h = findFormat(b.path);
-      if(h && h.book === book) return { offset: parseInt(b.page_offset, 10) || 0, total: parseInt(b.total_pages, 10) || 0 };
-    }
-    return { offset: 0, total: 0 };
-  }
-  function pageFromParam(start, offset){
-    if(!start || !start.page) return 0;
-    return start.printed ? start.page + offset : start.page;
-  }
-  function displayPage(filePage){
-    var p = (filePage || 1) - (rd.offset || 0);
-    return p >= 1 ? p : (filePage || 1);
-  }
-  function syncPageToUrl(){
-    if(!rd.kind || !rd.page) return;
-    var printed = displayPage(rd.page);
-    if(printed === lastUrlPage) return;
-    lastUrlPage = printed;
-    try{
-      var u = new URL(location.href);
-      u.searchParams.delete('page');
-      u.searchParams.set('printed', String(printed));
-      history.replaceState(null, '', u.pathname + u.search + u.hash);
-    }catch(err){}
-  }
 
   function showStatus(html){ rstatus.innerHTML = html; rstatus.style.display = html ? 'block' : 'none'; }
 
@@ -844,8 +801,7 @@
     dspanel.hidden = true;
     reader.classList.remove('open');
     if(rd.doc){ try{ rd.doc.destroy(); }catch(err){} }
-    rd.kind = null; rd.doc = null; rd.sizes = []; rd.path = null; rd.page = 0; rd.offset = 0; rd.totalPages = 0;
-    lastUrlPage = 0;
+    rd.kind = null; rd.doc = null; rd.sizes = []; rd.path = null; rd.page = 0;
     pagesEl.innerHTML = '';
     pagesEl.className = '';
     pagesEl.style.removeProperty('--docx-zoom');
@@ -951,21 +907,10 @@
       best = Infinity;
       els.forEach(function(el, i){ var et = pageTop(el), mid = Math.abs(et - probe); if(mid < best){ best = mid; cur = i; } });
     }
-    var fileCur = cur + 1;
-    if(rd.kind === 'docx'){
-      if(rd.offset || rd.totalPages){
-        var dpW = displayPage(fileCur);
-        var totW = (rd.totalPages && dpW <= rd.totalPages) ? rd.totalPages : els.length;
-        rpager.textContent = dpW + ' / ' + totW;
-      } else rpager.textContent = 'Word';
-    } else {
-      var dpP = displayPage(fileCur);
-      var totP = (rd.totalPages && dpP <= rd.totalPages) ? rd.totalPages : els.length;
-      rpager.textContent = dpP + ' / ' + totP;
-    }
-    rd.page = fileCur;
+    if(rd.kind === 'docx') rpager.textContent = 'Word';
+    else rpager.textContent = (cur + 1) + ' / ' + els.length;
+    rd.page = cur + 1;
     updateScrub();
-    syncPageToUrl();
   }
 
   function onScroll(){
@@ -1114,7 +1059,7 @@
     bmbook.textContent = rtitle.textContent || '';
     var exists = list.some(function(b){ return b.page === cur; });
     bmadd.disabled = exists;
-    bmadd.textContent = exists ? t('bookmarkAdded', { n: displayPage(cur) }) : t('addBookmarkPage', { n: displayPage(cur) });
+    bmadd.textContent = exists ? t('bookmarkAdded', { n: cur }) : t('addBookmarkPage', { n: cur });
     bmlist.innerHTML = '';
     if(!list.length){
       bmlist.innerHTML = '<div class="bmempty">' + esc(t('bookmarkEmpty')) + '</div>';
@@ -1123,7 +1068,7 @@
     list.forEach(function(b){
       var row = document.createElement('div');
       row.className = 'bmitem';
-      row.innerHTML = '<span class="pg">' + esc(t('bookmarkPage', { n: displayPage(b.page) })) + '</span>' +
+      row.innerHTML = '<span class="pg">' + esc(t('bookmarkPage', { n: b.page })) + '</span>' +
         '<span class="tm">' + esc(t('bookmarkAddedAt', { time: fmtTime(b.t) })) + '</span>' +
         '<button class="del" aria-label="' + esc(t('deleteBookmarkAria')) + '">✕</button>';
       row.onclick = function(ev){
@@ -1158,7 +1103,7 @@
     all[rd.path] = arr;
     saveBm(all);
     renderBm();
-    showToast(t('bookmarkToast', { n: displayPage(cur) }));
+    showToast(t('bookmarkToast', { n: cur }));
   });
 
   /* ---------- 显示设置：页面色调 + 页面大小 ---------- */
@@ -1353,7 +1298,7 @@
   dsclose.addEventListener('click', function(){ dspanel.hidden = true; });
   dspanel.addEventListener('click', function(ev){ if(ev.target === dspanel) dspanel.hidden = true; });
 
-  function openDocx(e, fmt, path, startPage, offset, totalPages){
+  function openDocx(e, fmt, path){
     closeReader();
     reader.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -1361,8 +1306,6 @@
     rfs.setAttribute('aria-label', t('fullscreen'));
     rd.kind = 'docx';
     rd.path = path;
-    rd.offset = offset || 0;
-    rd.totalPages = totalPages || 0;
     var docxTitle = bookTitle(e);
     rtitle.textContent = docxTitle + ' · Word';
     rraw.href = fmt.url;
@@ -1393,7 +1336,8 @@
       rd.zoomMode = 'fitw';
       lastRW = rbody.clientWidth;
       pagesEl.style.setProperty('--docx-zoom', rd.zoom);
-      if(startPage) jumpToPage(startPage); else { updateVisible(); wakeScrub(); }
+      updateVisible();
+      wakeScrub();
     }).catch(function(err){
       if(token !== rd.token || rd.path !== path) return;
       showStatus(esc(t('wordLoadFail', { err: String(err && err.message || err) })) +
@@ -1405,10 +1349,7 @@
     var hit = findFormat(path);
     if(!hit){ closeReader(); return; }
     var e = hit.book, fmt = hit.fmt;
-    var info = pageInfoForBook(e);
-    var start = consumeStartPage();
-    var startPage = pageFromParam(start, info.offset);
-    if(isDocxFormat(fmt)){ openDocx(e, fmt, path, startPage, info.offset, info.total); return; }
+    if(isDocxFormat(fmt)){ openDocx(e, fmt, path); return; }
     if(!isPdfFormat(fmt)){ closeReader(); return; }
     closeReader();
     reader.classList.add('open');
@@ -1417,8 +1358,6 @@
     rfs.setAttribute('aria-label', t('fullscreen'));
     rd.kind = 'pdf';
     rd.path = path;
-    rd.offset = info.offset;
-    rd.totalPages = info.total;
     var pdfTitle = bookTitle(e);
     rtitle.textContent = pdfTitle;
     rraw.href = fmt.url;
@@ -1455,7 +1394,7 @@
         else { rd.zoom = 1; rd.zoomMode = 'fitw'; }
         lastRW = rbody.clientWidth;
         relayout(true);
-        if(startPage) jumpToPage(startPage); else wakeScrub();
+        wakeScrub();
       });
     }).catch(function(err){
       showStatus(esc(t('loadFail', { err: String(err && err.message || err) })) +
@@ -1472,12 +1411,7 @@
   }
 
   document.getElementById('rback').onclick = function(){
-    try{
-      var u = new URL(location.href);
-      u.searchParams.delete('page');
-      u.searchParams.delete('printed');
-      history.replaceState(null, '', u.pathname + u.search);
-    }catch(err){ history.replaceState(null, '', location.pathname + location.search); }
+    history.replaceState(null, '', location.pathname + location.search);
     syncFromHash();
   };
   document.getElementById('zin').onclick = function(){ if(!rd.kind) return; setZoom(rd.zoom * 1.25, 'custom'); };
@@ -1556,15 +1490,12 @@
   });
   if(savedTheme() === 'custom') applyCustomColor(savedPaper()); else applyTheme(savedTheme());
   pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('assets/pdf.worker.min.js', location.href).href;
-  Promise.all([
-    fetch('catalog.json').then(function(r){ return r.json(); }),
-    fetch('reading-log.json').then(function(r){ return r.json(); }).catch(function(){ return null; })
-  ]).then(function(res){
-    catalog = res[0];
-    if(res[1]) renderJourney(res[1]);
+  fetch('catalog.json').then(function(r){ return r.json(); }).then(function(data){
+    catalog = data;
     renderChips();
     renderGrid();
     syncFromHash();
+    return fetch('reading-log.json').then(function(r){ return r.json(); }).then(renderJourney);
   }).catch(function(err){
     els.meta.textContent = t('catalogFail', { err: err });
   });
