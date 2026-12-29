@@ -8,6 +8,7 @@
 """
 import json, os, sys, argparse, math
 from datetime import datetime, timedelta, timezone
+from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG_PATH = os.path.join(ROOT, "reading-log.json")
@@ -43,6 +44,16 @@ def active_book(data, book_id=None):
     raise SystemExit("no active book")
 
 
+def with_page(url, page):
+    """把阅读链接改成 ?page=N#文件 形式，打开后直接跳到对应页。"""
+    if not url or "#" not in url or not page:
+        return url
+    parts = urlsplit(url)
+    q = dict(parse_qsl(parts.query, keep_blank_values=True))
+    q["page"] = str(int(page))
+    return urlunsplit((parts.scheme, parts.netloc, parts.path or "/", urlencode(q), parts.fragment))
+
+
 def bar(pct, n=10):
     filled = int(round(pct / 100.0 * n))
     filled = max(0, min(n, filled))
@@ -76,7 +87,7 @@ def stats(data):
         "percent": pct, "bar": bar(pct), "read_days": n_days, "total_read": total_read,
         "avg_pages_per_day": avg, "remaining_pages": remaining, "eta_days": eta,
         "streak": streak, "today_pages": today_pages, "today": today,
-        "read_url": book.get("read_url", SITE),
+        "read_url": with_page(book.get("read_url", SITE), cur),
     }
 
 
@@ -105,6 +116,7 @@ def main():
         data.setdefault("logs", []).append(
             {"date": date, "book": book["id"], "pages": delta, "page_after": book["current_page"]}
         )
+    book["read_url"] = with_page(book.get("read_url", SITE), book.get("current_page"))
     save(data)
     print(json.dumps(stats(data), ensure_ascii=False, indent=2))
 

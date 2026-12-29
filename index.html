@@ -790,6 +790,25 @@
   /* ---------- reader ---------- */
   var rd = { kind: null, doc: null, sizes: [], zoom: 1, zoomMode: 'fitw', token: 0, path: null, raf: 0, baseW: 0, page: 0 };
   var lastRW = 0;
+  var pendingStartPage = 0, lastUrlPage = 0;
+  try{
+    var initialPage = parseInt(new URLSearchParams(location.search).get('page') || '', 10);
+    if(initialPage > 0) pendingStartPage = initialPage;
+  }catch(err){}
+  function consumeStartPage(){
+    var p = pendingStartPage;
+    pendingStartPage = 0;
+    return p;
+  }
+  function syncPageToUrl(){
+    if(!rd.kind || !rd.page || rd.page === lastUrlPage) return;
+    lastUrlPage = rd.page;
+    try{
+      var u = new URL(location.href);
+      u.searchParams.set('page', String(rd.page));
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    }catch(err){}
+  }
 
   function showStatus(html){ rstatus.innerHTML = html; rstatus.style.display = html ? 'block' : 'none'; }
 
@@ -802,6 +821,7 @@
     reader.classList.remove('open');
     if(rd.doc){ try{ rd.doc.destroy(); }catch(err){} }
     rd.kind = null; rd.doc = null; rd.sizes = []; rd.path = null; rd.page = 0;
+    lastUrlPage = 0;
     pagesEl.innerHTML = '';
     pagesEl.className = '';
     pagesEl.style.removeProperty('--docx-zoom');
@@ -911,6 +931,7 @@
     else rpager.textContent = (cur + 1) + ' / ' + els.length;
     rd.page = cur + 1;
     updateScrub();
+    syncPageToUrl();
   }
 
   function onScroll(){
@@ -1298,7 +1319,7 @@
   dsclose.addEventListener('click', function(){ dspanel.hidden = true; });
   dspanel.addEventListener('click', function(ev){ if(ev.target === dspanel) dspanel.hidden = true; });
 
-  function openDocx(e, fmt, path){
+  function openDocx(e, fmt, path, startPage){
     closeReader();
     reader.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -1336,8 +1357,7 @@
       rd.zoomMode = 'fitw';
       lastRW = rbody.clientWidth;
       pagesEl.style.setProperty('--docx-zoom', rd.zoom);
-      updateVisible();
-      wakeScrub();
+      if(startPage) jumpToPage(startPage); else { updateVisible(); wakeScrub(); }
     }).catch(function(err){
       if(token !== rd.token || rd.path !== path) return;
       showStatus(esc(t('wordLoadFail', { err: String(err && err.message || err) })) +
@@ -1349,7 +1369,8 @@
     var hit = findFormat(path);
     if(!hit){ closeReader(); return; }
     var e = hit.book, fmt = hit.fmt;
-    if(isDocxFormat(fmt)){ openDocx(e, fmt, path); return; }
+    var startPage = consumeStartPage();
+    if(isDocxFormat(fmt)){ openDocx(e, fmt, path, startPage); return; }
     if(!isPdfFormat(fmt)){ closeReader(); return; }
     closeReader();
     reader.classList.add('open');
@@ -1394,7 +1415,7 @@
         else { rd.zoom = 1; rd.zoomMode = 'fitw'; }
         lastRW = rbody.clientWidth;
         relayout(true);
-        wakeScrub();
+        if(startPage) jumpToPage(startPage); else wakeScrub();
       });
     }).catch(function(err){
       showStatus(esc(t('loadFail', { err: String(err && err.message || err) })) +
@@ -1411,7 +1432,11 @@
   }
 
   document.getElementById('rback').onclick = function(){
-    history.replaceState(null, '', location.pathname + location.search);
+    try{
+      var u = new URL(location.href);
+      u.searchParams.delete('page');
+      history.replaceState(null, '', u.pathname + u.search);
+    }catch(err){ history.replaceState(null, '', location.pathname + location.search); }
     syncFromHash();
   };
   document.getElementById('zin').onclick = function(){ if(!rd.kind) return; setZoom(rd.zoom * 1.25, 'custom'); };
