@@ -1,0 +1,120 @@
+name: Fix Oblomov reader font and width
+
+on:
+  push:
+    paths:
+      - .github/triggers/fix-oblomov-reader.txt
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Patch reader and build embedded Oblomov fonts
+        run: |
+          set -e
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-liberation
+          python3 -m venv /tmp/fontvenv
+          /tmp/fontvenv/bin/pip install --quiet fonttools brotli
+          mkdir -p assets
+          python3 - <<'PY'
+          import zipfile
+          from lxml import etree
+          ns = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+          z = zipfile.ZipFile('Fictions/Oblomov (Ivan Goncharov) (z-library.sk, 1lib.sk, z-lib.sk).docx')
+          root = etree.fromstring(z.read('word/document.xml'))
+          text = ''.join(root.xpath('//w:body//w:t/text()', namespaces=ns))
+          open('/tmp/chars.txt', 'w', encoding='utf-8').write(''.join(sorted(set(text))))
+          PY
+          REG=$(fc-match -f '%{file}' 'Liberation Serif:style=Regular' | head -n1)
+          BOLD=$(fc-match -f '%{file}' 'Liberation Serif:style=Bold' | head -n1)
+          /tmp/fontvenv/bin/pyftsubset "$REG" --text-file=/tmp/chars.txt --flavor=woff2 --output-file=assets/oblomov-serif-regular.woff2
+          /tmp/fontvenv/bin/pyftsubset "$BOLD" --text-file=/tmp/chars.txt --flavor=woff2 --output-file=assets/oblomov-serif-bold.woff2
+          ls -l assets/oblomov-serif-regular.woff2 assets/oblomov-serif-bold.woff2
+          python3 - <<'PY'
+          path = 'index.html'
+          s = open(path, encoding='utf-8').read()
+
+          def rep(old, new):
+              global s
+              assert old in s, 'pattern not found: ' + old[:70]
+              s = s.replace(old, new, 1)
+
+          font_css = ('<style>\n'
+              '  @font-face{\n'
+              "    font-family:'EbookOblomovSerif';\n"
+              "    src:url('assets/oblomov-serif-regular.woff2') format('woff2');\n"
+              '    font-weight:400; font-style:normal; font-display:swap;\n'
+              '  }\n'
+              '  @font-face{\n'
+              "    font-family:'EbookOblomovSerif';\n"
+              "    src:url('assets/oblomov-serif-bold.woff2') format('woff2');\n"
+              '    font-weight:700; font-style:normal; font-display:swap;\n'
+              '  }\n'
+              '  :root{')
+          rep('<style>\n  :root{', font_css)
+
+          rep('  #pages.docx-mode .docx-wrapper>section.docx .docx{overflow:visible}\n',
+              '  #pages.docx-mode .docx-wrapper>section.docx .docx{overflow:visible}\n'
+              "  #pages.docx-mode.obolomov-serif .docx-wrapper,\n"
+              "  #pages.docx-mode.obolomov-serif .docx-wrapper *{\n"
+              "    font-family:'EbookOblomovSerif','Times New Roman',serif!important;\n"
+              "  }\n")
+
+          old_fit = ("  function fitWidthZoom(){\n"
+              "    if(rd.kind === 'docx'){\n"
+              '      var avail = Math.max(240, rbody.clientWidth - 24);\n'
+              '      return Math.max(0.2, Math.min(4, avail / 816));\n'
+              '    }\n'
+              '    return 1;\n'
+              '  }')
+          new_fit = ("  function fitWidthZoom(){\n"
+              "    if(rd.kind === 'docx'){\n"
+              '      var avail = Math.max(240, rbody.clientWidth - 24);\n'
+              '      var els0 = pageEls();\n'
+              '      var naturalW = 816;\n'
+              '      if(els0.length){\n'
+              '        var w0 = els0[0].getBoundingClientRect().width;\n'
+              '        if(w0 > 0) naturalW = w0 / (rd.zoom || 1);\n'
+              '      }\n'
+              '      return Math.max(0.2, Math.min(4, avail / naturalW));\n'
+              '    }\n'
+              '    return 1;\n'
+              '  }')
+          rep(old_fit, new_fit)
+
+          rep("    pagesEl.className = 'docx-mode';\n    pagesEl.innerHTML = '';",
+              "    pagesEl.className = 'docx-mode';\n"
+              "    if(path.indexOf('Oblomov') !== -1) pagesEl.classList.add('obolomov-serif');\n"
+              "    pagesEl.innerHTML = '';")
+
+          old_open = ('      var avail = Math.max(240, rbody.clientWidth - 24);\n'
+              '      rd.zoom = Math.max(0.2, Math.min(1, avail / 816));\n'
+              "      rd.zoomMode = 'fitw';")
+          new_open = ('      var avail = Math.max(240, rbody.clientWidth - 24);\n'
+              '      var firstSec = pageEls()[0];\n'
+              '      var naturalW = firstSec ? firstSec.getBoundingClientRect().width : 816;\n'
+              '      if(!naturalW) naturalW = 816;\n'
+              '      rd.zoom = Math.max(0.2, Math.min(1, avail / naturalW));\n'
+              "      rd.zoomMode = 'fitw';")
+          rep(old_open, new_open)
+
+          open(path, 'w', encoding='utf-8').write(s)
+          print('index.html patched, bytes:', len(s.encode('utf-8')))
+          PY
+          rm -f .github/workflows/fix-oblomov-reader.yml .github/triggers/fix-oblomov-reader.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No changes to commit'
+            exit 0
+          fi
+          git commit -m 'fix: Oblomov serif font and real-width fit in Word reader'
+          git push
