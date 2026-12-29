@@ -15,27 +15,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Patch reader and build embedded Oblomov fonts
+      - name: Download Times-metric fonts and patch reader
         run: |
           set -e
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-liberation
-          python3 -m venv /tmp/fontvenv
-          /tmp/fontvenv/bin/pip install --quiet fonttools brotli
           mkdir -p assets
-          python3 - <<'PY'
-          import zipfile
-          from lxml import etree
-          ns = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
-          z = zipfile.ZipFile('Fictions/Oblomov (Ivan Goncharov) (z-library.sk, 1lib.sk, z-lib.sk).docx')
-          root = etree.fromstring(z.read('word/document.xml'))
-          text = ''.join(root.xpath('//w:body//w:t/text()', namespaces=ns))
-          open('/tmp/chars.txt', 'w', encoding='utf-8').write(''.join(sorted(set(text))))
-          PY
-          REG=$(fc-match -f '%{file}' 'Liberation Serif:style=Regular' | head -n1)
-          BOLD=$(fc-match -f '%{file}' 'Liberation Serif:style=Bold' | head -n1)
-          /tmp/fontvenv/bin/pyftsubset "$REG" --text-file=/tmp/chars.txt --flavor=woff2 --output-file=assets/oblomov-serif-regular.woff2
-          /tmp/fontvenv/bin/pyftsubset "$BOLD" --text-file=/tmp/chars.txt --flavor=woff2 --output-file=assets/oblomov-serif-bold.woff2
+          curl -fsSL --retry 3 -o assets/oblomov-serif-regular.woff2 'https://cdn.jsdelivr.net/npm/@fontsource/tinos@5.2.5/files/tinos-latin-400-normal.woff2'
+          curl -fsSL --retry 3 -o assets/oblomov-serif-bold.woff2 'https://cdn.jsdelivr.net/npm/@fontsource/tinos@5.2.5/files/tinos-latin-700-normal.woff2'
           ls -l assets/oblomov-serif-regular.woff2 assets/oblomov-serif-bold.woff2
           python3 - <<'PY'
           path = 'index.html'
@@ -116,5 +101,5 @@ jobs:
             echo 'No changes to commit'
             exit 0
           fi
-          git commit -m 'fix: Oblomov serif font and real-width fit in Word reader'
+          git commit -m 'fix: Oblomov Times-metric font and real-width fit in Word reader'
           git push
