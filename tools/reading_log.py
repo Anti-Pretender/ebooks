@@ -45,12 +45,13 @@ def active_book(data, book_id=None):
 
 
 def with_page(url, page):
-    """把阅读链接改成 ?page=N#文件 形式，打开后直接跳到对应页。"""
+    """把阅读链接改成 ?printed=N#文件 形式，N 为书页脚上的印刷页码。"""
     if not url or "#" not in url or not page:
         return url
     parts = urlsplit(url)
     q = dict(parse_qsl(parts.query, keep_blank_values=True))
-    q["page"] = str(int(page))
+    q.pop("page", None)
+    q["printed"] = str(int(page))
     return urlunsplit((parts.scheme, parts.netloc, parts.path or "/", urlencode(q), parts.fragment))
 
 
