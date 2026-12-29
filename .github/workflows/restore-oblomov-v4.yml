@@ -1,0 +1,50 @@
+name: Restore Oblomov v4
+
+on:
+  push:
+    paths:
+      - .github/triggers/restore-oblomov-v4.txt
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Restore v4 DOCX and catalog metadata
+        run: |
+          set -e
+          DOCX='Fictions/Oblomov (Ivan Goncharov) (z-library.sk, 1lib.sk, z-lib.sk).docx'
+          curl -fsSL --retry 3 -o "$DOCX" \
+            'https://raw.githubusercontent.com/Anti-Pretender/ebooks/70789d17dc31a6afd41ec84adb54373f8f2b8457/Fictions/Oblomov%20%28Ivan%20Goncharov%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.docx'
+          echo 'a578eb6bab76d95643844c9ce2292ffeac06abac727358da2f588d5de8e286e1  Fictions/Oblomov (Ivan Goncharov) (z-library.sk, 1lib.sk, z-lib.sk).docx' | sha256sum -c -
+          python3 - <<'PY'
+          import json
+          path = 'catalog.json'
+          with open(path, encoding='utf-8') as f:
+              data = json.load(f)
+          for book in data:
+              if book.get('title_en') == 'Oblomov':
+                  for fmt in book.get('formats', []):
+                      if fmt.get('format') == 'docx':
+                          fmt['size_mb'] = 0.84
+                          fmt['words'] = 59465
+                          fmt['title'] = '奥勃洛莫夫（Word 可编辑版）'
+                  break
+          with open(path, 'w', encoding='utf-8') as f:
+              f.write(json.dumps(data, ensure_ascii=False, indent=2))
+          PY
+          rm -f .github/workflows/restore-oblomov-v4.yml .github/triggers/restore-oblomov-v4.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No changes to commit'
+            exit 0
+          fi
+          git commit -m 'restore: bring back Oblomov v4 scan edition (70789d1)'
+          git push
