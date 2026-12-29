@@ -11,6 +11,16 @@
   }catch(e){}
 </script>
 <style>
+  @font-face{
+    font-family:'EbookOblomovSerif';
+    src:url('assets/oblomov-serif-regular.woff2') format('woff2');
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'EbookOblomovSerif';
+    src:url('assets/oblomov-serif-bold.woff2') format('woff2');
+    font-weight:700; font-style:normal; font-display:swap;
+  }
   :root{
     --bg:#faf7f1; --card:#ffffff; --ink:#1c1a17; --muted:#77706a; --line:#e7e0d6;
     --accent:#9a3b2e; --accent-soft:#f6e7e3;
@@ -254,6 +264,10 @@
   #pages.docx-mode .docx-wrapper>section.docx{background:#fff; color:#111;
     box-shadow:0 2px 10px rgba(0,0,0,.35); margin:0!important; max-width:100%; flex:0 0 auto}
   #pages.docx-mode .docx-wrapper>section.docx .docx{overflow:visible}
+  #pages.docx-mode.obolomov-serif .docx-wrapper,
+  #pages.docx-mode.obolomov-serif .docx-wrapper *{
+    font-family:'EbookOblomovSerif','Times New Roman',serif!important;
+  }
   #reader[data-theme="white"] #pages.docx-mode section.docx{filter:brightness(1.03) contrast(1.02)}
   #reader[data-theme="warm"] #pages.docx-mode section.docx{filter:sepia(.22) brightness(1.01) contrast(1.01)}
   #reader[data-theme="green"] #pages.docx-mode section.docx{filter:sepia(.12) hue-rotate(42deg) saturate(.86) brightness(.99)}
@@ -1080,7 +1094,13 @@
   function fitWidthZoom(){
     if(rd.kind === 'docx'){
       var avail = Math.max(240, rbody.clientWidth - 24);
-      return Math.max(0.2, Math.min(4, avail / 816));
+      var els0 = pageEls();
+      var naturalW = 816;
+      if(els0.length){
+        var w0 = els0[0].getBoundingClientRect().width;
+        if(w0 > 0) naturalW = w0 / (rd.zoom || 1);
+      }
+      return Math.max(0.2, Math.min(4, avail / naturalW));
     }
     return 1;
   }
@@ -1206,6 +1226,7 @@
     rraw.href = fmt.url;
     rpager.textContent = '– / –';
     pagesEl.className = 'docx-mode';
+    if(path.indexOf('Oblomov') !== -1) pagesEl.classList.add('obolomov-serif');
     pagesEl.innerHTML = '';
     showStatus(t('loadingWord', { title: esc(docxTitle) }));
     var token = ++rd.token;
@@ -1227,7 +1248,10 @@
       if(!pageEls().length) showStatus(esc(t('wordNoPages')));
       rbody.scrollTop = 0;
       var avail = Math.max(240, rbody.clientWidth - 24);
-      rd.zoom = Math.max(0.2, Math.min(1, avail / 816));
+      var firstSec = pageEls()[0];
+      var naturalW = firstSec ? firstSec.getBoundingClientRect().width : 816;
+      if(!naturalW) naturalW = 816;
+      rd.zoom = Math.max(0.2, Math.min(1, avail / naturalW));
       rd.zoomMode = 'fitw';
       lastRW = rbody.clientWidth;
       pagesEl.style.setProperty('--docx-zoom', rd.zoom);
