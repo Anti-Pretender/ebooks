@@ -1,0 +1,155 @@
+name: Deploy true italic fonts v2
+
+on:
+  push:
+    paths:
+      - ".github/font-fonts-go"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --quiet lxml pymupdf fonttools brotli
+
+      - name: Apply WebFont CSS patch and rebuild italics
+        run: |
+          set -euo pipefail
+          git apply .github/index_fonts.patch
+          python3 - <<'PYCODE'
+          import os, json, subprocess
+          repo = os.getcwd()
+          cat = json.load(open(os.path.join(repo, 'catalog.json'), encoding='utf-8'))
+          skip = {'2001：太空漫游','奥勃洛莫夫','少年维特的烦恼','局外人','燃烧的原野','百年孤独（英文版）','芒果街上的小屋（西语版）','露露的年龄','企鹅世界史（第6版）'}
+          tasks = []
+          for e in cat:
+              if e['title'] in skip:
+                  continue
+              d = next((x for x in e['formats'] if x['format'] == 'docx'), None)
+              p = next((x for x in e['formats'] if x['format'] == 'pdf'), None)
+              if d and p:
+                  tasks.append((e['title'], os.path.join(repo, d['path']), os.path.join(repo, p['path'])))
+          print('tasks', len(tasks), flush=True)
+          assert len(tasks) == 20, len(tasks)
+          total_changed = 0
+          for title, dp, pp in tasks:
+              r = subprocess.run(['python3', 'tools/transfer_docx_italics.py', dp, pp, '--out', dp], capture_output=True, text=True, timeout=900)
+              if r.returncode != 0:
+                  raise SystemExit('failed ' + title + ' ' + r.stderr[-800:])
+              info = json.loads(r.stdout.strip().splitlines()[-1])
+              total_changed += info.get('changed_runs', 0)
+              print('ok', title, info.get('changed_runs'), info.get('ratio'), flush=True)
+          print('total changed runs', total_changed, flush=True)
+          assert total_changed > 20000, total_changed
+          PYCODE
+
+      - name: Generate bundled WebFonts
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import os, glob, subprocess, urllib.request, urllib.parse
+          from fontTools.ttLib import TTFont
+          from fontTools.varLib.instancer import instantiateVariableFont
+
+          base = 'https://raw.githubusercontent.com/google/fonts/main/'
+          def fetch(rel):
+              url = base + urllib.parse.quote(rel)
+              req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+              data = urllib.request.urlopen(req, timeout=90).read()
+              print('fetched', rel, len(data), flush=True)
+              return data
+
+          os.makedirs('assets', exist_ok=True)
+          tinos = {}
+          for name in ['Tinos-Regular.ttf','Tinos-Bold.ttf','Tinos-Italic.ttf','Tinos-BoldItalic.ttf']:
+              tinos[name] = fetch('ofl/tinos/' + name)
+          ebg = fetch('ofl/ebgaramond/EBGaramond[wght].ttf')
+          ebgi = fetch('ofl/ebgaramond/EBGaramond-Italic[wght].ttf')
+          ss = fetch('ofl/sourceserif4/SourceSerif4[opsz,wght].ttf')
+          ssi = fetch('ofl/sourceserif4/SourceSerif4-Italic[opsz,wght].ttf')
+
+          def save_woff2(font, path):
+              font.flavor = 'woff2'
+              font.save(path)
+
+          for src, dst in [('Tinos-Regular.ttf','assets/tinos-regular.woff2'),('Tinos-Bold.ttf','assets/tinos-bold.woff2'),('Tinos-Italic.ttf','assets/tinos-italic.woff2'),('Tinos-BoldItalic.ttf','assets/tinos-bolditalic.woff2')]:
+              save_woff2(TTFont(__import__('io').BytesIO(tinos[src])), dst)
+
+          def instanced(data, weight):
+              f = TTFont(__import__('io').BytesIO(data))
+              return instantiateVariableFont(f, {'wght': weight})
+
+          for data, base_name in [(ebg,'ebgaramond-normal'),(ebgi,'ebgaramond-italic')]:
+              for w in (400, 700):
+                  save_woff2(instanced(data, w), f'assets/{base_name}-{w}.woff2')
+          for data, base_name in [(ss,'sourceserif4-normal'),(ssi,'sourceserif4-italic')]:
+              for w in (400, 700):
+                  save_woff2(instanced(data, w), f'assets/{base_name}-{w}.woff2')
+
+          libfiles = {os.path.basename(p): p for p in glob.glob('/usr/share/fonts/**/Liberation*.ttf', recursive=True)}
+          if 'LiberationSerif-Regular.ttf' not in libfiles:
+              subprocess.run(['sudo','apt-get','update','-qq'], check=True)
+              subprocess.run(['sudo','apt-get','install','-y','-qq','fonts-liberation'], check=True)
+              libfiles = {os.path.basename(p): p for p in glob.glob('/usr/share/fonts/**/Liberation*.ttf', recursive=True)}
+          mapping = {
+              'LiberationSerif-Regular.ttf':'liberation-serif-regular.woff2',
+              'LiberationSerif-Bold.ttf':'liberation-serif-bold.woff2',
+              'LiberationSerif-Italic.ttf':'liberation-serif-italic.woff2',
+              'LiberationSerif-BoldItalic.ttf':'liberation-serif-bolditalic.woff2',
+              'LiberationSans-Regular.ttf':'liberation-sans-regular.woff2',
+              'LiberationSans-Bold.ttf':'liberation-sans-bold.woff2',
+              'LiberationSans-Italic.ttf':'liberation-sans-italic.woff2',
+              'LiberationSans-BoldItalic.ttf':'liberation-sans-bolditalic.woff2',
+              'LiberationMono-Regular.ttf':'liberation-mono-regular.woff2',
+              'LiberationMono-Bold.ttf':'liberation-mono-bold.woff2',
+              'LiberationMono-Italic.ttf':'liberation-mono-italic.woff2',
+              'LiberationMono-BoldItalic.ttf':'liberation-mono-bolditalic.woff2',
+          }
+          for src, dst in mapping.items():
+              save_woff2(TTFont(libfiles[src]), 'assets/' + dst)
+
+          expected = ['tinos-regular.woff2','tinos-bold.woff2','tinos-italic.woff2','tinos-bolditalic.woff2',
+            'ebgaramond-normal-400.woff2','ebgaramond-normal-700.woff2','ebgaramond-italic-400.woff2','ebgaramond-italic-700.woff2',
+            'sourceserif4-normal-400.woff2','sourceserif4-normal-700.woff2','sourceserif4-italic-400.woff2','sourceserif4-italic-700.woff2',
+            *mapping.values()]
+          for n in expected:
+              p = 'assets/' + n
+              with open(p, 'rb') as fh:
+                  assert fh.read(4) == b'wOF2', 'bad woff2 ' + n
+              print('font ok', n, os.path.getsize(p), flush=True)
+          assert len(expected) == 24, len(expected)
+          PYCODE
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import subprocess, zipfile
+          changed = subprocess.check_output(['git', 'status', '--porcelain'], text=True).splitlines()
+          docx_changed = [l for l in changed if l.endswith('.docx')]
+          print('changed entries', len(changed), 'docx changed', len(docx_changed), flush=True)
+          assert len(docx_changed) >= 19, docx_changed
+          for line in docx_changed:
+              p = line[3:].strip().strip('"')
+              with zipfile.ZipFile(p) as z:
+                  assert 'word/document.xml' in z.namelist()
+                  z.read('word/document.xml')
+          txt = open('index.html', encoding='utf-8').read()
+          for fam in ['Times New Roman','Source Serif','EB Garamond','Liberation Serif','Liberation Sans','Liberation Mono']:
+              assert "font-family:'" + fam + "'" in txt, fam
+          assert "path.indexOf('And Then There Were None')" not in txt
+          print('validation ok', flush=True)
+          PYCODE
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Apply true italic fonts across DOCX and bundle WebFonts"
+          git push origin main
