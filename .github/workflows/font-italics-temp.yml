@@ -1,0 +1,58 @@
+name: Deploy true italic fonts
+
+on:
+  push:
+    paths:
+      - ".github/font-italics-trigger"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download, verify and commit font fixes
+        run: |
+          python3 - <<'PYCODE'
+          import json, os, urllib.request, zipfile, time, hashlib
+          files = json.loads(r"""[["Español/Cien anos de soledad(v.3) - Gabriel Garcia Marquez (1).docx", "https://aka.doubaocdn.com/s/XxOyeMRIXv"], ["Español/El Mundo de Sofía.docx", "https://aka.doubaocdn.com/s/ZzHTUrhGXj"], ["Español/Reina-Roja-Juan-GomezJurado.docx", "https://aka.doubaocdn.com/s/O6owJsSsKq"], ["Fictions/And Then There Were None - Agatha Christie.docx", "https://aka.doubaocdn.com/s/Fns2275qaY"], ["Fictions/Bambi A Life in the Woods (Felix Salten) (z-library.sk, 1lib.sk, z-lib.sk).docx", "https://aka.doubaocdn.com/s/R7gY5qYh1n"], ["Fictions/Jeannette_Walls_The_Glass_Castle.docx", "https://aka.doubaocdn.com/s/qzGVtQ9tff"], ["Fictions/Lady Chatterley's Lover - David Herbert Lawrence.docx", "https://aka.doubaocdn.com/s/xqeOwnIsTs"], ["Fictions/The Grapes of Wrath (John Steinbeck) (z-library.sk, 1lib.sk, z-lib.sk).docx", "https://aka.doubaocdn.com/s/GvXO7xRLxe"], ["Fictions/The Hitchhikers Guide to the Galaxy (Douglas Adams) (z-library.sk, 1lib.sk, z-lib.sk).docx", "https://aka.doubaocdn.com/s/bwm6vkHXVv"], ["Fictions/jack-kerouac-on-the-road.docx", "https://aka.doubaocdn.com/s/oJmENv86f3"], ["Fictions/slaughterhouse-five.docx", "https://aka.doubaocdn.com/s/kRFsVEldqv"], ["Fictions/sophies world full text.docx", "https://aka.doubaocdn.com/s/DE2pUXufpP"], ["Non-fictions/A Mathematicians Lament.docx", "https://aka.doubaocdn.com/s/j1yPq75lUK"], ["Non-fictions/Philosophy/Philosophical Investigations (Wittgenstein, LudwigAnscombe etc.) (z-library.sk, 1lib.sk, z-lib.sk).docx", "https://aka.doubaocdn.com/s/7uAC2xnsXb"], ["Non-fictions/Philosophy/Tractatus Logico-Philosophicus.docx", "https://aka.doubaocdn.com/s/zy9lVfD4nA"], ["Non-fictions/Philosophy/Word and Object (Willard Van Orman Quine) (z-library.sk, 1lib.sk, z-lib.sk).docx", "https://aka.doubaocdn.com/s/XRcgffNyaj"], ["Non-fictions/Philosophy/nigel-warburton-a-little-history-of-philosophy-yale-university-press-2011.docx", "https://aka.doubaocdn.com/s/udI6omknUe"], ["Non-fictions/Poor Economics (Abhijit V. Banerjee  Esther Duflo) (z-library.sk, 1lib.sk, z-lib.sk).docx", "https://aka.doubaocdn.com/s/TWXQjTUyDd"], ["Non-fictions/the-study-of-language-george-yule.docx", "https://aka.doubaocdn.com/s/HgytwRBhdV"], ["assets/ebgaramond-italic-400.woff2", "https://aka.doubaocdn.com/s/Q8moJY3iJ7"], ["assets/ebgaramond-italic-700.woff2", "https://aka.doubaocdn.com/s/A2rd4Xlm15"], ["assets/ebgaramond-normal-400.woff2", "https://aka.doubaocdn.com/s/H4EQzkpMWF"], ["assets/ebgaramond-normal-700.woff2", "https://aka.doubaocdn.com/s/uMNSZLpt9l"], ["assets/liberation-mono-bold.woff2", "https://aka.doubaocdn.com/s/L8uQNBKtop"], ["assets/liberation-mono-bolditalic.woff2", "https://aka.doubaocdn.com/s/o9enTcdhKS"], ["assets/liberation-mono-italic.woff2", "https://aka.doubaocdn.com/s/Su1ozX5keH"], ["assets/liberation-mono-regular.woff2", "https://aka.doubaocdn.com/s/I5d6bFCXzb"], ["assets/liberation-sans-bold.woff2", "https://aka.doubaocdn.com/s/9sRUiZeEkx"], ["assets/liberation-sans-bolditalic.woff2", "https://aka.doubaocdn.com/s/rdGkEKCEdK"], ["assets/liberation-sans-italic.woff2", "https://aka.doubaocdn.com/s/PBuAedDsGr"], ["assets/liberation-sans-regular.woff2", "https://aka.doubaocdn.com/s/Y4UVDKvKMx"], ["assets/liberation-serif-bold.woff2", "https://aka.doubaocdn.com/s/fdb780Pgko"], ["assets/liberation-serif-bolditalic.woff2", "https://aka.doubaocdn.com/s/tVSOzgvfhK"], ["assets/liberation-serif-italic.woff2", "https://aka.doubaocdn.com/s/9jh3iFNHXP"], ["assets/liberation-serif-regular.woff2", "https://aka.doubaocdn.com/s/gG91eQ2EUz"], ["assets/sourceserif4-italic-400.woff2", "https://aka.doubaocdn.com/s/UvwNtiYfSg"], ["assets/sourceserif4-italic-700.woff2", "https://aka.doubaocdn.com/s/r5GaUrZI4x"], ["assets/sourceserif4-normal-400.woff2", "https://aka.doubaocdn.com/s/G4XKaPZU6r"], ["assets/sourceserif4-normal-700.woff2", "https://aka.doubaocdn.com/s/CxrssbsiJ4"], ["assets/tinos-bold.woff2", "https://aka.doubaocdn.com/s/hB1DILTld0"], ["assets/tinos-bolditalic.woff2", "https://aka.doubaocdn.com/s/UwQiVSliwy"], ["assets/tinos-italic.woff2", "https://aka.doubaocdn.com/s/w0UBagfkaS"], ["assets/tinos-regular.woff2", "https://aka.doubaocdn.com/s/rfhUOcVwMY"], ["index.html", "https://aka.doubaocdn.com/s/VGyefP88PS"], ["tools/transfer_docx_italics.py", "https://aka.doubaocdn.com/s/s6X8xAKsdi"]]""")
+          for rel, url in files:
+              dest = os.path.join(os.getcwd(), rel)
+              os.makedirs(os.path.dirname(dest), exist_ok=True)
+              ok = False
+              for attempt in range(4):
+                  try:
+                      req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+                      data = urllib.request.urlopen(req, timeout=60).read()
+                      if data:
+                          open(dest, 'wb').write(data); ok = True; break
+                  except Exception as e:
+                      print('retry', rel, e); time.sleep(3)
+              if not ok: raise SystemExit('download failed: ' + rel)
+              if rel.endswith('.woff2'):
+                  assert data[:4] == b'wOF2', 'bad woff2 ' + rel
+              if rel.endswith('.docx'):
+                  with zipfile.ZipFile(dest) as z:
+                      assert 'word/document.xml' in z.namelist(), 'bad docx ' + rel
+                      z.read('word/document.xml')
+              print('ok', rel, len(data))
+          txt = open('index.html', encoding='utf-8').read()
+          assert "font-family:'Times New Roman'" in txt
+          assert "font-family:'Source Serif'" in txt
+          assert "font-family:'EB Garamond'" in txt
+          assert "font-family:'Liberation Serif'" in txt
+          assert "path.indexOf('And Then There Were None')" not in txt
+          for rel, _ in files:
+              if rel.endswith('.docx'):
+                  with zipfile.ZipFile(rel) as z:
+                      assert 'Source Serif 4' not in z.read('word/document.xml').decode('utf-8', 'ignore'), 'old family name ' + rel
+          print('verified', len(files), 'files')
+          PYCODE
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Apply true italic fonts across DOCX and bundle WebFonts"
+          git push origin main
