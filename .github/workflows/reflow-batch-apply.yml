@@ -1,0 +1,32 @@
+name: reflow-batch-apply
+on:
+  push:
+    paths:
+      - .github/reflow-batch-trigger
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and commit reflowed DOCX
+        run: |
+          python3 - <<'PYAPPLY'
+          import urllib.request,os,json,subprocess
+          items=json.loads(r'''[{"url": "https://aka.doubaocdn.com/s/Tjb7wnH45U", "dst": "Fictions/A Space Odyssey.docx"}, {"url": "https://aka.doubaocdn.com/s/mOMNTX6HIF", "dst": "Fictions/Funny Story - Emily Henry.docx"}, {"url": "https://aka.doubaocdn.com/s/Zcmzec7jJ2", "dst": "Fictions/slaughterhouse-five.docx"}, {"url": "https://aka.doubaocdn.com/s/s2qX4abPOH", "dst": "Fictions/jack-kerouac-on-the-road.docx"}, {"url": "https://aka.doubaocdn.com/s/EUFU7BG2O9", "dst": "Fictions/Bambi A Life in the Woods (Felix Salten) (z-library.sk, 1lib.sk, z-lib.sk).docx"}, {"url": "https://aka.doubaocdn.com/s/IyG5Yqo40e", "dst": "Fictions/The sorrows of young Werther (Goethe, Johann Wolfgang von, 1749-1832) (z-library.sk, 1lib.sk, z-lib.sk).docx"}, {"url": "https://aka.doubaocdn.com/s/q09qfIqdd5", "dst": "Fictions/The Stranger.docx"}, {"url": "https://aka.doubaocdn.com/s/B6fzUu37Ix", "dst": "Fictions/The Grapes of Wrath (John Steinbeck) (z-library.sk, 1lib.sk, z-lib.sk).docx"}, {"url": "https://aka.doubaocdn.com/s/NQboqqh6Ep", "dst": "Fictions/Lady Chatterley's Lover - David Herbert Lawrence.docx"}, {"url": "https://aka.doubaocdn.com/s/jxYIvyLsHR", "dst": "Fictions/Jeannette_Walls_The_Glass_Castle.docx"}, {"url": "https://aka.doubaocdn.com/s/Q6gDBe5deS", "dst": "Fictions/sophies world full text.docx"}, {"url": "https://aka.doubaocdn.com/s/QcZZxW80fI", "dst": "Fictions/The Hitchhikers Guide to the Galaxy (Douglas Adams) (z-library.sk, 1lib.sk, z-lib.sk).docx"}, {"url": "https://aka.doubaocdn.com/s/pTtmM1D2Al", "dst": "Non-fictions/DESA-World-Social-Report_2024_FINAL_WEB.docx"}, {"url": "https://aka.doubaocdn.com/s/SpBDnpLS0Z", "dst": "Non-fictions/A Mathematicians Lament.docx"}, {"url": "https://aka.doubaocdn.com/s/e1a7FBGyqB", "dst": "Non-fictions/the-study-of-language-george-yule.docx"}, {"url": "https://aka.doubaocdn.com/s/cuLSVr4XVa", "dst": "Non-fictions/Poor Economics (Abhijit V. Banerjee  Esther Duflo) (z-library.sk, 1lib.sk, z-lib.sk).docx"}, {"url": "https://aka.doubaocdn.com/s/4d28rP8KCK", "dst": "Non-fictions/Philosophy/nigel-warburton-a-little-history-of-philosophy-yale-university-press-2011.docx"}, {"url": "https://aka.doubaocdn.com/s/h11eHpclU9", "dst": "Non-fictions/Philosophy/Philosophical Investigations (Wittgenstein, LudwigAnscombe etc.) (z-library.sk, 1lib.sk, z-lib.sk).docx"}, {"url": "https://aka.doubaocdn.com/s/6udS2HUfrb", "dst": "Non-fictions/Philosophy/Word and Object (Willard Van Orman Quine) (z-library.sk, 1lib.sk, z-lib.sk).docx"}, {"url": "https://aka.doubaocdn.com/s/HgmbhyIIX3", "dst": "Non-fictions/Philosophy/Tractatus Logico-Philosophicus.docx"}, {"url": "https://aka.doubaocdn.com/s/VeLCQ8iK7b", "dst": "Español/el_llano_en_llamas-juan_rulfo.docx"}, {"url": "https://aka.doubaocdn.com/s/KBc3HyEBTU", "dst": "Español/One Hundred Years of Solitude - Gabriel Garcia Marquez.docx"}, {"url": "https://aka.doubaocdn.com/s/zWrU2RFMTm", "dst": "Español/Cien anos de soledad(v.3) - Gabriel Garcia Marquez (1).docx"}, {"url": "https://aka.doubaocdn.com/s/LrX95RdYyl", "dst": "Español/Reina-Roja-Juan-GomezJurado.docx"}, {"url": "https://aka.doubaocdn.com/s/dp83UT1jem", "dst": "Español/La casa en Mango Street _ the H - Sandra Cisneros.docx"}, {"url": "https://aka.doubaocdn.com/s/gMkOiqNlOi", "dst": "Español/El Mundo de Sofía.docx"}, {"url": "https://aka.doubaocdn.com/s/PqJsbEzj6n", "dst": "Español/Las edades de Lulú.docx"}, {"url": "https://aka.doubaocdn.com/s/oIqBuJqxtX", "dst": "2022年广东省深圳市中考语文真题（空白卷）.docx"}, {"url": "https://aka.doubaocdn.com/s/3eGwecXemr", "dst": "sat-practice-test-1-answers-digital.docx"}, {"url": "https://aka.doubaocdn.com/s/xA3uLzFbUg", "dst": "sat-practice-test-1-digital.docx"}, {"url": "https://aka.doubaocdn.com/s/YuEZabBoGg", "dst": "catalog.json"}]''')
+          for it in items:
+              dst=it['dst']; d=os.path.dirname(dst)
+              if d: os.makedirs(d,exist_ok=True)
+              urllib.request.urlretrieve(it['url'],dst)
+              print('ok',dst,os.path.getsize(dst))
+          for f in ['.github/workflows/reflow-batch-apply.yml','.github/reflow-batch-trigger']:
+              subprocess.run(['git','rm','-f',f],check=False)
+          subprocess.run(['git','config','user.email','github-actions[bot]@users.noreply.github.com'])
+          subprocess.run(['git','config','user.name','github-actions[bot]'])
+          subprocess.run(['git','add','-A'])
+          subprocess.run(['git','commit','-m','Reflow remaining 30 DOCX to match Oblomov/And Then fidelity'])
+          subprocess.run(['git','push'])
+          PYAPPLY
