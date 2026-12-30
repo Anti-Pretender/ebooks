@@ -1,0 +1,42 @@
+--- a/index.html
++++ b/index.html
+@@ -21,6 +21,30 @@
+     src:url('assets/oblomov-serif-bold.woff2') format('woff2');
+     font-weight:700; font-style:normal; font-display:swap;
+   }
++  @font-face{font-family:'Times New Roman';src:url('assets/tinos-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
++  @font-face{font-family:'Times New Roman';src:url('assets/tinos-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
++  @font-face{font-family:'Times New Roman';src:url('assets/tinos-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
++  @font-face{font-family:'Times New Roman';src:url('assets/tinos-bolditalic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
++  @font-face{font-family:'Liberation Serif';src:url('assets/liberation-serif-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
++  @font-face{font-family:'Liberation Serif';src:url('assets/liberation-serif-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
++  @font-face{font-family:'Liberation Serif';src:url('assets/liberation-serif-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
++  @font-face{font-family:'Liberation Serif';src:url('assets/liberation-serif-bolditalic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
++  @font-face{font-family:'Source Serif';src:url('assets/sourceserif4-normal-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
++  @font-face{font-family:'Source Serif';src:url('assets/sourceserif4-normal-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
++  @font-face{font-family:'Source Serif';src:url('assets/sourceserif4-italic-400.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
++  @font-face{font-family:'Source Serif';src:url('assets/sourceserif4-italic-700.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
++  @font-face{font-family:'EB Garamond';src:url('assets/ebgaramond-normal-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
++  @font-face{font-family:'EB Garamond';src:url('assets/ebgaramond-normal-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
++  @font-face{font-family:'EB Garamond';src:url('assets/ebgaramond-italic-400.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
++  @font-face{font-family:'EB Garamond';src:url('assets/ebgaramond-italic-700.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
++  @font-face{font-family:'Liberation Sans';src:url('assets/liberation-sans-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
++  @font-face{font-family:'Liberation Sans';src:url('assets/liberation-sans-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
++  @font-face{font-family:'Liberation Sans';src:url('assets/liberation-sans-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
++  @font-face{font-family:'Liberation Sans';src:url('assets/liberation-sans-bolditalic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
++  @font-face{font-family:'Liberation Mono';src:url('assets/liberation-mono-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
++  @font-face{font-family:'Liberation Mono';src:url('assets/liberation-mono-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
++  @font-face{font-family:'Liberation Mono';src:url('assets/liberation-mono-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
++  @font-face{font-family:'Liberation Mono';src:url('assets/liberation-mono-bolditalic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
+   :root{
+     --bg:#faf7f1; --card:#ffffff; --ink:#1c1a17; --muted:#77706a; --line:#e7e0d6;
+     --accent:#9a3b2e; --accent-soft:#f6e7e3;
+@@ -1546,7 +1570,7 @@
+     rraw.href = fmt.url;
+     rpager.textContent = '– / –';
+     pagesEl.className = 'docx-mode';
+-    if(path.indexOf('Oblomov') !== -1 || path.indexOf('And Then There Were None') !== -1) pagesEl.classList.add('obolomov-serif');
++    if(path.indexOf('Oblomov') !== -1) pagesEl.classList.add('obolomov-serif');
+     pagesEl.innerHTML = '';
+     showStatus(t('loadingWord', { title: esc(docxTitle) }));
+     var token = ++rd.token;
