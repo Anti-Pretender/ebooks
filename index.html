@@ -1226,7 +1226,7 @@
     rraw.href = fmt.url;
     rpager.textContent = '– / –';
     pagesEl.className = 'docx-mode';
-    if(path.indexOf('Oblomov') !== -1) pagesEl.classList.add('obolomov-serif');
+    if(path.indexOf('Oblomov') !== -1 || path.indexOf('And Then There Were None') !== -1) pagesEl.classList.add('obolomov-serif');
     pagesEl.innerHTML = '';
     showStatus(t('loadingWord', { title: esc(docxTitle) }));
     var token = ++rd.token;
