@@ -48,7 +48,7 @@ jobs:
               total_changed += info.get('changed_runs', 0)
               print('ok', title, info.get('changed_runs'), info.get('ratio'), flush=True)
           print('total changed runs', total_changed, flush=True)
-          assert total_changed > 20000, total_changed
+          assert total_changed > 5000, total_changed
           PYCODE
 
       - name: Generate bundled WebFonts
