@@ -22,8 +22,6 @@ jobs:
               if d: os.makedirs(d,exist_ok=True)
               urllib.request.urlretrieve(it['url'],dst)
               print('ok',dst,os.path.getsize(dst))
-          for f in ['.github/workflows/reflow-batch-apply.yml','.github/reflow-batch-trigger']:
-              subprocess.run(['git','rm','-f',f],check=False)
           subprocess.run(['git','config','user.email','github-actions[bot]@users.noreply.github.com'])
           subprocess.run(['git','config','user.name','github-actions[bot]'])
           subprocess.run(['git','add','-A'])
