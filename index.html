@@ -903,35 +903,45 @@
     updateVisible();
   }
 
+  function renderDprFor(cssW, cssH){
+    var vv = window.visualViewport;
+    var pinch = vv && vv.scale ? vv.scale : 1;
+    var dpr = (window.devicePixelRatio || 1) * Math.min(pinch || 1, 2.5);
+    dpr = Math.max(1, Math.min(dpr, 4));
+    // 限制单页画布面积，避免手机/平板在极高倍率下耗尽内存
+    var maxPixels = 16000000;
+    var area = Math.max(1, cssW * cssH);
+    dpr = Math.min(dpr, Math.sqrt(maxPixels / area));
+    return Math.max(1, dpr);
+  }
+
   function renderPageEl(el, idx, token){
-    if(el.dataset.rendered === String(token)) return;
-    el.dataset.rendered = String(token);
+    var cssW = el.clientWidth || rd.baseW * rd.zoom;
+    var cssH = el.clientHeight || cssW * 1.4;
+    var dpr = renderDprFor(cssW, cssH);
+    var key = String(token) + '|' + dpr.toFixed(2);
+    if(el.dataset.rendered === key) return;
+    el.dataset.rendered = key;
+    if(el._renderTask){ try{ el._renderTask.cancel(); }catch(err){} el._renderTask = null; }
     rd.doc.getPage(idx + 1).then(function(page){
-      if(rd.token !== token) return;
+      if(rd.token !== token || el.dataset.rendered !== key) return;
       var vp1 = page.getViewport({ scale: 1 });
-      var cssW = el.clientWidth || rd.baseW * rd.zoom;
       var cssScale = cssW / vp1.width;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
       var vp = page.getViewport({ scale: cssScale * dpr });
       var canvas = document.createElement('canvas');
       canvas.width = Math.max(1, Math.floor(vp.width));
       canvas.height = Math.max(1, Math.floor(vp.height));
-      el.innerHTML = '';
-      el.style.setProperty('--scale-factor', cssScale);
-      el.appendChild(canvas);
       var tint = document.createElement('div');
       tint.className = 'tint';
-      el.appendChild(tint);
       var tl = document.createElement('div');
       tl.className = 'textLayer';
-      el.appendChild(tl);
-      var renderTask = page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
-      // 文字层：等画布渲染完（此时页面字体已注册进 document.fonts）再铺文字层，选区和字形对得更准
-      var textTask = renderTask.then(function(){
-        if(rd.token !== token) return null;
+      var renderTask = page.render({ canvasContext: canvas.getContext('2d'), viewport: vp });
+      el._renderTask = renderTask;
+      var textTask = renderTask.promise.then(function(){
+        if(rd.token !== token || el.dataset.rendered !== key) return null;
         return page.getTextContent();
       }).then(function(tc){
-        if(rd.token !== token || !tc || !tc.items || !tc.items.length) return;
+        if(rd.token !== token || el.dataset.rendered !== key || !tc || !tc.items || !tc.items.length) return;
         return pdfjsLib.renderTextLayer({
           textContentSource: tc,
           container: tl,
@@ -939,7 +949,15 @@
           textDivs: []
         }).promise;
       }).catch(function(){ /* 无文字层则忽略 */ });
-      return Promise.all([renderTask, textTask]);
+      return Promise.all([renderTask.promise, textTask]).then(function(){
+        if(rd.token !== token || el.dataset.rendered !== key) return;
+        el.innerHTML = '';
+        el.style.setProperty('--scale-factor', cssScale);
+        el.appendChild(canvas);
+        el.appendChild(tint);
+        el.appendChild(tl);
+        if(el._renderTask === renderTask) el._renderTask = null;
+      });
     }).catch(function(){ /* 单页失败忽略 */ });
   }
 
@@ -1508,6 +1526,16 @@
   document.getElementById('zout').onclick = function(){ if(!rd.kind) return; setZoom(rd.zoom / 1.25, 'custom'); };
   rbody.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('hashchange', syncFromHash);
+  var viewportRerenderTimer = 0;
+  function scheduleViewportRerender(){
+    if(!rd.kind || rd.kind !== 'pdf') return;
+    clearTimeout(viewportRerenderTimer);
+    viewportRerenderTimer = setTimeout(function(){
+      if(rd.kind === 'pdf') updateVisible();
+    }, 160);
+  }
+  if(window.visualViewport) window.visualViewport.addEventListener('resize', scheduleViewportRerender);
+  window.addEventListener('orientationchange', scheduleViewportRerender);
   window.addEventListener('resize', function(){
     if(!rd.kind) return;
     if(rbody.clientWidth === lastRW) return; // 仅高度变化（移动端地址栏收放）不重排
