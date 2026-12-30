@@ -40,7 +40,9 @@
     "pages": 110,
     "words": 63019,
     "word_unit": "words",
-    "cover": "covers/2001-a-space-odyssey.jpg"
+    "cover": "covers/2001-a-space-odyssey.jpg",
+    "rating": 4.18,
+    "ratings_count": 346680
   },
   {
     "title": "Funny Story",
@@ -83,7 +85,9 @@
     "pages": 290,
     "words": 105599,
     "word_unit": "words",
-    "cover": "covers/funny-story-emily-henry-fb2a94b5.jpg"
+    "cover": "covers/funny-story-emily-henry-fb2a94b5.jpg",
+    "rating": 4.17,
+    "ratings_count": 1484909
   },
   {
     "title": "五号屠场",
@@ -126,7 +130,9 @@
     "pages": 97,
     "words": 49782,
     "word_unit": "words",
-    "cover": "covers/slaughterhouse-five.jpg"
+    "cover": "covers/slaughterhouse-five.jpg",
+    "rating": 4.1,
+    "ratings_count": 1544617
   },
   {
     "title": "在路上",
@@ -169,7 +175,9 @@
     "pages": 178,
     "words": 115435,
     "word_unit": "words",
-    "cover": "covers/jack-kerouac-on-the-road-04db905b.jpg"
+    "cover": "covers/jack-kerouac-on-the-road-04db905b.jpg",
+    "rating": 3.61,
+    "ratings_count": 464591
   },
   {
     "title": "奥勃洛莫夫",
@@ -212,7 +220,9 @@
     "pages": 112,
     "words": 60837,
     "word_unit": "words",
-    "cover": "covers/oblomov-ivan-goncharov-z-library-sk-1lib-sk-z-li-9689177a.jpg"
+    "cover": "covers/oblomov-ivan-goncharov-z-library-sk-1lib-sk-z-li-9689177a.jpg",
+    "rating": 4.15,
+    "ratings_count": 45303
   },
   {
     "title": "小鹿斑比",
@@ -255,7 +265,9 @@
     "pages": 125,
     "words": 41441,
     "word_unit": "words",
-    "cover": "covers/bambi-a-life-in-the-woods-felix-salten-z-library-55f112ba.jpg"
+    "cover": "covers/bambi-a-life-in-the-woods-felix-salten-z-library-55f112ba.jpg",
+    "rating": 4.12,
+    "ratings_count": 38879
   },
   {
     "title": "少年维特的烦恼",
@@ -298,7 +310,9 @@
     "pages": 148,
     "words": 53045,
     "word_unit": "words",
-    "cover": "covers/the-sorrows-of-young-werther-goethe-johann-wolfg-c29b885f.jpg"
+    "cover": "covers/the-sorrows-of-young-werther-goethe-johann-wolfg-c29b885f.jpg",
+    "rating": 3.7,
+    "ratings_count": 167271
   },
   {
     "title": "局外人",
@@ -341,7 +355,9 @@
     "pages": 48,
     "words": 33693,
     "word_unit": "words",
-    "cover": "covers/the-stranger.jpg"
+    "cover": "covers/the-stranger.jpg",
+    "rating": 4.03,
+    "ratings_count": 1576749
   },
   {
     "title": "愤怒的葡萄",
@@ -384,7 +400,9 @@
     "pages": 528,
     "words": 207008,
     "word_unit": "words",
-    "cover": "covers/the-grapes-of-wrath.jpg"
+    "cover": "covers/the-grapes-of-wrath.jpg",
+    "rating": 4.04,
+    "ratings_count": 1042040
   },
   {
     "title": "无人生还",
@@ -427,7 +445,9 @@
     "pages": 169,
     "words": 54822,
     "word_unit": "words",
-    "cover": "covers/and-then-there-were-none-agatha-christie-ba95cdfa.jpg"
+    "cover": "covers/and-then-there-were-none-agatha-christie-ba95cdfa.jpg",
+    "rating": 4.26,
+    "ratings_count": 1752128
   },
   {
     "title": "查泰莱夫人的情人",
@@ -470,7 +490,9 @@
     "pages": 308,
     "words": 117471,
     "word_unit": "words",
-    "cover": "covers/lady-chatterleys-lover.jpg"
+    "cover": "covers/lady-chatterleys-lover.jpg",
+    "rating": 3.5,
+    "ratings_count": 144181
   },
   {
     "title": "玻璃城堡",
@@ -513,7 +535,9 @@
     "pages": 181,
     "words": 99653,
     "word_unit": "words",
-    "cover": "covers/jeannette-walls-the-glass-castle-5c099044.jpg"
+    "cover": "covers/jeannette-walls-the-glass-castle-5c099044.jpg",
+    "rating": 4.33,
+    "ratings_count": 1427192
   },
   {
     "title": "苏菲的世界（英文版）",
@@ -556,7 +580,9 @@
     "pages": 304,
     "words": 164779,
     "word_unit": "words",
-    "cover": "covers/sophies-world.jpg"
+    "cover": "covers/sophies-world.jpg",
+    "rating": 3.97,
+    "ratings_count": 295639
   },
   {
     "title": "银河系漫游指南",
@@ -599,50 +625,9 @@
     "pages": 261,
     "words": 46795,
     "word_unit": "words",
-    "cover": "covers/the-hitchhikers-guide-to-the-galaxy-douglas-adam-a736301e.jpg"
-  },
-  {
-    "title": "World Social Report 2024",
-    "title_en": "World Social Report 2024",
-    "author": "United Nations DESA",
-    "nationality": "国际组织",
-    "nationality_en": "International organization",
-    "published": "2024",
-    "published_en": "2024",
-    "category": "非虚构 Non-fiction",
-    "lang": "英文",
-    "format": "pdf",
-    "size_mb": 4.36,
-    "path": "Non-fictions/DESA-World-Social-Report_2024_FINAL_WEB.pdf",
-    "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/DESA-World-Social-Report_2024_FINAL_WEB.pdf",
-    "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/DESA-World-Social-Report_2024_FINAL_WEB.pdf",
-    "formats": [
-      {
-        "format": "pdf",
-        "path": "Non-fictions/DESA-World-Social-Report_2024_FINAL_WEB.pdf",
-        "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/DESA-World-Social-Report_2024_FINAL_WEB.pdf",
-        "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/DESA-World-Social-Report_2024_FINAL_WEB.pdf",
-        "size_mb": 4.22,
-        "title": "World Social Report 2024",
-        "pages": 102,
-        "words": 46339,
-        "word_unit": "words"
-      },
-      {
-        "format": "docx",
-        "path": "Non-fictions/DESA-World-Social-Report_2024_FINAL_WEB.docx",
-        "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/DESA-World-Social-Report_2024_FINAL_WEB.docx",
-        "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/DESA-World-Social-Report_2024_FINAL_WEB.docx",
-        "size_mb": 0.14,
-        "title": "World Social Report 2024（Word 可编辑版）",
-        "words": 44862,
-        "word_unit": "words"
-      }
-    ],
-    "pages": 102,
-    "words": 46339,
-    "word_unit": "words",
-    "cover": "covers/world-social-report-2024.jpg"
+    "cover": "covers/the-hitchhikers-guide-to-the-galaxy-douglas-adam-a736301e.jpg",
+    "rating": 4.22,
+    "ratings_count": 2098305
   },
   {
     "title": "一个数学家的叹息",
@@ -685,7 +670,9 @@
     "pages": 83,
     "words": 22629,
     "word_unit": "words",
-    "cover": "covers/a-mathematicians-lament-c9c60a75.jpg"
+    "cover": "covers/a-mathematicians-lament-c9c60a75.jpg",
+    "rating": 4.21,
+    "ratings_count": 3652
   },
   {
     "title": "企鹅世界史（第6版）",
@@ -726,38 +713,9 @@
     ],
     "words": 516049,
     "word_unit": "words",
-    "cover": "covers/penguin-history-of-the-world.jpg"
-  },
-  {
-    "title": "文言虚词综合讲义（第四节）",
-    "title_en": "Classical Chinese Function Words: Lecture 4",
-    "author": "—",
-    "nationality": "—",
-    "nationality_en": "—",
-    "published": "—",
-    "published_en": "—",
-    "category": "非虚构 Non-fiction",
-    "lang": "中文",
-    "format": "docx",
-    "size_mb": 0.07,
-    "path": "Non-fictions/第四节虚词综合_讲义.docx",
-    "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/%E7%AC%AC%E5%9B%9B%E8%8A%82%E8%99%9A%E8%AF%8D%E7%BB%BC%E5%90%88_%E8%AE%B2%E4%B9%89.docx",
-    "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/%E7%AC%AC%E5%9B%9B%E8%8A%82%E8%99%9A%E8%AF%8D%E7%BB%BC%E5%90%88_%E8%AE%B2%E4%B9%89.docx",
-    "formats": [
-      {
-        "format": "docx",
-        "path": "Non-fictions/第四节虚词综合_讲义.docx",
-        "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Non-fictions/%E7%AC%AC%E5%9B%9B%E8%8A%82%E8%99%9A%E8%AF%8D%E7%BB%BC%E5%90%88_%E8%AE%B2%E4%B9%89.docx",
-        "read_url": "https://anti-pretender.github.io/ebooks/#Non-fictions/%E7%AC%AC%E5%9B%9B%E8%8A%82%E8%99%9A%E8%AF%8D%E7%BB%BC%E5%90%88_%E8%AE%B2%E4%B9%89.docx",
-        "size_mb": 0.07,
-        "title": "文言虚词综合讲义（第四节）",
-        "words": 5439,
-        "word_unit": "chars"
-      }
-    ],
-    "words": 5439,
-    "word_unit": "chars",
-    "cover": "covers/chinese-function-words-handout.jpg"
+    "cover": "covers/penguin-history-of-the-world.jpg",
+    "rating": 4.08,
+    "ratings_count": 2621
   },
   {
     "title": "语言研究（The Study of Language）",
@@ -800,7 +758,9 @@
     "pages": 340,
     "words": 110239,
     "word_unit": "words",
-    "cover": "covers/the-study-of-language-george-yule-e5e56b71.jpg"
+    "cover": "covers/the-study-of-language-george-yule-e5e56b71.jpg",
+    "rating": 4.01,
+    "ratings_count": 2372
   },
   {
     "title": "贫穷的本质",
@@ -843,7 +803,9 @@
     "pages": 394,
     "words": 141244,
     "word_unit": "words",
-    "cover": "covers/poor-economics-abhijit-v-banerjee-esther-duflo-z-598b9663.jpg"
+    "cover": "covers/poor-economics-abhijit-v-banerjee-esther-duflo-z-598b9663.jpg",
+    "rating": 4.27,
+    "ratings_count": 25433
   },
   {
     "title": "哲学小史",
@@ -886,7 +848,9 @@
     "pages": 261,
     "words": 71768,
     "word_unit": "words",
-    "cover": "covers/nigel-warburton-a-little-history-of-philosophy-y-b63fc7c5.jpg"
+    "cover": "covers/nigel-warburton-a-little-history-of-philosophy-y-b63fc7c5.jpg",
+    "rating": 4.12,
+    "ratings_count": 17154
   },
   {
     "title": "哲学研究",
@@ -929,7 +893,9 @@
     "pages": 589,
     "words": 212185,
     "word_unit": "words",
-    "cover": "covers/philosophical-investigations.jpg"
+    "cover": "covers/philosophical-investigations.jpg",
+    "rating": 4.26,
+    "ratings_count": 16361
   },
   {
     "title": "语词和对象",
@@ -972,7 +938,9 @@
     "pages": 309,
     "words": 124021,
     "word_unit": "words",
-    "cover": "covers/word-and-object-willard-van-orman-quine-z-librar-2892c164.jpg"
+    "cover": "covers/word-and-object-willard-van-orman-quine-z-librar-2892c164.jpg",
+    "rating": 4.0,
+    "ratings_count": 1766
   },
   {
     "title": "逻辑哲学论",
@@ -1015,7 +983,9 @@
     "pages": 173,
     "words": 49678,
     "word_unit": "words",
-    "cover": "covers/tractatus-logico-philosophicus.jpg"
+    "cover": "covers/tractatus-logico-philosophicus.jpg",
+    "rating": 4.1,
+    "ratings_count": 23512
   },
   {
     "title": "燃烧的原野",
@@ -1058,7 +1028,9 @@
     "pages": 90,
     "words": 34782,
     "word_unit": "words",
-    "cover": "covers/el-llano-en-llamas.jpg"
+    "cover": "covers/el-llano-en-llamas.jpg",
+    "rating": 4.2,
+    "ratings_count": 28757
   },
   {
     "title": "百年孤独（英文版）",
@@ -1101,7 +1073,9 @@
     "pages": 265,
     "words": 144703,
     "word_unit": "words",
-    "cover": "covers/one-hundred-years-of-solitude-gabriel-garcia-mar-dd075ef2.jpg"
+    "cover": "covers/one-hundred-years-of-solitude-gabriel-garcia-mar-dd075ef2.jpg",
+    "rating": 4.12,
+    "ratings_count": 1170046
   },
   {
     "title": "百年孤独（西语原版）",
@@ -1144,7 +1118,9 @@
     "pages": 404,
     "words": 140863,
     "word_unit": "words",
-    "cover": "covers/cien-anos-de-soledad-v-3-gabriel-garcia-marquez--feef3f72.jpg"
+    "cover": "covers/cien-anos-de-soledad-v-3-gabriel-garcia-marquez--feef3f72.jpg",
+    "rating": 4.12,
+    "ratings_count": 1170046
   },
   {
     "title": "红皇后",
@@ -1187,7 +1163,9 @@
     "pages": 395,
     "words": 109974,
     "word_unit": "words",
-    "cover": "covers/reina-roja-juan-gomezjurado-e0a06789.jpg"
+    "cover": "covers/reina-roja-juan-gomezjurado-e0a06789.jpg",
+    "rating": 4.08,
+    "ratings_count": 81507
   },
   {
     "title": "芒果街上的小屋（西语版）",
@@ -1230,7 +1208,9 @@
     "pages": 131,
     "words": 25381,
     "word_unit": "words",
-    "cover": "covers/la-casa-en-mango-street-the-h-sandra-cisneros-b87a2fd3.jpg"
+    "cover": "covers/la-casa-en-mango-street-the-h-sandra-cisneros-b87a2fd3.jpg",
+    "rating": 3.67,
+    "ratings_count": 257974
   },
   {
     "title": "苏菲的世界（西语版）",
@@ -1273,7 +1253,9 @@
     "pages": 526,
     "words": 169984,
     "word_unit": "words",
-    "cover": "covers/el-mundo-de-sofia.jpg"
+    "cover": "covers/el-mundo-de-sofia.jpg",
+    "rating": 3.97,
+    "ratings_count": 295639
   },
   {
     "title": "露露的年龄",
@@ -1316,135 +1298,8 @@
     "pages": 88,
     "words": 68946,
     "word_unit": "words",
-    "cover": "covers/las-edades-de-lul-1fde09e5.jpg"
-  },
-  {
-    "title": "2022年深圳市中考语文真题（空白卷）",
-    "title_en": "2022 Shenzhen Zhongkao Chinese Exam (Blank)",
-    "author": "—",
-    "nationality": "中国",
-    "nationality_en": "Chinese",
-    "published": "2022",
-    "published_en": "2022",
-    "category": "考试资料",
-    "lang": "中文",
-    "format": "pdf",
-    "size_mb": 0.33,
-    "path": "2022年广东省深圳市中考语文真题（空白卷）.pdf",
-    "url": "https://github.com/Anti-Pretender/ebooks/blob/main/2022%E5%B9%B4%E5%B9%BF%E4%B8%9C%E7%9C%81%E6%B7%B1%E5%9C%B3%E5%B8%82%E4%B8%AD%E8%80%83%E8%AF%AD%E6%96%87%E7%9C%9F%E9%A2%98%EF%BC%88%E7%A9%BA%E7%99%BD%E5%8D%B7%EF%BC%89.pdf",
-    "read_url": "https://anti-pretender.github.io/ebooks/#2022%E5%B9%B4%E5%B9%BF%E4%B8%9C%E7%9C%81%E6%B7%B1%E5%9C%B3%E5%B8%82%E4%B8%AD%E8%80%83%E8%AF%AD%E6%96%87%E7%9C%9F%E9%A2%98%EF%BC%88%E7%A9%BA%E7%99%BD%E5%8D%B7%EF%BC%89.pdf",
-    "formats": [
-      {
-        "format": "pdf",
-        "path": "2022年广东省深圳市中考语文真题（空白卷）.pdf",
-        "url": "https://github.com/Anti-Pretender/ebooks/blob/main/2022%E5%B9%B4%E5%B9%BF%E4%B8%9C%E7%9C%81%E6%B7%B1%E5%9C%B3%E5%B8%82%E4%B8%AD%E8%80%83%E8%AF%AD%E6%96%87%E7%9C%9F%E9%A2%98%EF%BC%88%E7%A9%BA%E7%99%BD%E5%8D%B7%EF%BC%89.pdf",
-        "read_url": "https://anti-pretender.github.io/ebooks/#2022%E5%B9%B4%E5%B9%BF%E4%B8%9C%E7%9C%81%E6%B7%B1%E5%9C%B3%E5%B8%82%E4%B8%AD%E8%80%83%E8%AF%AD%E6%96%87%E7%9C%9F%E9%A2%98%EF%BC%88%E7%A9%BA%E7%99%BD%E5%8D%B7%EF%BC%89.pdf",
-        "size_mb": 0.29,
-        "title": "2022年深圳市中考语文真题（空白卷）",
-        "pages": 8,
-        "words": 4113,
-        "word_unit": "chars"
-      },
-      {
-        "format": "docx",
-        "path": "2022年广东省深圳市中考语文真题（空白卷）.docx",
-        "url": "https://github.com/Anti-Pretender/ebooks/blob/main/2022%E5%B9%B4%E5%B9%BF%E4%B8%9C%E7%9C%81%E6%B7%B1%E5%9C%B3%E5%B8%82%E4%B8%AD%E8%80%83%E8%AF%AD%E6%96%87%E7%9C%9F%E9%A2%98%EF%BC%88%E7%A9%BA%E7%99%BD%E5%8D%B7%EF%BC%89.docx",
-        "read_url": "https://anti-pretender.github.io/ebooks/#2022%E5%B9%B4%E5%B9%BF%E4%B8%9C%E7%9C%81%E6%B7%B1%E5%9C%B3%E5%B8%82%E4%B8%AD%E8%80%83%E8%AF%AD%E6%96%87%E7%9C%9F%E9%A2%98%EF%BC%88%E7%A9%BA%E7%99%BD%E5%8D%B7%EF%BC%89.docx",
-        "size_mb": 0.04,
-        "title": "2022年深圳市中考语文真题（空白卷）（Word 可编辑版）",
-        "words": 4118,
-        "word_unit": "chars"
-      }
-    ],
-    "pages": 8,
-    "words": 4113,
-    "word_unit": "chars",
-    "cover": "covers/shenzhen-zhongkao-chinese-2022.jpg"
-  },
-  {
-    "title": "SAT Practice Test 1 答案与解析（Digital）",
-    "title_en": "SAT Practice Test 1 Answer Explanations (Digital)",
-    "author": "College Board",
-    "nationality": "美国",
-    "nationality_en": "American",
-    "published": "2022",
-    "published_en": "2022",
-    "category": "考试资料",
-    "lang": "英文",
-    "format": "pdf",
-    "size_mb": 0.71,
-    "path": "sat-practice-test-1-answers-digital.pdf",
-    "url": "https://github.com/Anti-Pretender/ebooks/blob/main/sat-practice-test-1-answers-digital.pdf",
-    "read_url": "https://anti-pretender.github.io/ebooks/#sat-practice-test-1-answers-digital.pdf",
-    "formats": [
-      {
-        "format": "pdf",
-        "path": "sat-practice-test-1-answers-digital.pdf",
-        "url": "https://github.com/Anti-Pretender/ebooks/blob/main/sat-practice-test-1-answers-digital.pdf",
-        "read_url": "https://anti-pretender.github.io/ebooks/#sat-practice-test-1-answers-digital.pdf",
-        "size_mb": 0.64,
-        "title": "SAT Practice Test 1 答案与解析（Digital）",
-        "pages": 48,
-        "words": 21332,
-        "word_unit": "words"
-      },
-      {
-        "format": "docx",
-        "path": "sat-practice-test-1-answers-digital.docx",
-        "url": "https://github.com/Anti-Pretender/ebooks/blob/main/sat-practice-test-1-answers-digital.docx",
-        "read_url": "https://anti-pretender.github.io/ebooks/#sat-practice-test-1-answers-digital.docx",
-        "size_mb": 0.07,
-        "title": "SAT Practice Test 1 答案与解析（Digital）（Word 可编辑版）",
-        "words": 21339,
-        "word_unit": "words"
-      }
-    ],
-    "pages": 48,
-    "words": 21332,
-    "word_unit": "words",
-    "cover": "covers/sat-practice-test-1-answers.jpg"
-  },
-  {
-    "title": "SAT Practice Test 1（Digital）",
-    "title_en": "SAT Practice Test 1 (Digital)",
-    "author": "College Board",
-    "nationality": "美国",
-    "nationality_en": "American",
-    "published": "2022",
-    "published_en": "2022",
-    "category": "考试资料",
-    "lang": "英文",
-    "format": "pdf",
-    "size_mb": 4.35,
-    "path": "sat-practice-test-1-digital.pdf",
-    "url": "https://github.com/Anti-Pretender/ebooks/blob/main/sat-practice-test-1-digital.pdf",
-    "read_url": "https://anti-pretender.github.io/ebooks/#sat-practice-test-1-digital.pdf",
-    "formats": [
-      {
-        "format": "pdf",
-        "path": "sat-practice-test-1-digital.pdf",
-        "url": "https://github.com/Anti-Pretender/ebooks/blob/main/sat-practice-test-1-digital.pdf",
-        "read_url": "https://anti-pretender.github.io/ebooks/#sat-practice-test-1-digital.pdf",
-        "size_mb": 4.29,
-        "title": "SAT Practice Test 1（Digital）",
-        "pages": 56,
-        "words": 11681,
-        "word_unit": "words"
-      },
-      {
-        "format": "docx",
-        "path": "sat-practice-test-1-digital.docx",
-        "url": "https://github.com/Anti-Pretender/ebooks/blob/main/sat-practice-test-1-digital.docx",
-        "read_url": "https://anti-pretender.github.io/ebooks/#sat-practice-test-1-digital.docx",
-        "size_mb": 0.06,
-        "title": "SAT Practice Test 1（Digital）（Word 可编辑版）",
-        "words": 11112,
-        "word_unit": "words"
-      }
-    ],
-    "pages": 56,
-    "words": 11681,
-    "word_unit": "words",
-    "cover": "covers/sat-practice-test-1.jpg"
+    "cover": "covers/las-edades-de-lul-1fde09e5.jpg",
+    "rating": 3.17,
+    "ratings_count": 9779
   }
 ]

@@ -1,19 +1,20 @@
 {
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-26T22:11:50+08:00",
+  "updated_at": "2026-12-28T12:37:35+08:00",
   "daily_goal_pages": 10,
   "books": [
     {
       "id": "oblomov",
       "title": "奥勃洛莫夫",
       "author": "Ivan Goncharov",
-      "path": "Fictions/Oblomov (Ivan Goncharov) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-      "total_pages": 112,
+      "path": "Fictions/Oblomov (Ivan Goncharov) (z-library.sk, 1lib.sk, z-lib.sk).docx",
+      "total_pages": 105,
       "current_page": 9,
       "status": "reading",
       "started": "2026-12-26",
       "finished": null,
-      "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Oblomov%20%28Ivan%20Goncharov%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf"
+      "read_url": "https://anti-pretender.github.io/ebooks/?printed=9#Fictions/Oblomov%20%28Ivan%20Goncharov%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.docx",
+      "page_offset": 2
     }
   ],
   "logs": [

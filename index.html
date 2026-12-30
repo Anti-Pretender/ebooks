@@ -56,11 +56,18 @@
     background:var(--card); font-size:16px; color:var(--ink); outline:none; appearance:none}
   #search:focus{border-color:#c9b8a8; box-shadow:0 0 0 3px rgba(154,59,46,.08)}
   .search-wrap svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); width:17px; height:17px; color:var(--muted)}
-  .chips{display:flex; gap:8px; overflow-x:auto; padding:10px 0 2px; scrollbar-width:none}
+  .chips-row{display:flex; align-items:center; gap:10px; padding:10px 0 2px}
+  .chips{display:flex; gap:8px; overflow-x:auto; padding:0; scrollbar-width:none; flex:1; min-width:0}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px;
     padding:6px 13px; font-size:13.5px; cursor:pointer; white-space:nowrap}
   .chip.on{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+  .sort-wrap{display:flex; align-items:center; gap:6px; flex:0 0 auto; color:var(--muted); font-size:12px}
+  #sortSel{appearance:none; -webkit-appearance:none; border:1px solid var(--line); background:var(--card); color:var(--ink);
+    border-radius:999px; padding:6px 25px 6px 11px; font-family:inherit; font-size:12.5px; cursor:pointer; max-width:205px;
+    background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 13px) 52%,calc(100% - 9px) 52%; background-size:4px 4px,4px 4px; background-repeat:no-repeat}
+  #sortSel:focus{outline:none; border-color:var(--muted)}
   main{max-width:1080px; margin:0 auto; padding:14px 18px calc(30px + env(safe-area-inset-bottom))}
   #meta{color:var(--muted); font-size:13px; margin:2px 0 12px}
   .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:30px 20px; align-items:start}
@@ -133,6 +140,8 @@
     .head-actions{gap:5px; margin-top:2px}
     .head-actions .site-theme{padding:6px 9px; font-size:12px}
     .sub{font-size:12px}
+    .sort-lab{display:none}
+    #sortSel{max-width:172px; font-size:11.5px; padding-left:9px; padding-right:22px}
   }
 
   /* ---------- 正在读进度卡片 ---------- */
@@ -300,7 +309,23 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
       <input id="search" type="search" data-i18n-placeholder="searchPh" placeholder="搜书名、作者、关键词…" autocomplete="off">
     </div>
-    <div class="chips" id="chips"></div>
+    <div class="chips-row">
+      <div class="chips" id="chips"></div>
+      <label class="sort-wrap" for="sortSel">
+        <span class="sort-lab" data-i18n="sortLabel">排序</span>
+        <select id="sortSel" data-i18n-aria="sortAria" aria-label="排序方式">
+          <option value="default" data-i18n="sortDefault">默认排序</option>
+          <option value="words_desc" data-i18n="sortWordsDesc">字数：多 → 少</option>
+          <option value="words_asc" data-i18n="sortWordsAsc">字数：少 → 多</option>
+          <option value="year_asc" data-i18n="sortYearAsc">出版年份：早 → 晚</option>
+          <option value="year_desc" data-i18n="sortYearDesc">出版年份：晚 → 早</option>
+          <option value="title_asc" data-i18n="sortTitleAsc">书名：A → Z</option>
+          <option value="title_desc" data-i18n="sortTitleDesc">书名：Z → A</option>
+          <option value="rating_desc" data-i18n="sortRatingDesc">Goodreads：高 → 低</option>
+          <option value="rating_asc" data-i18n="sortRatingAsc">Goodreads：低 → 高</option>
+        </select>
+      </label>
+    </div>
   </div>
 </div>
 
@@ -389,6 +414,12 @@
       themeBtnNight: '🌙 夜间', themeBtnDay: '☀️ 日间',
       themeToNightAria: '切换到夜间模式', themeToDayAria: '切换到日间模式',
       searchPh: '搜书名、作者、关键词…', loading: '加载中…',
+      sortLabel: '排序', sortAria: '排序方式', sortDefault: '默认排序',
+      sortWordsDesc: '字数：多 → 少', sortWordsAsc: '字数：少 → 多',
+      sortYearAsc: '出版年份：早 → 晚', sortYearDesc: '出版年份：晚 → 早',
+      sortTitleAsc: '书名：A → Z', sortTitleDesc: '书名：Z → A',
+      sortRatingDesc: 'Goodreads：高 → 低', sortRatingAsc: 'Goodreads：低 → 高',
+      ratingsTitle: 'Goodreads · {n} 人评分',
       booksTotal: '共 {n} 本', booksShown: '共 {total} 本，当前显示 {shown} 本',
       catAll: '全部',
       langEn: '英文', langZh: '中文', langEs: '西语',
@@ -424,6 +455,12 @@
       themeBtnNight: '🌙 Night', themeBtnDay: '☀️ Day',
       themeToNightAria: 'Switch to night mode', themeToDayAria: 'Switch to day mode',
       searchPh: 'Search title, author, keyword…', loading: 'Loading…',
+      sortLabel: 'Sort', sortAria: 'Sort books by', sortDefault: 'Default order',
+      sortWordsDesc: 'Length: long → short', sortWordsAsc: 'Length: short → long',
+      sortYearAsc: 'Published: old → new', sortYearDesc: 'Published: new → old',
+      sortTitleAsc: 'Title: A → Z', sortTitleDesc: 'Title: Z → A',
+      sortRatingDesc: 'Goodreads: high → low', sortRatingAsc: 'Goodreads: low → high',
+      ratingsTitle: 'Goodreads · {n} ratings',
       booksTotal: '{n} books', booksShown: '{total} books · showing {shown}',
       catAll: 'All',
       langEn: 'English', langZh: 'Chinese', langEs: 'Spanish',
@@ -487,10 +524,17 @@
   function catLabel(c){ return L(catInfo(c)); }
   var catalog = [];
   var journeyData = null;
-  var state = { cat: 'all', query: '' };
+  var SORT_KEY = 'ebooks_sort_v1';
+  function savedSort(){
+    try{
+      var v = localStorage.getItem(SORT_KEY) || 'default';
+      return /^(default|words_(desc|asc)|year_(asc|desc)|title_(asc|desc)|rating_(desc|asc))$/.test(v) ? v : 'default';
+    }catch(err){ return 'default'; }
+  }
+  var state = { cat: 'all', query: '', sort: savedSort() };
   var els = { grid: document.getElementById('grid'), chips: document.getElementById('chips'),
               meta: document.getElementById('meta'), empty: document.getElementById('empty'),
-              search: document.getElementById('search') };
+              search: document.getElementById('search'), sort: document.getElementById('sortSel') };
   var reader = document.getElementById('reader'), rbody = document.getElementById('rbody'),
       pagesEl = document.getElementById('pages'), rstatus = document.getElementById('rstatus'),
       rtitle = document.getElementById('rtitle'), rpager = document.getElementById('rpager'),
@@ -551,9 +595,52 @@
     });
   }
 
+  function pubYear(e){
+    var m = String((e && (e.published_en || e.published)) || '').match(/\d{4}/);
+    return m ? parseInt(m[0], 10) : null;
+  }
+  function sortTitle(e){ return String((e && (e.title_en || e.title)) || ''); }
+  function cmpTitle(a, b){ return sortTitle(a).localeCompare(sortTitle(b), 'en', { sensitivity: 'base' }); }
+  function sortBooks(list){
+    var mode = state.sort || 'default';
+    if(mode === 'default') return list;
+    return list.slice().sort(function(a, b){
+      var av, bv, c;
+      if(mode === 'words_desc' || mode === 'words_asc'){
+        av = (typeof a.words === 'number' && a.words > 0) ? a.words : null;
+        bv = (typeof b.words === 'number' && b.words > 0) ? b.words : null;
+        if(av == null && bv == null) return cmpTitle(a, b);
+        if(av == null) return 1;
+        if(bv == null) return -1;
+        c = (mode === 'words_desc') ? (bv - av) : (av - bv);
+        return c || cmpTitle(a, b);
+      }
+      if(mode === 'year_asc' || mode === 'year_desc'){
+        av = pubYear(a); bv = pubYear(b);
+        if(av == null && bv == null) return cmpTitle(a, b);
+        if(av == null) return 1;
+        if(bv == null) return -1;
+        c = (mode === 'year_asc') ? (av - bv) : (bv - av);
+        return c || cmpTitle(a, b);
+      }
+      if(mode === 'rating_desc' || mode === 'rating_asc'){
+        av = (typeof a.rating === 'number') ? a.rating : null;
+        bv = (typeof b.rating === 'number') ? b.rating : null;
+        if(av == null && bv == null) return cmpTitle(a, b);
+        if(av == null) return 1;
+        if(bv == null) return -1;
+        c = (mode === 'rating_desc') ? (bv - av) : (av - bv);
+        return c || ((b.ratings_count || 0) - (a.ratings_count || 0)) || cmpTitle(a, b);
+      }
+      if(mode === 'title_asc') return cmpTitle(a, b);
+      if(mode === 'title_desc') return cmpTitle(b, a);
+      return 0;
+    });
+  }
+
   function filtered(){
     var q = state.query.trim().toLowerCase();
-    return catalog.filter(function(e){
+    var list = catalog.filter(function(e){
       if(state.cat !== 'all' && catInfo(e.category).key !== state.cat) return false;
       if(!q) return true;
       return [e.title, e.title_en, e.author, e.nationality, e.nationality_en, e.published, e.published_en,
@@ -561,6 +648,7 @@
         formatsOf(e).map(function(f){ return (f.format || '') + ' ' + (f.title || ''); }).join(' ')]
         .join(' ').toLowerCase().indexOf(q) >= 0;
     });
+    return sortBooks(list);
   }
 
   var HOVER_OK = window.matchMedia && window.matchMedia('(hover:hover)').matches;
@@ -591,6 +679,9 @@
       var pub = LANG === 'en' ? (e.published_en || e.published) : e.published;
       if(!pub || pub === '—') pub = t('notStated');
       var wl = wordsLabel(e);
+      var ratingFact = (typeof e.rating === 'number')
+        ? '<div class="fact"><span class="fk">Goodreads</span><span class="fv" title="' + esc(t('ratingsTitle', { n: fmtNum(e.ratings_count || 0) })) + '">★ ' + e.rating.toFixed(2) + '</span></div>'
+        : '';
       var html = '<div class="cover' + (e.cover ? '' : ' noimg') + '">' +
           (e.cover ? '<img src="' + esc(encodeURI(e.cover)) + '" alt="' + esc(t('coverAlt', { title: title })) + '" loading="lazy" decoding="async">' : esc(title)) +
         '</div>' +
@@ -602,6 +693,7 @@
             '<div class="fact"><span class="fk">' + esc(t('nationality')) + '</span><span class="fv">' + esc(nat) + '</span></div>' +
             '<div class="fact"><span class="fk">' + esc(t('published')) + '</span><span class="fv">' + esc(pub) + '</span></div>' +
             (wl ? '<div class="fact"><span class="fk">' + esc(t('length')) + '</span><span class="fv">' + esc(wl) + '</span></div>' : '') +
+            ratingFact +
           '</div>' +
           '<div class="tags"><span class="tag cat">' + esc(catLabel(e.category)) + '</span>' +
             '<span class="tag">' + esc(langLabel(e.lang)) + '</span><span class="tag">' + esc(fmtLabel(e)) + '</span>' +
@@ -710,8 +802,51 @@
   }
 
   /* ---------- reader ---------- */
-  var rd = { kind: null, doc: null, sizes: [], zoom: 1, zoomMode: 'fitw', token: 0, path: null, raf: 0, baseW: 0, page: 0 };
+  var rd = { kind: null, doc: null, sizes: [], zoom: 1, zoomMode: 'fitw', token: 0, path: null, raf: 0, baseW: 0, page: 0, offset: 0, totalPages: 0 };
   var lastRW = 0;
+  var pendingStart = null, lastUrlPage = 0;
+  try{
+    var sp = new URLSearchParams(location.search);
+    var printedParam = parseInt(sp.get('printed') || '', 10);
+    var legacyPageParam = parseInt(sp.get('page') || '', 10);
+    if(printedParam > 0) pendingStart = { page: printedParam, printed: true };
+    else if(legacyPageParam > 0) pendingStart = { page: legacyPageParam, printed: false };
+  }catch(err){}
+  function consumeStartPage(){
+    var p = pendingStart;
+    pendingStart = null;
+    return p || { page: 0, printed: true };
+  }
+  function pageInfoForBook(book){
+    if(!book || !journeyData || !Array.isArray(journeyData.books)) return { offset: 0, total: 0 };
+    for(var i = 0; i < journeyData.books.length; i++){
+      var b = journeyData.books[i];
+      if(!b || b.status !== 'reading' || !b.path) continue;
+      var h = findFormat(b.path);
+      if(h && h.book === book) return { offset: parseInt(b.page_offset, 10) || 0, total: parseInt(b.total_pages, 10) || 0 };
+    }
+    return { offset: 0, total: 0 };
+  }
+  function pageFromParam(start, offset){
+    if(!start || !start.page) return 0;
+    return start.printed ? start.page + offset : start.page;
+  }
+  function displayPage(filePage){
+    var p = (filePage || 1) - (rd.offset || 0);
+    return p >= 1 ? p : (filePage || 1);
+  }
+  function syncPageToUrl(){
+    if(!rd.kind || !rd.page) return;
+    var printed = displayPage(rd.page);
+    if(printed === lastUrlPage) return;
+    lastUrlPage = printed;
+    try{
+      var u = new URL(location.href);
+      u.searchParams.delete('page');
+      u.searchParams.set('printed', String(printed));
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    }catch(err){}
+  }
 
   function showStatus(html){ rstatus.innerHTML = html; rstatus.style.display = html ? 'block' : 'none'; }
 
@@ -723,7 +858,8 @@
     dspanel.hidden = true;
     reader.classList.remove('open');
     if(rd.doc){ try{ rd.doc.destroy(); }catch(err){} }
-    rd.kind = null; rd.doc = null; rd.sizes = []; rd.path = null; rd.page = 0;
+    rd.kind = null; rd.doc = null; rd.sizes = []; rd.path = null; rd.page = 0; rd.offset = 0; rd.totalPages = 0;
+    lastUrlPage = 0;
     pagesEl.innerHTML = '';
     pagesEl.className = '';
     pagesEl.style.removeProperty('--docx-zoom');
@@ -829,10 +965,21 @@
       best = Infinity;
       els.forEach(function(el, i){ var et = pageTop(el), mid = Math.abs(et - probe); if(mid < best){ best = mid; cur = i; } });
     }
-    if(rd.kind === 'docx') rpager.textContent = 'Word';
-    else rpager.textContent = (cur + 1) + ' / ' + els.length;
-    rd.page = cur + 1;
+    var fileCur = cur + 1;
+    if(rd.kind === 'docx'){
+      if(rd.offset || rd.totalPages){
+        var dpW = displayPage(fileCur);
+        var totW = (rd.totalPages && dpW <= rd.totalPages) ? rd.totalPages : els.length;
+        rpager.textContent = dpW + ' / ' + totW;
+      } else rpager.textContent = 'Word';
+    } else {
+      var dpP = displayPage(fileCur);
+      var totP = (rd.totalPages && dpP <= rd.totalPages) ? rd.totalPages : els.length;
+      rpager.textContent = dpP + ' / ' + totP;
+    }
+    rd.page = fileCur;
     updateScrub();
+    syncPageToUrl();
   }
 
   function onScroll(){
@@ -926,14 +1073,27 @@
   document.addEventListener('fullscreenchange', function(){
     if(!document.fullscreenElement && immersive){ setImmersive(false); }
   });
-  // 全屏模式下，轻点屏幕切换顶栏显示/隐藏（正在选字时不触发）
+  function setBarShown(on){
+    barShown = !!on;
+    rbar.classList.toggle('shown', barShown);
+  }
+  // 全屏模式下：触屏轻点屏幕切换顶栏；鼠标设备则移到顶部热区显示、移开收起
+  reader.addEventListener('pointermove', function(ev){
+    if(!immersive || !HOVER_OK || ev.pointerType !== 'mouse') return;
+    var edge = rbar.offsetHeight || 76;
+    if(ev.clientY <= edge + 6) setBarShown(true);
+    else if(ev.clientY > edge + 24) setBarShown(false);
+  });
+  reader.addEventListener('pointerleave', function(ev){
+    if(!immersive || !HOVER_OK || ev.pointerType !== 'mouse') return;
+    setBarShown(false);
+  });
   rbody.addEventListener('click', function(ev){
-    if(!immersive) return;
+    if(!immersive || HOVER_OK) return;
     var sel = window.getSelection && window.getSelection();
     if(sel && String(sel).length > 0) return;
     if(ev.target.closest('a')) return;
-    barShown = !barShown;
-    rbar.classList.toggle('shown', barShown);
+    setBarShown(!barShown);
   });
 
   /* ---------- 书签 ---------- */
@@ -968,7 +1128,7 @@
     bmbook.textContent = rtitle.textContent || '';
     var exists = list.some(function(b){ return b.page === cur; });
     bmadd.disabled = exists;
-    bmadd.textContent = exists ? t('bookmarkAdded', { n: cur }) : t('addBookmarkPage', { n: cur });
+    bmadd.textContent = exists ? t('bookmarkAdded', { n: displayPage(cur) }) : t('addBookmarkPage', { n: displayPage(cur) });
     bmlist.innerHTML = '';
     if(!list.length){
       bmlist.innerHTML = '<div class="bmempty">' + esc(t('bookmarkEmpty')) + '</div>';
@@ -977,7 +1137,7 @@
     list.forEach(function(b){
       var row = document.createElement('div');
       row.className = 'bmitem';
-      row.innerHTML = '<span class="pg">' + esc(t('bookmarkPage', { n: b.page })) + '</span>' +
+      row.innerHTML = '<span class="pg">' + esc(t('bookmarkPage', { n: displayPage(b.page) })) + '</span>' +
         '<span class="tm">' + esc(t('bookmarkAddedAt', { time: fmtTime(b.t) })) + '</span>' +
         '<button class="del" aria-label="' + esc(t('deleteBookmarkAria')) + '">✕</button>';
       row.onclick = function(ev){
@@ -1012,7 +1172,7 @@
     all[rd.path] = arr;
     saveBm(all);
     renderBm();
-    showToast(t('bookmarkToast', { n: cur }));
+    showToast(t('bookmarkToast', { n: displayPage(cur) }));
   });
 
   /* ---------- 显示设置：页面色调 + 页面大小 ---------- */
@@ -1213,7 +1373,7 @@
   dsclose.addEventListener('click', function(){ dspanel.hidden = true; });
   dspanel.addEventListener('click', function(ev){ if(ev.target === dspanel) dspanel.hidden = true; });
 
-  function openDocx(e, fmt, path){
+  function openDocx(e, fmt, path, startPage, offset, totalPages){
     closeReader();
     reader.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -1221,6 +1381,8 @@
     rfs.setAttribute('aria-label', t('fullscreen'));
     rd.kind = 'docx';
     rd.path = path;
+    rd.offset = offset || 0;
+    rd.totalPages = totalPages || 0;
     var docxTitle = bookTitle(e);
     rtitle.textContent = docxTitle + ' · Word';
     rraw.href = fmt.url;
@@ -1255,8 +1417,7 @@
       rd.zoomMode = 'fitw';
       lastRW = rbody.clientWidth;
       pagesEl.style.setProperty('--docx-zoom', rd.zoom);
-      updateVisible();
-      wakeScrub();
+      if(startPage) jumpToPage(startPage); else { updateVisible(); wakeScrub(); }
     }).catch(function(err){
       if(token !== rd.token || rd.path !== path) return;
       showStatus(esc(t('wordLoadFail', { err: String(err && err.message || err) })) +
@@ -1268,7 +1429,10 @@
     var hit = findFormat(path);
     if(!hit){ closeReader(); return; }
     var e = hit.book, fmt = hit.fmt;
-    if(isDocxFormat(fmt)){ openDocx(e, fmt, path); return; }
+    var info = pageInfoForBook(e);
+    var start = consumeStartPage();
+    var startPage = pageFromParam(start, info.offset);
+    if(isDocxFormat(fmt)){ openDocx(e, fmt, path, startPage, info.offset, info.total); return; }
     if(!isPdfFormat(fmt)){ closeReader(); return; }
     closeReader();
     reader.classList.add('open');
@@ -1277,6 +1441,8 @@
     rfs.setAttribute('aria-label', t('fullscreen'));
     rd.kind = 'pdf';
     rd.path = path;
+    rd.offset = info.offset;
+    rd.totalPages = info.total;
     var pdfTitle = bookTitle(e);
     rtitle.textContent = pdfTitle;
     rraw.href = fmt.url;
@@ -1313,7 +1479,7 @@
         else { rd.zoom = 1; rd.zoomMode = 'fitw'; }
         lastRW = rbody.clientWidth;
         relayout(true);
-        wakeScrub();
+        if(startPage) jumpToPage(startPage); else wakeScrub();
       });
     }).catch(function(err){
       showStatus(esc(t('loadFail', { err: String(err && err.message || err) })) +
@@ -1330,7 +1496,12 @@
   }
 
   document.getElementById('rback').onclick = function(){
-    history.replaceState(null, '', location.pathname + location.search);
+    try{
+      var u = new URL(location.href);
+      u.searchParams.delete('page');
+      u.searchParams.delete('printed');
+      history.replaceState(null, '', u.pathname + u.search);
+    }catch(err){ history.replaceState(null, '', location.pathname + location.search); }
     syncFromHash();
   };
   document.getElementById('zin').onclick = function(){ if(!rd.kind) return; setZoom(rd.zoom * 1.25, 'custom'); };
@@ -1395,6 +1566,13 @@
   langBtn.addEventListener('click', function(){ applyLang(LANG === 'zh' ? 'en' : 'zh', true); });
 
   /* ---------- boot ---------- */
+  els.sort.value = state.sort;
+  els.sort.addEventListener('change', function(){
+    state.sort = els.sort.value || 'default';
+    try{ localStorage.setItem(SORT_KEY, state.sort); }catch(err){}
+    closeBooks();
+    renderGrid();
+  });
   els.search.addEventListener('input', function(){
     state.query = els.search.value || '';
     closeBooks();
@@ -1402,12 +1580,15 @@
   });
   if(savedTheme() === 'custom') applyCustomColor(savedPaper()); else applyTheme(savedTheme());
   pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('assets/pdf.worker.min.js', location.href).href;
-  fetch('catalog.json').then(function(r){ return r.json(); }).then(function(data){
-    catalog = data;
+  Promise.all([
+    fetch('catalog.json').then(function(r){ return r.json(); }),
+    fetch('reading-log.json').then(function(r){ return r.json(); }).catch(function(){ return null; })
+  ]).then(function(res){
+    catalog = res[0];
+    if(res[1]) renderJourney(res[1]);
     renderChips();
     renderGrid();
     syncFromHash();
-    return fetch('reading-log.json').then(function(r){ return r.json(); }).then(renderJourney);
   }).catch(function(err){
     els.meta.textContent = t('catalogFail', { err: err });
   });
