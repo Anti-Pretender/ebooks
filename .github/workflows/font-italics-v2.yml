@@ -132,13 +132,15 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PYCODE'
-          import subprocess, zipfile
-          changed = subprocess.check_output(['git', 'status', '--porcelain'], text=True).splitlines()
-          docx_changed = [l for l in changed if l.endswith('.docx')]
-          print('changed entries', len(changed), 'docx changed', len(docx_changed), flush=True)
-          assert len(docx_changed) >= 19, docx_changed
-          for line in docx_changed:
-              p = line[3:].strip().strip('"')
+          import subprocess, zipfile, json
+          out = subprocess.check_output(['git', 'status', '--porcelain', '-z'])
+          entries = [x for x in out.split(b'\0') if x]
+          paths = [x[3:].decode('utf-8') for x in entries]
+          docx_changed = [p for p in paths if p.endswith('.docx')]
+          print('changed entries', len(paths), 'docx changed', len(docx_changed), flush=True)
+          print('docx:', json.dumps(docx_changed, ensure_ascii=False), flush=True)
+          assert len(docx_changed) >= 19, len(docx_changed)
+          for p in docx_changed:
               with zipfile.ZipFile(p) as z:
                   assert 'word/document.xml' in z.namelist()
                   z.read('word/document.xml')
