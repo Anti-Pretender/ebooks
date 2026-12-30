@@ -255,6 +255,8 @@
   #pages{padding:12px 12px 28px; display:flex; flex-direction:column; align-items:flex-start; gap:12px}
   .page{position:relative; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.35); border-radius:2px; overflow:hidden; width:100%; margin:0 auto; flex:0 0 auto}
   .page canvas{display:block; width:100%; height:100%}
+  .page .tiles{position:absolute; inset:0; z-index:0; overflow:hidden}
+  .page .tiles canvas{position:absolute; width:auto; height:100%; display:block}
   .page .ph{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#b9b2a8; font-size:12px; background:#f4f1ec}
   .page .textLayer{position:absolute; left:0; top:0; text-align:initial; overflow:hidden; line-height:1;
     -webkit-text-size-adjust:none; text-size-adjust:none; forced-color-adjust:none; transform-origin:0 0; z-index:2}
@@ -903,26 +905,164 @@
     updateVisible();
   }
 
-  function renderDprFor(cssW, cssH){
+  var MAX_SINGLE_PIXELS = 16000000;
+  function renderDprDesired(){
     var vv = window.visualViewport;
     var pinch = vv && vv.scale ? vv.scale : 1;
-    var dpr = (window.devicePixelRatio || 1) * Math.min(pinch || 1, 2.5);
-    dpr = Math.max(1, Math.min(dpr, 4));
-    // 限制单页画布面积，避免手机/平板在极高倍率下耗尽内存
-    var maxPixels = 16000000;
-    var area = Math.max(1, cssW * cssH);
-    dpr = Math.min(dpr, Math.sqrt(maxPixels / area));
-    return Math.max(1, dpr);
+    // 双指放大时按视觉视口倍率补足像素；自定义缩放已体现在页面 CSS 宽度里
+    return Math.max(1, Math.min((window.devicePixelRatio || 1) * Math.min(pinch || 1, 3), 6));
+  }
+
+  function cancelPdfRender(el){
+    if(el._renderTask){ try{ el._renderTask.cancel(); }catch(err){} el._renderTask = null; }
+    if(el._tileState){
+      el._tileState.dead = true;
+      var st = el._tileState;
+      Object.keys(st.tiles).forEach(function(k){
+        var t = st.tiles[k];
+        if(t && t.task){ try{ t.task.cancel(); }catch(err){} }
+      });
+      el._tileState = null;
+    }
+  }
+
+  function tileGridFor(cssW, cssH, dpr){
+    var tileCss = Math.max(240, Math.min(560, 1800 / dpr));
+    return { tileCss: tileCss, cols: Math.max(1, Math.ceil(cssW / tileCss)), rows: Math.max(1, Math.ceil(cssH / tileCss)) };
+  }
+
+  function visibleTileRange(el, cssW, cssH){
+    var rr = rbody.getBoundingClientRect();
+    var er = el.getBoundingClientRect();
+    var margin = 140;
+    return {
+      x0: Math.max(0, rr.left - er.left - margin),
+      x1: Math.min(cssW, rr.right - er.left + margin),
+      y0: Math.max(0, rr.top - er.top - margin),
+      y1: Math.min(cssH, rr.bottom - er.top + margin)
+    };
+  }
+
+  function renderTilesVisible(el, token){
+    var st = el._tileState;
+    if(!st || st.dead || rd.token !== token) return [];
+    var vr = visibleTileRange(el, st.cssW, st.cssH);
+    if(vr.x1 <= vr.x0 || vr.y1 <= vr.y0) return [];
+    var out = [];
+    var cs = st.tileCss;
+    var fullVp = st.fullVp;
+    for(var r = 0; r < st.rows; r++){
+      for(var c = 0; c < st.cols; c++){
+        var x = c * cs, y = r * cs;
+        var w = Math.min(cs, st.cssW - x), h = Math.min(cs, st.cssH - y);
+        if(x + w <= vr.x0 || x >= vr.x1 || y + h <= vr.y0 || y >= vr.y1) continue;
+        var tk = r + ',' + c;
+        var slot = st.tiles[tk];
+        if(slot && (slot.done || slot.loading)) continue;
+        slot = st.tiles[tk] = { loading: true, done: false, task: null, canvas: null };
+        (function(slot, x, y, w, h){
+          var canvas = document.createElement('canvas');
+          var pxW = Math.max(1, Math.ceil(w * st.dpr));
+          var pxH = Math.max(1, Math.ceil(h * st.dpr));
+          canvas.width = pxW;
+          canvas.height = pxH;
+          canvas.style.left = x + 'px';
+          canvas.style.top = y + 'px';
+          canvas.style.width = w + 'px';
+          canvas.style.height = h + 'px';
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, pxW, pxH);
+          var task;
+          try{
+            task = st.page.render({
+              canvasContext: ctx,
+              viewport: fullVp,
+              transform: [1, 0, 0, 1, -x * st.dpr, -y * st.dpr]
+            });
+          }catch(err){
+            slot.loading = false; slot.done = true; return;
+          }
+          slot.task = task;
+          out.push(task.promise.then(function(){
+            if(st.dead || rd.token !== token || el._tileState !== st) return;
+            slot.loading = false;
+            slot.done = true;
+            slot.task = null;
+            slot.canvas = canvas;
+            if(st.mounted) st.container.appendChild(canvas);
+          }).catch(function(){
+            slot.loading = false; slot.done = false;
+          }));
+        })(slot, x, y, w, h);
+      }
+    }
+    return out;
+  }
+
+  function renderTiledPage(el, idx, token, key, cssW, cssH, dpr){
+    rd.doc.getPage(idx + 1).then(function(page){
+      if(rd.token !== token || el.dataset.rendered !== key) return;
+      var vp1 = page.getViewport({ scale: 1 });
+      var cssScale = cssW / vp1.width;
+      var fullVp = page.getViewport({ scale: cssScale * dpr });
+      var grid = tileGridFor(cssW, cssH, dpr);
+      var container = document.createElement('div');
+      container.className = 'tiles';
+      var tint = document.createElement('div');
+      tint.className = 'tint';
+      var tl = document.createElement('div');
+      tl.className = 'textLayer';
+      var st = {
+        key: key, page: page, dpr: dpr, tileCss: grid.tileCss, cols: grid.cols, rows: grid.rows,
+        cssScale: cssScale, cssW: cssW, cssH: cssH, fullVp: fullVp,
+        container: container, tiles: {}, mounted: false, dead: false
+      };
+      el._tileState = st;
+      var firstTiles = renderTilesVisible(el, token);
+      var textTask = page.getTextContent().then(function(tc){
+        if(st.dead || rd.token !== token || el.dataset.rendered !== key || !tc || !tc.items || !tc.items.length) return;
+        return pdfjsLib.renderTextLayer({
+          textContentSource: tc,
+          container: tl,
+          viewport: page.getViewport({ scale: cssScale }),
+          textDivs: []
+        }).promise;
+      }).catch(function(){ /* 无文字层则忽略 */ });
+      // 第一屏分块渲染完再替换旧画布，避免翻页闪白；文字层可并行生成
+      Promise.all(firstTiles.concat([textTask])).then(function(){
+        if(st.dead || rd.token !== token || el.dataset.rendered !== key || el._tileState !== st) return;
+        el.innerHTML = '';
+        el.style.setProperty('--scale-factor', cssScale);
+        el.appendChild(container);
+        el.appendChild(tint);
+        el.appendChild(tl);
+        st.mounted = true;
+        // 挂载同时把已完成但当时尚未挂载的分块补进来
+        Object.keys(st.tiles).forEach(function(k){
+          var t = st.tiles[k];
+          if(t && t.done && t.canvas && !t.canvas.parentNode) container.appendChild(t.canvas);
+        });
+      });
+    }).catch(function(){ /* 单页失败忽略 */ });
   }
 
   function renderPageEl(el, idx, token){
     var cssW = el.clientWidth || rd.baseW * rd.zoom;
     var cssH = el.clientHeight || cssW * 1.4;
-    var dpr = renderDprFor(cssW, cssH);
-    var key = String(token) + '|' + dpr.toFixed(2);
-    if(el.dataset.rendered === key) return;
+    var dpr = renderDprDesired();
+    var key = String(token) + '|' + dpr.toFixed(2) + '|' + Math.round(cssW) + 'x' + Math.round(cssH);
+    if(el.dataset.rendered === key){
+      if(el._tileState && el._tileState.key === key) renderTilesVisible(el, token);
+      return;
+    }
     el.dataset.rendered = key;
-    if(el._renderTask){ try{ el._renderTask.cancel(); }catch(err){} el._renderTask = null; }
+    cancelPdfRender(el);
+    var px = cssW * cssH * dpr * dpr;
+    if(px > MAX_SINGLE_PIXELS){
+      renderTiledPage(el, idx, token, key, cssW, cssH, dpr);
+      return;
+    }
     rd.doc.getPage(idx + 1).then(function(page){
       if(rd.token !== token || el.dataset.rendered !== key) return;
       var vp1 = page.getViewport({ scale: 1 });
