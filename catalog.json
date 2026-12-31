@@ -190,7 +190,7 @@
     "category": "虚构 Fiction",
     "lang": "英文",
     "format": "pdf",
-    "size_mb": 7.69,
+    "size_mb": 1.3,
     "path": "Fictions/Oblomov (Ivan Goncharov) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Oblomov%20%28Ivan%20Goncharov%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
     "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Oblomov%20%28Ivan%20Goncharov%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
@@ -200,10 +200,10 @@
         "path": "Fictions/Oblomov (Ivan Goncharov) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
         "url": "https://github.com/Anti-Pretender/ebooks/blob/main/Fictions/Oblomov%20%28Ivan%20Goncharov%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
         "read_url": "https://anti-pretender.github.io/ebooks/#Fictions/Oblomov%20%28Ivan%20Goncharov%29%20%28z-library.sk%2C%201lib.sk%2C%20z-lib.sk%29.pdf",
-        "size_mb": 7.52,
+        "size_mb": 0.49,
         "title": "奥勃洛莫夫",
-        "pages": 112,
-        "words": 60837,
+        "pages": 171,
+        "words": 60149,
         "word_unit": "words"
       },
       {
@@ -217,8 +217,8 @@
         "word_unit": "words"
       }
     ],
-    "pages": 112,
-    "words": 60837,
+    "pages": 171,
+    "words": 60149,
     "word_unit": "words",
     "cover": "covers/oblomov-ivan-goncharov-z-library-sk-1lib-sk-z-li-9689177a.jpg",
     "rating": 4.15,
